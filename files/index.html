@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Files</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 680px;
+      max-width: 95vw;
+      height: 90vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .toolbar button:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .toolbar button.danger {
+      background: #3a1b1b;
+      border-color: #5c2a2a;
+      color: #f0b0b0;
+    }
+
+    .file-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .file-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .file-list::-webkit-scrollbar-track {
+      background: #0d131b;
+    }
+    .file-list::-webkit-scrollbar-thumb {
+      background: #2a3a4a;
+      border-radius: 3px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .file-item:hover {
+      background: #1b2a38;
+      border-color: #3b5c78;
+    }
+
+    .file-item.selected {
+      background: #1b2a38;
+      border-color: #7fa5c3;
+    }
+
+    .file-icon {
+      font-size: 24px;
+      width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 14px;
+      color: #f0f6fc;
+      word-break: break-all;
+    }
+
+    .file-meta {
+      font-size: 11px;
+      color: #58748a;
+      margin-top: 2px;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .file-actions button {
+      background: transparent;
+      border: none;
+      color: #6c879c;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .file-actions button:hover {
+      background: #1a2530;
+      color: #f0b0b0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #3c5569;
+      font-size: 14px;
+      padding: 40px 0;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #3c5569;
+      text-align: center;
+    }
+
+    .version {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 10px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Files · SitrireOS 7.0</div>
+
+    <div class="toolbar">
+      <button id="newFileBtn">新建文件</button>
+      <button id="newFolderBtn">新建文件夹</button>
+      <button id="renameBtn">重命名</button>
+      <button id="deleteBtn" class="danger">删除</button>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="status" id="status">就绪</div>
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <script>
+    let files = JSON.parse(localStorage.getItem('xcFiles') || '[]');
+    let selectedFile = null;
+
+    const fileList = document.getElementById('fileList');
+    const status = document.getElementById('status');
+    const newFileBtn = document.getElementById('newFileBtn');
+    const newFolderBtn = document.getElementById('newFolderBtn');
+    const renameBtn = document.getElementById('renameBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+
+    function save() {
+      localStorage.setItem('xcFiles', JSON.stringify(files));
+    }
+
+    function render() {
+      if (files.length === 0) {
+        fileList.innerHTML = '<div class="empty-msg">暂无文件</div>';
+        return;
+      }
+
+      fileList.innerHTML = '';
+
+      files.forEach((file, idx) => {
+        const item = document.createElement('div');
+        item.className = 'file-item' + (selectedFile === idx ? ' selected' : '');
+        item.dataset.index = idx;
+
+        const icon = file.type === 'folder' ? '📁' : '📄';
+        const meta = file.type === 'folder' ? '文件夹' : '文本文件';
+
+        item.innerHTML = `
+          <div class="file-icon">${icon}</div>
+          <div class="file-info">
+            <div class="file-name">${file.name}</div>
+            <div class="file-meta">${meta} · ${file.time || '未知时间'}</div>
+          </div>
+        `;
+
+        item.addEventListener('click', () => {
+          selectedFile = idx;
+          render();
+          status.textContent = `已选中: ${file.name}`;
+        });
+
+        item.addEventListener('dblclick', () => {
+          if (file.type === 'folder') {
+            status.textContent = `打开文件夹: ${file.name}`;
+          } else {
+            status.textContent = `打开文件: ${file.name}`;
+          }
+        });
+
+        fileList.appendChild(item);
+      });
+    }
+
+    function addFile(type) {
+      const defaultName = type === 'folder' ? '新建文件夹' : '新建文件.txt';
+      const name = prompt('输入名称:', defaultName);
+      if (!name || !name.trim()) return;
+
+      files.push({
+        name: name.trim(),
+        type: type,
+        time: new Date().toLocaleString('zh-CN')
+      });
+
+      save();
+      render();
+      status.textContent = `已创建: ${name}`;
+    }
+
+    newFileBtn.addEventListener('click', () => addFile('file'));
+    newFolderBtn.addEventListener('click', () => addFile('folder'));
+
+    renameBtn.addEventListener('click', () => {
+      if (selectedFile === null) {
+        status.textContent = '请先选中一个文件';
+        return;
+      }
+
+      const name = prompt('输入新名称:', files[selectedFile].name);
+      if (!name || !name.trim()) return;
+
+      files[selectedFile].name = name.trim();
+      save();
+      render();
+      status.textContent = `已重命名: ${name}`;
+    });
+
+    deleteBtn.addEventListener('click', () => {
+      if (selectedFile === null) {
+        status.textContent = '请先选中一个文件';
+        return;
+      }
+
+      if (confirm(`确定删除 ${files[selectedFile].name} 吗？`)) {
+        files.splice(selectedFile, 1);
+        selectedFile = null;
+        save();
+        render();
+        status.textContent = '已删除';
+      }
+    });
+
+    render();
+  </script>
+
+</body>
+</html>

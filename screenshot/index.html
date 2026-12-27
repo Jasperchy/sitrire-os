@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 截图</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:520px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:22px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); position:relative; text-align:center;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:16px; text-align:center;
+    }
+    .info {
+      font-size:14px; color:#90a8bb; line-height:1.8; margin-bottom:16px;
+    }
+    .shortcut {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:12px; margin-bottom:10px; font-size:14px; color:#f0f6fc;
+    }
+    .shortcut span {
+      color:#90c8f0; font-weight:bold; font-family:monospace; font-size:15px;
+    }
+    .btn {
+      background:#1b3a2a; border:1px solid #2a5c3a; color:#d0f0dd;
+      padding:12px 24px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:bold;
+      margin:8px; font-family:inherit;
+    }
+    .btn:hover { background:#24503a; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 截图 · SitrireOS 7.0</div>
+
+  <div class="info">使用系统截图快捷键快速截图</div>
+
+  <div class="shortcut">
+    Windows 全屏截图<br>
+    <span>Win + Shift + S</span>
+  </div>
+
+  <div class="shortcut">
+    全屏截图自动保存<br>
+    <span>Win + PrtSc</span>
+  </div>
+
+  <div class="shortcut">
+    当前窗口截图<br>
+    <span>Alt + PrtSc</span>
+  </div>
+
+  <button class="btn" id="copyBtn">复制当前页面</button>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  document.getElementById('copyBtn').onclick = () => {
+    document.execCommand('selectAll');
+    alert('XC 截图：请使用系统截图快捷键');
+  };
+</script>
+
+</body>
+</html>

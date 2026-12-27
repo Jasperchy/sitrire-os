@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XC Calculator Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      padding: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 0 16px 14px;
+      flex-shrink: 0;
+    }
+
+    .tab {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #7f9bb0;
+      padding: 18px 4px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.2s;
+      text-align: center;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .tab.active {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 20px 30px;
+    }
+
+    .panel {
+      display: none;
+      height: 100%;
+    }
+
+    .panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .display {
+      background: #0a0f14;
+      border: 1px solid #1e2e3c;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: right;
+      min-height: 110px;
+      flex-shrink: 0;
+    }
+
+    .display-expr {
+      font-size: 18px;
+      color: #58748a;
+      min-height: 26px;
+      word-break: break-all;
+    }
+
+    .display-result {
+      font-size: 52px;
+      color: #f0f6fc;
+      font-weight: 300;
+      word-break: break-all;
+      margin-top: 10px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    .buttons.six-col {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .btn {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 16px 4px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 22px;
+      transition: 0.15s;
+      text-align: center;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn.op {
+      background: #1b2a38;
+      color: #9ec5e8;
+    }
+
+    .btn.func {
+      background: #1a1f2a;
+      color: #b8a8e8;
+    }
+
+    .btn.equal {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+      grid-column: span 2;
+    }
+
+    .btn.danger {
+      background: #3a1b1b;
+      border-color: #5c2a2a;
+      color: #f0b0b0;
+    }
+
+    .unit-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .unit-cat-btn {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #7f9bb0;
+      padding: 14px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .unit-cat-btn:hover {
+      background: #1b2a38;
+      color: #f0f6fc;
+    }
+
+    .unit-cat-btn.active {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    .currency-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .currency-row select,
+    .currency-row input {
+      flex: 1;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 17px;
+      outline: none;
+      min-width: 0;
+      font-family: inherit;
+    }
+
+    .currency-row input {
+      text-align: right;
+      font-size: 20px;
+    }
+
+    .rate-info {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-size: 15px;
+      color: #90a8bb;
+      margin: 12px 0;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .base-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .base-btn {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #7f9bb0;
+      padding: 14px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+      font-family: inherit;
+      flex: 1;
+    }
+
+    .base-btn.active {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    .version {
+      position: absolute;
+      right: 20px;
+      bottom: 14px;
+      font-size: 12px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Calculator Pro · SitrireOS 7.0</div>
+
+    <div class="tabs">
+      <button class="tab active" data-panel="standard">标准</button>
+      <button class="tab" data-panel="scientific">科学</button>
+      <button class="tab" data-panel="programmer">程序员</button>
+      <button class="tab" data-panel="unit">单位</button>
+    </div>
+
+    <div class="content">
+      <div class="panel active" id="panel-standard">
+        <div class="display">
+          <div class="display-expr" id="stdExpr"></div>
+          <div class="display-result" id="stdResult">0</div>
+        </div>
+        <div class="buttons" id="stdButtons"></div>
+      </div>
+
+      <div class="panel" id="panel-scientific">
+        <div class="display">
+          <div class="display-expr" id="sciExpr"></div>
+          <div class="display-result" id="sciResult">0</div>
+        </div>
+        <div class="buttons" id="sciButtons"></div>
+      </div>
+
+      <div class="panel" id="panel-programmer">
+        <div class="display">
+          <div class="display-expr" id="progExpr"></div>
+          <div class="display-result" id="progResult">0</div>
+        </div>
+        <div class="base-btns">
+          <button class="base-btn" data-base="16">HEX</button>
+          <button class="base-btn active" data-base="10">DEC</button>
+          <button class="base-btn" data-base="8">OCT</button>
+          <button class="base-btn" data-base="2">BIN</button>
+        </div>
+        <div class="buttons" id="progButtons"></div>
+      </div>
+
+      <div class="panel" id="panel-unit">
+        <div class="unit-cat-grid" id="unitCategory"></div>
+        <div id="unitSection" style="flex:1;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <div class="version">v3.0.0</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // 标准计算器
+    let stdExpr = '', stdValue = '0', stdNewNum = true;
+    const stdExprEl = document.getElementById('stdExpr');
+    const stdResultEl = document.getElementById('stdResult');
+    const stdButtonsEl = document.getElementById('stdButtons');
+
+    const stdKeys = [
+      ['C', '⌫', '%', '÷'],
+      ['7', '8', '9', '×'],
+      ['4', '5', '6', '−'],
+      ['1', '2', '3', '+'],
+      ['±', '0', '.', '=']
+    ];
+
+    stdKeys.forEach(row => {
+      row.forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        if (['÷','×','−','+','%'].includes(key)) btn.classList.add('op');
+        if (key === '=') btn.classList.add('equal');
+        if (key === 'C') btn.classList.add('danger');
+        btn.textContent = key;
+        btn.onclick = () => pressStd(key);
+        stdButtonsEl.appendChild(btn);
+      });
+    });
+
+    function updateStd() { stdExprEl.textContent = stdExpr || ' '; stdResultEl.textContent = stdValue; }
+
+    function pressStd(key) {
+      const ops = ['+', '−', '×', '÷'];
+      if (key === 'C') { stdExpr = ''; stdValue = '0'; stdNewNum = true; }
+      else if (key === '⌫') { if (!stdNewNum && stdValue.length > 0) stdValue = stdValue.slice(0, -1) || '0'; }
+      else if (key === '=') {
+        try {
+          const expr = stdExpr + stdValue;
+          const result = Function('"use strict";return (' + expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-') + ')')();
+          stdExpr = expr + ' ='; stdValue = String(parseFloat(result.toFixed(10))); stdNewNum = true;
+        } catch (e) { stdValue = '错误'; stdNewNum = true; }
+      }
+      else if (ops.includes(key)) {
+        stdExpr = (stdNewNum ? stdValue : stdExpr + stdValue) + ' ' + key + ' ';
+        stdNewNum = true; stdValue = '0';
+      }
+      else if (key === '%') { stdValue = String(parseFloat(stdValue) / 100); }
+      else if (key === '±') { if (stdValue !== '0' && stdValue !== '错误') stdValue = stdValue.startsWith('-') ? stdValue.slice(1) : '-' + stdValue; }
+      else if (key === '.') { if (stdNewNum) { stdValue = '0.'; stdNewNum = false; } else if (!stdValue.includes('.')) stdValue += '.'; }
+      else {
+        if (stdNewNum || stdValue === '0' || stdValue === '错误') { stdValue = key; stdNewNum = false; }
+        else stdValue += key;
+      }
+      updateStd();
+    }
+
+    updateStd();
+
+    // 科学计算器
+    let sciExpr = '', sciValue = '0', sciNewNum = true;
+    const sciExprEl = document.getElementById('sciExpr');
+    const sciResultEl = document.getElementById('sciResult');
+    const sciButtonsEl = document.getElementById('sciButtons');
+
+    const sciKeys = [
+      ['C', '⌫', '(', ')', 'π', 'e'],
+      ['sin', 'cos', 'tan', 'log', 'ln', '√'],
+      ['x²', 'xʸ', 'x!', '1/x', '|x|', 'MOD'],
+      ['7', '8', '9', '÷', '×', '−'],
+      ['4', '5', '6', '+', 'RAD', 'DEG'],
+      ['1', '2', '3', '=', '.', '±']
+    ];
+
+    sciButtonsEl.classList.add('six-col');
+    sciKeys.forEach(row => {
+      row.forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        if (['sin','cos','tan','log','ln','√','x²','xʸ','x!','1/x','|x|','MOD'].includes(key)) btn.classList.add('func');
+        if (['÷','×','−','+'].includes(key)) btn.classList.add('op');
+        if (key === '=') btn.classList.add('equal');
+        if (key === 'C') btn.classList.add('danger');
+        btn.textContent = key;
+        btn.onclick = () => pressSci(key);
+        sciButtonsEl.appendChild(btn);
+      });
+    });
+
+    function updateSci() { sciExprEl.textContent = sciExpr || ' '; sciResultEl.textContent = sciValue; }
+
+    function pressSci(key) {
+      const ops = ['+', '−', '×', '÷'];
+      if (key === 'C') { sciExpr = ''; sciValue = '0'; sciNewNum = true; }
+      else if (key === '⌫') { if (!sciNewNum && sciValue.length > 0) sciValue = sciValue.slice(0, -1) || '0'; }
+      else if (key === '=') {
+        try {
+          let expr = (sciExpr + sciValue).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/e/g,'Math.E');
+          expr = expr.replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(').replace(/√\(/g,'Math.sqrt(').replace(/x²/g,'**2');
+          const result = Function('"use strict";return (' + expr + ')')();
+          sciExpr = sciExpr + sciValue + ' ='; sciValue = String(parseFloat(result.toFixed(10))); sciNewNum = true;
+        } catch (e) { sciValue = '错误'; sciNewNum = true; }
+      }
+      else if (ops.includes(key)) { sciExpr = (sciNewNum ? sciValue : sciExpr + sciValue) + ' ' + key + ' '; sciNewNum = true; sciValue = '0'; }
+      else if (['sin','cos','tan','log','ln','√'].includes(key)) { if (!sciNewNum) sciExpr += sciValue; sciExpr += key + '('; sciNewNum = true; sciValue = '0'; }
+      else if (key === 'x²') { sciValue = String(parseFloat(sciValue) ** 2); }
+      else if (key === 'xʸ') { sciExpr += sciValue + '**'; sciNewNum = true; sciValue = '0'; }
+      else if (key === 'x!') { const n = parseInt(sciValue); if (n >= 0 && n <= 170) { let r = 1; for (let i = 2; i <= n; i++) r *= i; sciValue = String(r); } else sciValue = '错误'; sciNewNum = true; }
+      else if (key === '1/x') { sciValue = String(1 / parseFloat(sciValue)); }
+      else if (key === '|x|') { sciValue = String(Math.abs(parseFloat(sciValue))); }
+      else if (key === 'MOD') { sciExpr += sciValue + ' % '; sciNewNum = true; sciValue = '0'; }
+      else if (key === 'π') { sciValue = String(Math.PI); sciNewNum = false; }
+      else if (key === 'e') { sciValue = String(Math.E); sciNewNum = false; }
+      else if (key === '±') { if (sciValue !== '0' && sciValue !== '错误') sciValue = sciValue.startsWith('-') ? sciValue.slice(1) : '-' + sciValue; }
+      else if (key === '.') { if (sciNewNum) { sciValue = '0.'; sciNewNum = false; } else if (!sciValue.includes('.')) sciValue += '.'; }
+      else if (key === '(' || key === ')') { sciExpr += key; }
+      else { if (sciNewNum || sciValue === '0' || sciValue === '错误') { sciValue = key; sciNewNum = false; } else sciValue += key; }
+      updateSci();
+    }
+
+    updateSci();
+
+    // 程序员计算器
+    let progBase = 10, progValue = 0;
+    const progExprEl = document.getElementById('progExpr');
+    const progResultEl = document.getElementById('progResult');
+    const progButtonsEl = document.getElementById('progButtons');
+
+    const progKeys = [
+      ['AC', '⌫', 'AND', 'OR', 'XOR', 'NOT'],
+      ['A', 'B', 'C', 'D', 'E', 'F'],
+      ['<<', '>>', '=', '+', '−', '%'],
+      ['7', '8', '9', '×', '÷', '±'],
+      ['4', '5', '6', '(', ')', '.'],
+      ['1', '2', '3', '0', '=', '=']
+    ];
+
+    const disabledByBase = {
+      2: ['2','3','4','5','6','7','8','9','A','B','C','D','E','F'],
+      8: ['8','9','A','B','C','D','E','F'],
+      10: ['A','B','C','D','E','F'],
+      16: []
+    };
+
+    function buildProgButtons() {
+      progButtonsEl.innerHTML = '';
+      progButtonsEl.classList.add('six-col');
+      progKeys.forEach(row => {
+        row.forEach(key => {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          if (['AND','OR','XOR','NOT','<<','>>'].includes(key)) btn.classList.add('func');
+          if (['+','−','×','÷','%'].includes(key)) btn.classList.add('op');
+          if (key === 'AC') btn.classList.add('danger');
+          if (disabledByBase[progBase]?.includes(key)) { btn.style.opacity = '0.3'; btn.style.pointerEvents = 'none'; }
+          btn.textContent = key;
+          btn.onclick = () => pressProg(key);
+          progButtonsEl.appendChild(btn);
+        });
+      });
+    }
+
+    function updateProg() {
+      progExprEl.textContent = {16:'HEX',10:'DEC',8:'OCT',2:'BIN'}[progBase] + ' 模式';
+      progResultEl.textContent = progValue.toString(progBase).toUpperCase();
+    }
+
+    function pressProg(key) {
+      const hex = ['A','B','C','D','E','F'];
+      if (key === 'AC') progValue = 0;
+      else if (key === '⌫') { const str = progValue.toString(progBase); progValue = str.length > 1 ? (parseInt(str.slice(0,-1), progBase) || 0) : 0; }
+      else if (key === 'AND') progValue = progValue & 0xFF;
+      else if (key === 'OR') progValue = progValue | 0xFF;
+      else if (key === 'XOR') progValue = progValue ^ 0xFF;
+      else if (key === 'NOT') progValue = ~progValue;
+      else if (key === '<<') progValue = progValue << 1;
+      else if (key === '>>') progValue = progValue >> 1;
+      else if (hex.includes(key)) progValue = progValue * 16 + parseInt(key, 16);
+      else if (key >= '0' && key <= '9') progValue = progValue * progBase + parseInt(key);
+      updateProg();
+    }
+
+    document.querySelectorAll('.base-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.base-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        progBase = parseInt(btn.dataset.base);
+        buildProgButtons();
+        updateProg();
+      };
+    });
+
+    buildProgButtons();
+    updateProg();
+
+    // 单位 + 汇率
+    const unitCategories = {
+      length: { name: '长度', type: 'unit', units: { '米':1,'千米':1000,'厘米':0.01,'毫米':0.001,'英里':1609.344,'码':0.9144,'英尺':0.3048,'英寸':0.0254,'海里':1852 } },
+      weight: { name: '重量', type: 'unit', units: { '千克':1,'克':0.001,'毫克':0.000001,'吨':1000,'磅':0.453592,'盎司':0.0283495 } },
+      temperature: { name: '温度', type: 'unit', units: { '摄氏度':'c','华氏度':'f','开尔文':'k' } },
+      area: { name: '面积', type: 'unit', units: { '平方米':1,'平方千米':1000000,'平方厘米':0.0001,'公顷':10000,'亩':666.667,'平方英尺':0.092903,'平方英寸':0.00064516 } },
+      volume: { name: '体积', type: 'unit', units: { '升':1,'毫升':0.001,'立方米':1000,'立方厘米':0.001,'加仑(美)':3.78541,'品脱':0.473176 } },
+      speed: { name: '速度', type: 'unit', units: { '米/秒':1,'千米/时':0.277778,'英里/时':0.44704,'节':0.514444,'马赫':340.3 } },
+      data: { name: '数据', type: 'unit', units: { '字节':1,'KB':1024,'MB':1048576,'GB':1073741824,'TB':1099511627776 } },
+      currency: { name: '汇率', type: 'currency' }
+    };
+
+    let currentCat = 'length';
+    const unitCat = document.getElementById('unitCategory');
+    const unitSec = document.getElementById('unitSection');
+
+    Object.keys(unitCategories).forEach(key => {
+      const btn = document.createElement('button');
+      btn.className = 'unit-cat-btn' + (key === currentCat ? ' active' : '');
+      btn.textContent = unitCategories[key].name;
+      btn.onclick = () => {
+        currentCat = key;
+        document.querySelectorAll('.unit-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderUnitSection();
+      };
+      unitCat.appendChild(btn);
+    });
+
+    function renderUnitSection() {
+      unitSec.innerHTML = '';
+      const cat = unitCategories[currentCat];
+
+      if (cat.type === 'unit') {
+        const names = Object.keys(cat.units);
+        names.forEach((name, idx) => {
+          const row = document.createElement('div');
+          row.className = 'currency-row';
+          row.innerHTML = `
+            <select class="unit-select">${names.map(u => `<option value="${u}" ${u === name ? 'selected' : ''}>${u}</option>`).join('')}</select>
+            <input type="number" class="unit-input" value="${idx === 0 ? '1' : ''}" placeholder="0">
+          `;
+          unitSec.appendChild(row);
+        });
+        const selects = unitSec.querySelectorAll('.unit-select');
+        const inputs = unitSec.querySelectorAll('.unit-input');
+        selects.forEach((s, i) => s.onchange = () => convertUnit(selects, inputs, i));
+        inputs.forEach((inp, i) => inp.oninput = () => convertUnit(selects, inputs, i));
+        convertUnit(selects, inputs, 0);
+      } else {
+        renderCurrency();
+      }
+    }
+
+    function convertUnit(selects, inputs, sourceIdx) {
+      const cat = unitCategories[currentCat];
+      const sourceUnit = selects[sourceIdx].value;
+      const sourceValue = parseFloat(inputs[sourceIdx].value) || 0;
+      selects.forEach((select, idx) => {
+        if (idx === sourceIdx) return;
+        const targetUnit = select.value;
+        let result = 0;
+        if (currentCat === 'temperature') {
+          let c = sourceValue;
+          if (sourceUnit === '华氏度') c = (sourceValue - 32) * 5 / 9;
+          if (sourceUnit === '开尔文') c = sourceValue - 273.15;
+          if (targetUnit === '摄氏度') result = c;
+          if (targetUnit === '华氏度') result = c * 9 / 5 + 32;
+          if (targetUnit === '开尔文') result = c + 273.15;
+        } else {
+          result = sourceValue * cat.units[sourceUnit] / cat.units[targetUnit];
+        }
+        inputs[idx].value = parseFloat(result.toFixed(8));
+      });
+    }
+
+    function renderCurrency() {
+      const currencies = { CNY:'人民币 CNY', USD:'美元 USD', EUR:'欧元 EUR', JPY:'日元 JPY', KRW:'韩元 KRW', HKD:'港币 HKD', GBP:'英镑 GBP', AUD:'澳元 AUD', CAD:'加元 CAD', SGD:'新加坡元 SGD' };
+      unitSec.innerHTML = `
+        <div class="currency-row">
+          <select id="fromCurrency">${Object.keys(currencies).map(c => `<option value="${c}">${currencies[c]}</option>`).join('')}</select>
+          <input type="number" id="fromAmount" value="100">
+        </div>
+        <div class="center"><button class="btn op" id="swapCurrency">⇄</button></div>
+        <div class="currency-row">
+          <select id="toCurrency">${Object.keys(currencies).map(c => `<option value="${c}">${currencies[c]}</option>`).join('')}</select>
+          <input type="number" id="toAmount" readonly>
+        </div>
+        <div class="rate-info" id="rateInfo">加载汇率中...</div>
+        <div class="center"><button class="btn equal" id="updateRate">更新汇率</button></div>
+      `;
+
+      const fromCurrency = document.getElementById('fromCurrency');
+      const toCurrency = document.getElementById('toCurrency');
+      const fromAmount = document.getElementById('fromAmount');
+      const toAmount = document.getElementById('toAmount');
+      const rateInfo = document.getElementById('rateInfo');
+
+      fromCurrency.value = 'CNY';
+      toCurrency.value = 'USD';
+
+      let rates = {}, lastUpdate = '';
+
+      async function fetchRates() {
+        rateInfo.textContent = '正在更新汇率...';
+        try {
+          const res = await fetch('https://open.er-api.com/v6/latest/CNY');
+          const data = await res.json();
+          if (data.result === 'success') {
+            rates = data.rates;
+            lastUpdate = data.time_last_update_utc || '未知';
+            convertCurrency();
+          }
+        } catch (e) { rateInfo.textContent = '汇率更新失败，请检查网络'; }
+      }
+
+      function convertCurrency() {
+        const from = fromCurrency.value;
+        const to = toCurrency.value;
+        const amount = parseFloat(fromAmount.value) || 0;
+        if (!rates[from] || !rates[to]) return;
+        toAmount.value = (amount / rates[from] * rates[to]).toFixed(2);
+        rateInfo.textContent = `1 ${from} = ${(rates[to] / rates[from]).toFixed(4)} ${to} · ${lastUpdate}`;
+      }
+
+      fromAmount.oninput = convertCurrency;
+      fromCurrency.onchange = convertCurrency;
+      toCurrency.onchange = convertCurrency;
+      document.getElementById('swapCurrency').onclick = () => { const t = fromCurrency.value; fromCurrency.value = toCurrency.value; toCurrency.value = t; convertCurrency(); };
+      document.getElementById('updateRate').onclick = fetchRates;
+
+      fetchRates();
+    }
+
+    renderUnitSection();
+  </script>
+
+</body>
+</html>

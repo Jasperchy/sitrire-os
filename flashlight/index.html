@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 手电筒</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#000; height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden; font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+    }
+    .app { text-align:center; }
+    .light {
+      width:200px; height:200px; border-radius:50%;
+      background:#ffffff; box-shadow:0 0 120px 60px #ffffff;
+      cursor:pointer; transition:0.2s; border:none;
+    }
+    .light.off {
+      background:#222; box-shadow:none;
+    }
+    .label {
+      color:#888; margin-top:20px; font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <button class="light" id="lightBtn"></button>
+  <div class="label" id="label">点击开启</div>
+</div>
+
+<script>
+  const lightBtn = document.getElementById('lightBtn');
+  const label = document.getElementById('label');
+  let on = false;
+
+  lightBtn.onclick = () => {
+    on = !on;
+    lightBtn.classList.toggle('off', !on);
+    label.textContent = on ? '已开启' : '点击开启';
+    document.body.style.background = on ? '#fff' : '#000';
+  };
+</script>
+
+</body>
+</html>

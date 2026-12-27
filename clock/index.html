@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XC Clock Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      padding: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 0 16px 14px;
+      flex-shrink: 0;
+    }
+
+    .tab {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #7f9bb0;
+      padding: 18px 4px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.2s;
+      text-align: center;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .tab.active {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 20px 30px;
+    }
+
+    .panel {
+      display: none;
+      height: 100%;
+    }
+
+    .panel.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time {
+      font-size: 90px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: #f0f6fc;
+      text-shadow: 0 0 30px rgba(120, 180, 255, 0.3);
+      text-align: center;
+    }
+
+    .seconds {
+      font-size: 38px;
+      color: #7fa5c3;
+      font-weight: 300;
+      margin-left: 6px;
+    }
+
+    .date {
+      text-align: center;
+      font-size: 22px;
+      color: #90a8bb;
+      margin-top: 16px;
+    }
+
+    .location {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 16px;
+      color: #58748a;
+      background: #0e151d;
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid #1e2e3c;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #4cd97b;
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 0 10px #4cd97b;
+      vertical-align: middle;
+    }
+
+    .stopwatch-display,
+    .timer-display {
+      font-size: 72px;
+      font-weight: 300;
+      text-align: center;
+      color: #f0f6fc;
+      margin-bottom: 30px;
+    }
+
+    .stopwatch-ms {
+      font-size: 32px;
+      color: #7fa5c3;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 18px 30px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.2s;
+      font-family: inherit;
+      min-width: 100px;
+    }
+
+    button:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-green {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+    }
+
+    .btn-green:hover {
+      background: #24503a;
+    }
+
+    .timer-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .timer-inputs input {
+      width: 120px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      font-size: 36px;
+      text-align: center;
+      border-radius: 16px;
+      padding: 16px 8px;
+      outline: none;
+    }
+
+    .clock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .clock-item {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .clock-city {
+      font-size: 18px;
+      color: #f0f6fc;
+    }
+
+    .clock-time {
+      font-size: 24px;
+      color: #90c8f0;
+      letter-spacing: 1px;
+    }
+
+    .alarm-item {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .alarm-time {
+      font-size: 24px;
+      color: #f0f6fc;
+    }
+
+    .alarm-status {
+      font-size: 15px;
+      color: #58748a;
+      margin-top: 4px;
+    }
+
+    .alarm-status.on {
+      color: #4cd97b;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .version {
+      position: absolute;
+      right: 20px;
+      bottom: 14px;
+      font-size: 12px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Clock Pro · SitrireOS 7.0</div>
+
+    <div class="tabs">
+      <button class="tab active" data-panel="clock">时间</button>
+      <button class="tab" data-panel="world">世界</button>
+      <button class="tab" data-panel="alarm">闹钟</button>
+      <button class="tab" data-panel="stopwatch">秒表</button>
+      <button class="tab" data-panel="timer">计时器</button>
+    </div>
+
+    <div class="content">
+      <div class="panel active" id="panel-clock">
+        <div class="time" id="time">--:--<span class="seconds" id="seconds">--</span></div>
+        <div class="date" id="date">--</div>
+        <div><span class="location" id="location">中国标准时间 · UTC+8</span></div>
+      </div>
+
+      <div class="panel" id="panel-world">
+        <div class="clock-list" id="worldClockList"></div>
+      </div>
+
+      <div class="panel" id="panel-alarm">
+        <div class="timer-inputs">
+          <input type="number" id="alarmH" min="0" max="23" placeholder="时">
+          <input type="number" id="alarmM" min="0" max="59" placeholder="分">
+        </div>
+        <div class="btn-group" style="margin-bottom:20px;">
+          <button id="addAlarm" class="btn-green">添加闹钟</button>
+        </div>
+        <div id="alarmList" style="width:100%;max-width:700px;"></div>
+      </div>
+
+      <div class="panel" id="panel-stopwatch">
+        <div class="stopwatch-display" id="swDisplay">00:00:00<span class="stopwatch-ms">.00</span></div>
+        <div class="btn-group">
+          <button id="swStart" class="btn-green">开始</button>
+          <button id="swPause">暂停</button>
+          <button id="swReset">重置</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-timer">
+        <div class="timer-inputs">
+          <input type="number" id="timerH" min="0" max="99" value="0" placeholder="时">
+          <input type="number" id="timerM" min="0" max="59" value="0" placeholder="分">
+          <input type="number" id="timerS" min="0" max="59" value="10" placeholder="秒">
+        </div>
+        <div class="timer-display" id="timerDisplay">00:00:10</div>
+        <div class="btn-group">
+          <button id="timerStart" class="btn-green">开始</button>
+          <button id="timerPause">暂停</button>
+          <button id="timerReset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="version">v4.0.0</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    const timeEl = document.getElementById('time');
+    const dateEl = document.getElementById('date');
+
+    function updateClock() {
+      const now = new Date();
+      const tf = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' });
+      const df = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Shanghai' });
+      const parts = tf.formatToParts(now);
+      const h = parts.find(p => p.type === 'hour')?.value || '--';
+      const m = parts.find(p => p.type === 'minute')?.value || '--';
+      const s = parts.find(p => p.type === 'second')?.value || '--';
+      timeEl.innerHTML = `${h}:${m}<span class="seconds">${s}</span>`;
+      dateEl.textContent = df.format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const worldCities = [
+      { name: '中国 · 北京', timeZone: 'Asia/Shanghai' },
+      { name: '日本 · 东京', timeZone: 'Asia/Tokyo' },
+      { name: '美国 · 纽约', timeZone: 'America/New_York' },
+      { name: '英国 · 伦敦', timeZone: 'Europe/London' },
+      { name: '法国 · 巴黎', timeZone: 'Europe/Paris' },
+      { name: '澳大利亚 · 悉尼', timeZone: 'Australia/Sydney' },
+      { name: '美国 · 洛杉矶', timeZone: 'America/Los_Angeles' },
+      { name: '阿联酋 · 迪拜', timeZone: 'Asia/Dubai' }
+    ];
+
+    const worldList = document.getElementById('worldClockList');
+
+    function renderWorldClocks() {
+      worldList.innerHTML = '';
+      worldCities.forEach(city => {
+        const now = new Date();
+        const tf = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: city.timeZone });
+        const item = document.createElement('div');
+        item.className = 'clock-item';
+        item.innerHTML = `<div class="clock-city">${city.name}</div><div class="clock-time">${tf.format(now)}</div>`;
+        worldList.appendChild(item);
+      });
+    }
+
+    renderWorldClocks();
+    setInterval(renderWorldClocks, 1000);
+
+    let alarms = [];
+    const alarmH = document.getElementById('alarmH');
+    const alarmM = document.getElementById('alarmM');
+    const alarmList = document.getElementById('alarmList');
+
+    function renderAlarms() {
+      alarmList.innerHTML = '';
+      if (alarms.length === 0) {
+        alarmList.innerHTML = '<div class="center" style="color:#3c5569;padding:30px;font-size:17px;">暂无闹钟</div>';
+        return;
+      }
+      alarms.forEach((alarm, idx) => {
+        const item = document.createElement('div');
+        item.className = 'alarm-item';
+        item.innerHTML = `
+          <div>
+            <div class="alarm-time">${alarm.time}</div>
+            <div class="alarm-status ${alarm.on ? 'on' : ''}">${alarm.on ? '开启' : '关闭'}</div>
+          </div>
+          <div class="btn-group" style="gap:8px;">
+            <button onclick="toggleAlarm(${idx})">${alarm.on ? '关闭' : '开启'}</button>
+            <button onclick="deleteAlarm(${idx})">删除</button>
+          </div>
+        `;
+        alarmList.appendChild(item);
+      });
+    }
+
+    window.toggleAlarm = (idx) => { alarms[idx].on = !alarms[idx].on; renderAlarms(); };
+    window.deleteAlarm = (idx) => { alarms.splice(idx, 1); renderAlarms(); };
+
+    document.getElementById('addAlarm').onclick = () => {
+      const h = parseInt(alarmH.value) || 0;
+      const m = parseInt(alarmM.value) || 0;
+      alarms.push({ time: `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`, on: true });
+      alarmH.value = '';
+      alarmM.value = '';
+      renderAlarms();
+    };
+
+    setInterval(() => {
+      const now = new Date();
+      const current = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      alarms.forEach(alarm => {
+        if (alarm.on && alarm.time === current) {
+          alarm.on = false;
+          renderAlarms();
+          alert('XC Clock：闹钟响了！');
+        }
+      });
+    }, 1000);
+
+    renderAlarms();
+
+    let swRunning = false, swStartTime = 0, swElapsed = 0, swInterval = null;
+    const swDisplay = document.getElementById('swDisplay');
+
+    function formatSw(ms) {
+      const total = Math.floor(ms);
+      const h = String(Math.floor(total / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((total % 60000) / 1000)).padStart(2, '0');
+      const cs = String(Math.floor((total % 1000) / 10)).padStart(2, '0');
+      return `${h}:${m}:${s}<span class="stopwatch-ms">.${cs}</span>`;
+    }
+
+    function updateSw() { swDisplay.innerHTML = formatSw(swElapsed); }
+
+    document.getElementById('swStart').onclick = () => {
+      if (!swRunning) {
+        swRunning = true;
+        swStartTime = Date.now() - swElapsed;
+        swInterval = setInterval(() => { swElapsed = Date.now() - swStartTime; updateSw(); }, 10);
+      }
+    };
+    document.getElementById('swPause').onclick = () => {
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsed = Date.now() - swStartTime;
+      updateSw();
+    };
+    document.getElementById('swReset').onclick = () => {
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsed = 0;
+      updateSw();
+    };
+
+    updateSw();
+
+    let timerRemain = 10000, timerRunning = false, timerEndTime = 0, timerInterval = null;
+    const timerH = document.getElementById('timerH');
+    const timerM = document.getElementById('timerM');
+    const timerS = document.getElementById('timerS');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    function getTimerTotal() {
+      return (parseInt(timerH.value) || 0) * 3600000 + (parseInt(timerM.value) || 0) * 60000 + (parseInt(timerS.value) || 0) * 1000;
+    }
+
+    function updateTimerDisplay() {
+      const total = Math.max(0, Math.ceil(timerRemain / 1000));
+      const h = String(Math.floor(total / 3600)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      timerDisplay.textContent = `${h}:${m}:${s}`;
+    }
+
+    document.getElementById('timerStart').onclick = () => {
+      if (!timerRunning) {
+        if (timerRemain <= 0) timerRemain = getTimerTotal();
+        timerRunning = true;
+        timerEndTime = Date.now() + timerRemain;
+        timerInterval = setInterval(() => {
+          timerRemain = timerEndTime - Date.now();
+          if (timerRemain <= 0) {
+            timerRemain = 0;
+            clearInterval(timerInterval);
+            timerRunning = false;
+            alert('XC Clock：时间到！');
+          }
+          updateTimerDisplay();
+        }, 100);
+      }
+    };
+    document.getElementById('timerPause').onclick = () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerRemain = Math.max(0, timerEndTime - Date.now());
+      updateTimerDisplay();
+    };
+    document.getElementById('timerReset').onclick = () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerRemain = getTimerTotal();
+      updateTimerDisplay();
+    };
+
+    updateTimerDisplay();
+  </script>
+
+</body>
+</html>

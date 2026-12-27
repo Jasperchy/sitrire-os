@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Calendar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 520px;
+      max-width: 95vw;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .calendar-header button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .calendar-header button:hover {
+      background: #1d2c3a;
+    }
+
+    .calendar-title {
+      font-size: 20px;
+      color: #f0f6fc;
+      font-weight: 400;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .weekday {
+      text-align: center;
+      font-size: 12px;
+      color: #58748a;
+      padding: 6px 0;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #cfe1f0;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .day:hover {
+      background: #1b2a38;
+      border-color: #3b5c78;
+    }
+
+    .day.other {
+      color: #3c5569;
+      background: #0a0f14;
+    }
+
+    .day.today {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+      font-weight: bold;
+    }
+
+    .day.selected {
+      background: #1b2a38;
+      border-color: #7fa5c3;
+      color: #ffffff;
+    }
+
+    .today-info {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #7f9bb0;
+    }
+
+    .version {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 10px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Calendar · SitrireOS 7.0</div>
+
+    <div class="calendar-header">
+      <button id="prevBtn">←</button>
+      <div class="calendar-title" id="calendarTitle">--</div>
+      <button id="nextBtn">→</button>
+    </div>
+
+    <div class="weekdays">
+      <div class="weekday">日</div>
+      <div class="weekday">一</div>
+      <div class="weekday">二</div>
+      <div class="weekday">三</div>
+      <div class="weekday">四</div>
+      <div class="weekday">五</div>
+      <div class="weekday">六</div>
+    </div>
+
+    <div class="days" id="daysContainer"></div>
+
+    <div class="today-info" id="todayInfo">--</div>
+
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <script>
+    let currentDate = new Date();
+    const calendarTitle = document.getElementById('calendarTitle');
+    const daysContainer = document.getElementById('daysContainer');
+    const todayInfo = document.getElementById('todayInfo');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      calendarTitle.textContent = `${year} 年 ${month + 1} 月`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+      const today = new Date();
+      const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+      daysContainer.innerHTML = '';
+
+      // 上月
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const day = document.createElement('div');
+        day.className = 'day other';
+        day.textContent = daysInPrevMonth - i;
+        daysContainer.appendChild(day);
+      }
+
+      // 本月
+      for (let d = 1; d <= daysInMonth; d++) {
+        const day = document.createElement('div');
+        day.className = 'day';
+        if (isCurrentMonth && d === today.getDate()) {
+          day.classList.add('today');
+        }
+        day.textContent = d;
+        daysContainer.appendChild(day);
+      }
+
+      // 下月
+      const totalCells = firstDay + daysInMonth;
+      const remaining = 7 - (totalCells % 7);
+      if (remaining < 7) {
+        for (let i = 1; i <= remaining; i++) {
+          const day = document.createElement('div');
+          day.className = 'day other';
+          day.textContent = i;
+          daysContainer.appendChild(day);
+        }
+      }
+
+      const now = new Date();
+      todayInfo.textContent = `今天是 ${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    renderCalendar();
+  </script>
+
+</body>
+</html>

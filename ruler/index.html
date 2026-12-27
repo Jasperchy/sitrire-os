@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 尺子</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:600px; max-width:95vw; background:#111820; border:1px solid #2a3a4a;
+      border-radius:20px; padding:20px; text-align:center;
+    }
+    .ruler {
+      background:#1a2530; height:40px; border-radius:10px;
+      position:relative; margin:20px 0; overflow:hidden;
+    }
+    .marks {
+      display:flex; height:100%; align-items:flex-end;
+    }
+    .mark {
+      flex:1; text-align:center; font-size:10px; color:#90a8bb;
+      border-left:1px solid #3b5c78; height:100%; position:relative;
+    }
+    .mark span {
+      position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
+    }
+    .info { font-size:14px; color:#90a8bb; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div style="font-size:12px;letter-spacing:3px;color:#6c879c;margin-bottom:14px;">XC 尺子 · SitrireOS 7.0</div>
+  <div class="info">屏幕尺 · 单位：厘米（近似）</div>
+  <div class="ruler">
+    <div class="marks" id="marks"></div>
+  </div>
+  <div class="info">0 — 10 cm</div>
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  const marks = document.getElementById('marks');
+  for (let i = 0; i <= 10; i++) {
+    const div = document.createElement('div');
+    div.className = 'mark';
+    div.innerHTML = `<span>${i}</span>`;
+    marks.appendChild(div);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XC Browser</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      padding: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      padding: 0 16px 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .toolbar button:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .address-bar {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .address-bar input {
+      flex: 1;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 17px;
+      outline: none;
+      min-width: 0;
+      font-family: inherit;
+    }
+
+    .address-bar input:focus {
+      border-color: #3b5c78;
+    }
+
+    .address-bar button {
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+      padding: 14px 24px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: bold;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .address-bar button:hover {
+      background: #24503a;
+    }
+
+    .browser-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .start-page {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .start-logo {
+      font-size: 60px;
+      font-weight: 300;
+      color: #f0f6fc;
+      letter-spacing: 5px;
+    }
+
+    .start-desc {
+      font-size: 18px;
+      color: #58748a;
+    }
+
+    .start-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .start-link {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #90a8bb;
+      padding: 16px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    .start-link:hover {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+      display: none;
+    }
+
+    iframe.show {
+      display: block;
+    }
+
+    .bottom-bar {
+      display: flex;
+      background: #1b2a38;
+      border-top: 1px solid #2a3a4a;
+      padding: 12px 20px;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .bottom-url {
+      flex: 1;
+      font-size: 14px;
+      color: #90a8bb;
+      word-break: break-all;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bottom-btn {
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+      padding: 14px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .bottom-btn:hover {
+      background: #24503a;
+    }
+
+    .version {
+      position: absolute;
+      right: 20px;
+      bottom: 14px;
+      font-size: 12px;
+      color: #3c5569;
+      letter-spacing: 1px;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Browser · SitrireOS 7.0</div>
+
+    <div class="toolbar">
+      <button id="backBtn">←</button>
+      <button id="forwardBtn">→</button>
+      <button id="refreshBtn">⟳</button>
+      <button id="homeBtn">⌂</button>
+      <div class="address-bar">
+        <input type="text" id="urlInput" placeholder="输入网址或搜索关键词">
+        <button id="goBtn">前往</button>
+      </div>
+    </div>
+
+    <div class="browser-area">
+      <div class="start-page" id="startPage">
+        <div class="start-logo">XC Browser</div>
+        <div class="start-desc">输入网址或搜索关键词</div>
+        <div class="start-links">
+          <span class="start-link" data-url="https://cn.bing.com/">必应</span>
+          <span class="start-link" data-url="https://www.wikipedia.org">维基百科</span>
+          <span class="start-link" data-url="https://github.com">GitHub</span>
+          <span class="start-link" data-url="https://example.com">示例网站</span>
+        </div>
+      </div>
+      <iframe id="webFrame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
+      <div class="version">v5.1.0</div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-url" id="bottomUrl">https://cn.bing.com/</div>
+      <button class="bottom-btn" id="openExternalBtn">前往浏览器</button>
+    </div>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('urlInput');
+    const goBtn = document.getElementById('goBtn');
+    const backBtn = document.getElementById('backBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const startPage = document.getElementById('startPage');
+    const webFrame = document.getElementById('webFrame');
+    const bottomUrl = document.getElementById('bottomUrl');
+    const openExternalBtn = document.getElementById('openExternalBtn');
+
+    let currentUrl = 'https://cn.bing.com/';
+
+    function isUrl(input) {
+      const trimmed = input.trim();
+      return /^https?:\/\//i.test(trimmed) ||
+             /^www\./i.test(trimmed) ||
+             /^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/.test(trimmed);
+    }
+
+    function buildSearchUrl(keyword) {
+      return 'https://cn.bing.com/search?q=' + encodeURIComponent(keyword.trim());
+    }
+
+    function normalizeUrl(input) {
+      let url = input.trim();
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      return url;
+    }
+
+    function showStartPage() {
+      currentUrl = '';
+      urlInput.value = '';
+      startPage.style.display = 'flex';
+      webFrame.classList.remove('show');
+      webFrame.src = '';
+      bottomUrl.textContent = '';
+    }
+
+    function tryLoad(url) {
+      currentUrl = url;
+      urlInput.value = url;
+      startPage.style.display = 'none';
+      webFrame.classList.add('show');
+      webFrame.src = url;
+      bottomUrl.textContent = url;
+    }
+
+    function go() {
+      const input = urlInput.value.trim();
+      if (!input) return;
+      const url = isUrl(input) ? normalizeUrl(input) : buildSearchUrl(input);
+      tryLoad(url);
+    }
+
+    goBtn.onclick = go;
+    urlInput.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+
+    backBtn.onclick = () => { try { webFrame.contentWindow.history.back(); } catch (e) {} };
+    forwardBtn.onclick = () => { try { webFrame.contentWindow.history.forward(); } catch (e) {} };
+    refreshBtn.onclick = () => { if (currentUrl) tryLoad(currentUrl); };
+
+    homeBtn.onclick = showStartPage;
+
+    openExternalBtn.onclick = () => {
+      if (currentUrl) window.open(currentUrl, '_blank');
+    };
+
+    document.querySelectorAll('.start-link').forEach(link => {
+      link.onclick = () => {
+        urlInput.value = link.dataset.url;
+        go();
+      };
+    });
+  </script>
+
+</body>
+</html>

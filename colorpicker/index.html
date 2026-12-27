@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 颜色选择器</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:480px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:30px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); text-align:center; position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:20px;
+    }
+    .preview {
+      width:100%; height:150px; border-radius:12px; border:1px solid #1e2e3c;
+      margin-bottom:16px; transition:0.2s;
+    }
+    input[type="color"] {
+      width:100px; height:50px; cursor:pointer; border:none; background:transparent;
+    }
+    .color-info {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:12px; font-size:14px; color:#f0f6fc; margin-top:14px;
+      font-family:monospace; letter-spacing:1px;
+    }
+    .btn {
+      background:#16212c; border:1px solid #2a3a4a; color:#cfe1f0;
+      padding:10px 20px; border-radius:10px; cursor:pointer; font-size:14px;
+      margin-top:12px; font-family:inherit;
+    }
+    .btn:hover { background:#1d2c3a; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 颜色选择器 · SitrireOS 7.0</div>
+
+  <div class="preview" id="preview"></div>
+
+  <input type="color" id="colorPicker" value="#4caf50">
+
+  <div class="color-info" id="colorInfo">#4CAF50</div>
+
+  <button class="btn" id="copyBtn">复制颜色值</button>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  const preview = document.getElementById('preview');
+  const colorPicker = document.getElementById('colorPicker');
+  const colorInfo = document.getElementById('colorInfo');
+
+  function updateColor() {
+    const color = colorPicker.value;
+    preview.style.background = color;
+    colorInfo.textContent = color.toUpperCase();
+  }
+
+  colorPicker.oninput = updateColor;
+
+  document.getElementById('copyBtn').onclick = () => {
+    navigator.clipboard.writeText(colorPicker.value.toUpperCase());
+    alert('已复制 ' + colorPicker.value.toUpperCase());
+  };
+
+  updateColor();
+</script>
+
+</body>
+</html>

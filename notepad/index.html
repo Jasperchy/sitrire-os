@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 便签</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 640px;
+      max-width: 95vw;
+      height: 90vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .toolbar button:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .toolbar button.danger {
+      background: #3a1b1b;
+      border-color: #5c2a2a;
+      color: #f0b0b0;
+    }
+
+    textarea {
+      flex: 1;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.7;
+      resize: none;
+      outline: none;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    textarea:focus {
+      border-color: #3b5c78;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #3c5569;
+      text-align: center;
+    }
+
+    .version {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 10px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC 便签 · SitrireOS 7.0</div>
+
+    <div class="toolbar">
+      <button id="saveBtn">保存</button>
+      <button id="clearBtn" class="danger">清空</button>
+      <button id="exportBtn">导出</button>
+    </div>
+
+    <textarea id="noteArea" placeholder="在这里写点什么..."></textarea>
+
+    <div class="status" id="status">自动保存已开启</div>
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <script>
+    const noteArea = document.getElementById('noteArea');
+    const saveBtn = document.getElementById('saveBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const status = document.getElementById('status');
+
+    // 加载
+    noteArea.value = localStorage.getItem('xcNote') || '';
+
+    function save() {
+      localStorage.setItem('xcNote', noteArea.value);
+      const now = new Date();
+      status.textContent = '已保存 ' + now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function autoSave() {
+      localStorage.setItem('xcNote', noteArea.value);
+      status.textContent = '已自动保存';
+    }
+
+    saveBtn.addEventListener('click', save);
+
+    clearBtn.addEventListener('click', () => {
+      if (confirm('确定清空吗？')) {
+        noteArea.value = '';
+        localStorage.setItem('xcNote', '');
+        status.textContent = '已清空';
+      }
+    });
+
+    exportBtn.addEventListener('click', () => {
+      const blob = new Blob([noteArea.value], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'XC便签.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    let autoSaveTimer = null;
+    noteArea.addEventListener('input', () => {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(autoSave, 800);
+    });
+  </script>
+
+</body>
+</html>

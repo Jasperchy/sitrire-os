@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Paint Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 820px;
+      max-width: 97vw;
+      height: 92vh;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tool-group {
+      display: flex;
+      gap: 4px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .tool-btn {
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: #1b2a38;
+    }
+
+    .tool-btn.active {
+      background: #1b2a38;
+      border: 1px solid #3b5c78;
+    }
+
+    .tool-btn.danger {
+      color: #f0b0b0;
+    }
+
+    .tool-btn.danger:hover {
+      background: #3a1b1b;
+    }
+
+    .separator {
+      width: 1px;
+      height: 28px;
+      background: #1e2e3c;
+      margin: 0 4px;
+    }
+
+    input[type="color"] {
+      width: 36px;
+      height: 36px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      width: 90px;
+      cursor: pointer;
+    }
+
+    .toolbar label {
+      font-size: 12px;
+      color: #7f9bb0;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      border: 1px solid #1e2e3c;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #3c5569;
+      text-align: center;
+    }
+
+    .version {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: 10px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Paint Pro · SitrireOS 7.0</div>
+
+    <div class="toolbar">
+      <div class="tool-group">
+        <button class="tool-btn active" data-tool="pen" title="钢笔">🖊️</button>
+        <button class="tool-btn" data-tool="pencil" title="铅笔">✏️</button>
+        <button class="tool-btn" data-tool="brush" title="毛笔">🖌️</button>
+        <button class="tool-btn" data-tool="spray" title="喷枪">💨</button>
+        <button class="tool-btn" data-tool="marker" title="马克笔">🖍️</button>
+        <button class="tool-btn" data-tool="eraser" title="橡皮">🧹</button>
+      </div>
+
+      <div class="separator"></div>
+
+      <input type="color" id="colorPicker" value="#000000">
+      <label>粗细</label>
+      <input type="range" id="sizeRange" min="1" max="40" value="5">
+      <span id="sizeLabel" style="font-size:12px;color:#90a8bb;min-width:20px;">5</span>
+
+      <label>不透明度</label>
+      <input type="range" id="opacityRange" min="5" max="100" value="100">
+      <span id="opacityLabel" style="font-size:12px;color:#90a8bb;min-width:30px;">100%</span>
+
+      <div class="separator"></div>
+
+      <div class="tool-group">
+        <button class="tool-btn" id="undoBtn" title="撤销">↩️</button>
+        <button class="tool-btn" id="redoBtn" title="重做">↪️</button>
+        <button class="tool-btn" id="clearBtn" title="清空">🗑️</button>
+        <button class="tool-btn" id="saveBtn" title="保存">💾</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="paintCanvas"></canvas>
+    </div>
+
+    <div class="status" id="status">钢笔模式</div>
+    <div class="version">v2.0.0</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('paintCanvas');
+    const ctx = canvas.getContext('2d');
+    const colorPicker = document.getElementById('colorPicker');
+    const sizeRange = document.getElementById('sizeRange');
+    const sizeLabel = document.getElementById('sizeLabel');
+    const opacityRange = document.getElementById('opacityRange');
+    const opacityLabel = document.getElementById('opacityLabel');
+    const status = document.getElementById('status');
+    const undoBtn = document.getElementById('undoBtn');
+    const redoBtn = document.getElementById('redoBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const saveBtn = document.getElementById('saveBtn');
+
+    let drawing = false;
+    let currentTool = 'pen';
+    let undoStack = [];
+    let redoStack = [];
+
+    const toolNames = {
+      pen: '钢笔',
+      pencil: '铅笔',
+      brush: '毛笔',
+      spray: '喷枪',
+      marker: '马克笔',
+      eraser: '橡皮'
+    };
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const oldData = canvas.width > 0 ? ctx.getImageData(0, 0, canvas.width, canvas.height) : null;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (oldData) {
+        ctx.putImageData(oldData, 0, 0);
+      }
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function saveState() {
+      undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (undoStack.length > 20) undoStack.shift();
+      redoStack = [];
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      saveState();
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+      const pos = getPos(e);
+      const size = parseInt(sizeRange.value);
+      const opacity = parseInt(opacityRange.value) / 100;
+
+      ctx.globalAlpha = opacity;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (currentTool === 'eraser') {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = size * 3;
+      } else {
+        ctx.strokeStyle = colorPicker.value;
+        ctx.lineWidth = size;
+      }
+
+      if (currentTool === 'pencil') {
+        ctx.globalAlpha = opacity * 0.7;
+        ctx.lineWidth = Math.max(1, size * 0.6);
+      }
+
+      if (currentTool === 'brush') {
+        ctx.lineWidth = size * 1.8;
+      }
+
+      if (currentTool === 'marker') {
+        ctx.globalAlpha = opacity * 0.4;
+        ctx.lineWidth = size * 1.5;
+      }
+
+      if (currentTool === 'spray') {
+        ctx.lineWidth = 1;
+        for (let i = 0; i < size; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.random() * size * 2;
+          const sx = pos.x + Math.cos(angle) * dist;
+          const sy = pos.y + Math.sin(angle) * dist;
+          ctx.fillStyle = colorPicker.value;
+          ctx.globalAlpha = opacity * 0.3;
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+      } else {
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
+    function stopDraw() {
+      drawing = false;
+      ctx.globalAlpha = 1;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseleave', stopDraw);
+
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTool = btn.dataset.tool;
+        status.textContent = toolNames[currentTool] + '模式';
+      });
+    });
+
+    sizeRange.addEventListener('input', () => {
+      sizeLabel.textContent = sizeRange.value;
+    });
+
+    opacityRange.addEventListener('input', () => {
+      opacityLabel.textContent = opacityRange.value + '%';
+    });
+
+    undoBtn.addEventListener('click', () => {
+      if (undoStack.length === 0) return;
+      redoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      ctx.putImageData(undoStack.pop(), 0, 0);
+    });
+
+    redoBtn.addEventListener('click', () => {
+      if (redoStack.length === 0) return;
+      undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      ctx.putImageData(redoStack.pop(), 0, 0);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (confirm('确定清空画布吗？')) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        undoStack = [];
+        redoStack = [];
+      }
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'XC画板Pro.png';
+      a.click();
+    });
+  </script>
+
+</body>
+</html>

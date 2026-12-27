@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SitrireOS 7.0 Mobile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .desktop {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #0d1420, #111c2a);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .desktop-icons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 18px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+    }
+
+    .desktop-icon {
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+      padding: 14px 4px;
+      border-radius: 16px;
+      background: transparent;
+      border: none;
+      color: #e8f0f8;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .desktop-icon:active {
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(0.94);
+    }
+
+    .icon-img {
+      font-size: 44px;
+      margin-bottom: 6px;
+      display: block;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .icon-label {
+      font-size: 12px;
+      color: #f0f6fc;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      word-break: break-all;
+    }
+
+    .taskbar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(10, 16, 24, 0.95);
+      border-top: 1px solid #2a3a4a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    .start-btn {
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+      font-size: 16px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      touch-action: manipulation;
+    }
+
+    .start-btn:active {
+      background: #24503a;
+    }
+
+    .taskbar-time {
+      font-size: 15px;
+      color: #90a8bb;
+      letter-spacing: 1px;
+    }
+
+    .app-window {
+      position: absolute;
+      width: 100vw;
+      height: calc(100vh - 60px);
+      top: 0;
+      left: 0;
+      background: #111820;
+      display: none;
+      flex-direction: column;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .app-window.active {
+      display: flex;
+    }
+
+    .app-titlebar {
+      height: 48px;
+      background: #0e151d;
+      border-bottom: 1px solid #1e2e3c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+
+    .app-titlebar span {
+      font-size: 15px;
+      color: #90a8bb;
+    }
+
+    .app-close {
+      background: transparent;
+      border: none;
+      color: #6c879c;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+      touch-action: manipulation;
+    }
+
+    .app-close:active {
+      background: #3a1b1b;
+      color: #f0b0b0;
+    }
+
+    .app-frame {
+      flex: 1;
+      background: #0b0f14;
+    }
+
+    .app-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0b0f14;
+    }
+
+    .start-menu {
+      position: absolute;
+      bottom: 72px;
+      left: 12px;
+      right: 12px;
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      display: none;
+      padding: 14px;
+      z-index: 30;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .start-menu.show {
+      display: block;
+    }
+
+    .start-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: #cfe1f0;
+      font-size: 16px;
+      transition: 0.15s;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .start-menu-item:active {
+      background: #1b2a38;
+    }
+
+    .start-menu-item .icon-img {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .start-menu-divider {
+      height: 1px;
+      background: #1e2e3c;
+      margin: 10px 0;
+    }
+
+    .start-menu-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #3c5569;
+      letter-spacing: 2px;
+      margin-top: 8px;
+    }
+
+    .wallpaper-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wallpaper-text h1 {
+      font-size: 36px;
+      font-weight: 300;
+      color: rgba(240, 246, 252, 0.1);
+      letter-spacing: 6px;
+      white-space: nowrap;
+    }
+
+    .wallpaper-text p {
+      font-size: 13px;
+      color: rgba(144, 168, 187, 0.15);
+      letter-spacing: 3px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desktop">
+    <div class="wallpaper-text">
+      <h1>SitrireOS 7.0</h1>
+      <p>THE NEU 旗下</p>
+    </div>
+
+    <div class="desktop-icons" id="desktopIcons"></div>
+
+    <div class="app-window" id="appWindow">
+      <div class="app-titlebar">
+        <span id="appTitle">App</span>
+        <button class="app-close" id="appClose">✕</button>
+      </div>
+      <div class="app-frame">
+        <iframe id="appFrame" src=""></iframe>
+      </div>
+    </div>
+
+    <div class="start-menu" id="startMenu"></div>
+
+    <div class="taskbar">
+      <button class="start-btn" id="startBtn">Sitrire</button>
+      <span class="taskbar-time" id="taskbarTime">--:--</span>
+    </div>
+  </div>
+
+  <script>
+    const apps = {
+      clock:      { title: 'XC Clock',           url: 'XC Clock Pro.html',    icon: '🕒' },
+      weather:    { title: 'XC Weather',          url: 'XC Weather.html',      icon: '🌤️' },
+      todo:       { title: 'XC To-Do List',      url: 'XC To-Do List.html',   icon: '✅' },
+      calculator: { title: 'XC Calculator',      url: 'XC Calculator.html',   icon: '🔢' },
+      calendar:   { title: 'XC Calendar',        url: 'XC Calendar.html',     icon: '📅' },
+      browser:    { title: 'XC Browser',         url: 'XC Browser.html',      icon: '🌐' },
+      files:      { title: 'XC Files',           url: 'XC Files.html',        icon: '📁' },
+      notepad:    { title: 'XC Notepad',         url: 'XC Notepad.html',      icon: '📝' },
+      paint:      { title: 'XC Paint Pro',       url: 'XC Paint Pro.html',    icon: '🎨' },
+      translator: { title: 'XC Translator',      url: 'XC-Translator.html',   icon: '🌍' },
+      settings:   { title: 'XC Settings',        url: 'XC Settings.html',     icon: '⚙️' },
+      password:   { title: 'XC Password',        url: 'XC-Password.html',     icon: '🔐' },
+      screenshot: { title: 'XC Screenshot',      url: 'XC-Screenshot.html',   icon: '🖼️' },
+      clipboard:  { title: 'XC Clipboard',       url: 'XC-Clipboard.html',    icon: '📋' },
+      taskmgr:    { title: 'XC Task Manager',    url: 'XC-TaskManager.html',  icon: '📊' },
+      flashlight: { title: 'XC 手电筒',          url: 'XC-Flashlight.html',   icon: '🔦' },
+      ruler:      { title: 'XC 尺子',            url: 'XC-Ruler.html',        icon: '📏' },
+      counter:    { title: 'XC 计数器',          url: 'XC-Counter.html',      icon: '🔢' },
+      draw:       { title: 'XC 抽签',            url: 'XC-Draw.html',         icon: '🎲' },
+      countdown:  { title: 'XC 倒计时日',        url: 'XC-Countdown.html',    icon: '📅' },
+      colorpick:  { title: 'XC 颜色选择器',      url: 'XC-ColorPicker.html',  icon: '🎨' },
+      bmi:        { title: 'XC BMI',             url: 'XC-BMI.html',          icon: '⚖️' },
+      mortgage:   { title: 'XC 房贷计算',        url: 'XC-Mortgage.html',     icon: '🏠' },
+      age:        { title: 'XC 年龄计算',        url: 'XC-Age.html',          icon: '🎂' }
+    };
+
+    const appWindow = document.getElementById('appWindow');
+    const appTitle = document.getElementById('appTitle');
+    const appFrame = document.getElementById('appFrame');
+    const appClose = document.getElementById('appClose');
+    const startMenu = document.getElementById('startMenu');
+    const startBtn = document.getElementById('startBtn');
+    const taskbarTime = document.getElementById('taskbarTime');
+    const desktopIcons = document.getElementById('desktopIcons');
+
+    function buildIcons() {
+      desktopIcons.innerHTML = '';
+      Object.keys(apps).forEach(key => {
+        const app = apps[key];
+        const btn = document.createElement('button');
+        btn.className = 'desktop-icon';
+        btn.innerHTML = `<span class="icon-img">${app.icon}</span><span class="icon-label">${app.title}</span>`;
+        btn.onclick = () => openApp(key);
+        desktopIcons.appendChild(btn);
+      });
+    }
+
+    function buildStartMenu() {
+      startMenu.innerHTML = '';
+      Object.keys(apps).forEach(key => {
+        const app = apps[key];
+        const btn = document.createElement('button');
+        btn.className = 'start-menu-item';
+        btn.innerHTML = `<span class="icon-img">${app.icon}</span> ${app.title}`;
+        btn.onclick = () => openApp(key);
+        startMenu.appendChild(btn);
+      });
+      startMenu.innerHTML += '<div class="start-menu-divider"></div>';
+      startMenu.innerHTML += '<div class="start-menu-footer">SitrireOS 7.0 · THE NEU 旗下</div>';
+    }
+
+    function openApp(appId) {
+      const app = apps[appId];
+      if (!app) return;
+      appTitle.textContent = app.title;
+      appFrame.src = app.url;
+      appWindow.classList.add('active');
+      startMenu.classList.remove('show');
+    }
+
+    function closeApp() {
+      appWindow.classList.remove('active');
+      appFrame.src = '';
+    }
+
+    startBtn.onclick = () => startMenu.classList.toggle('show');
+    appClose.onclick = closeApp;
+
+    function updateTime() {
+      const now = new Date();
+      taskbarTime.textContent = now.toLocaleTimeString('zh-CN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+    }
+
+    buildIcons();
+    buildStartMenu();
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+
+</body>
+</html>

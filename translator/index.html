@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 翻译</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:640px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:22px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:16px; text-align:center;
+    }
+    .lang-row {
+      display:flex; gap:10px; margin-bottom:12px; align-items:center;
+    }
+    .lang-row select {
+      flex:1; background:#0e151d; border:1px solid #1e2e3c; color:#cfe1f0;
+      padding:10px; border-radius:10px; font-size:14px; outline:none;
+    }
+    .lang-row select:focus { border-color:#3b5c78; }
+    .swap-btn {
+      background:#16212c; border:1px solid #2a3a4a; color:#cfe1f0;
+      padding:10px 14px; border-radius:10px; cursor:pointer; font-size:16px;
+    }
+    textarea {
+      width:100%; background:#0e151d; border:1px solid #1e2e3c; color:#f0f6fc;
+      padding:14px; border-radius:12px; font-size:15px; line-height:1.6;
+      resize:vertical; min-height:120px; outline:none; font-family:inherit;
+    }
+    textarea:focus { border-color:#3b5c78; }
+    .translate-btn {
+      width:100%; background:#1b3a2a; border:1px solid #2a5c3a; color:#d0f0dd;
+      padding:12px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:bold;
+      margin:12px 0; font-family:inherit;
+    }
+    .result-box {
+      background:#0e151d; border:1px solid #1e2e3c; border-radius:12px;
+      padding:14px; min-height:100px; font-size:15px; color:#f0f6fc;
+      line-height:1.6; white-space:pre-wrap; word-break:break-word;
+    }
+    .status { margin-top:10px; font-size:12px; color:#3c5569; text-align:center; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 翻译 · SitrireOS 7.0</div>
+
+  <div class="lang-row">
+    <select id="sourceLang">
+      <option value="zh">简体中文</option>
+      <option value="zh-Hant">繁体中文</option>
+      <option value="en">英文</option>
+      <option value="ja">日文</option>
+      <option value="ko">韩文</option>
+      <option value="fr">法文</option>
+      <option value="de">德文</option>
+      <option value="ru">俄文</option>
+    </select>
+    <button class="swap-btn" id="swapBtn">⇄</button>
+    <select id="targetLang">
+      <option value="zh-Hant">繁体中文</option>
+      <option value="zh">简体中文</option>
+      <option value="en">英文</option>
+      <option value="ja">日文</option>
+      <option value="ko">韩文</option>
+      <option value="fr">法文</option>
+      <option value="de">德文</option>
+      <option value="ru">俄文</option>
+    </select>
+  </div>
+
+  <textarea id="inputText" placeholder="输入要翻译的文字..."></textarea>
+
+  <button class="translate-btn" id="translateBtn">翻译</button>
+
+  <div class="result-box" id="resultBox">翻译结果会显示在这里</div>
+
+  <div class="status" id="status">简繁互转本地完成 · 其他语言在线翻译</div>
+  <div class="version">v1.1.0</div>
+</div>
+
+<script>
+  const sourceLang = document.getElementById('sourceLang');
+  const targetLang = document.getElementById('targetLang');
+  const swapBtn = document.getElementById('swapBtn');
+  const inputText = document.getElementById('inputText');
+  const translateBtn = document.getElementById('translateBtn');
+  const resultBox = document.getElementById('resultBox');
+  const status = document.getElementById('status');
+
+  // 简繁映射表
+  const s2t = {
+    '简':'簡','体':'體','转':'轉','换':'換','语':'語','言':'言','翻':'翻','译':'譯',
+    '输':'輸','入':'入','文':'文','字':'字','结':'結','果':'果','显':'顯','示':'示',
+    '时':'時','间':'間','个':'個','会':'會','为':'為','这':'這','样':'樣','们':'們',
+    '来':'來','去':'去','说':'說','话':'話','电':'電','脑':'腦','软':'軟','件':'件',
+    '硬':'硬','盘':'盤','键':'鍵','鼠':'鼠','标':'標','网':'網','页':'頁','资':'資',
+    '源':'源','开':'開','发':'發','应':'應','用':'用','程':'程','序':'序','设':'設',
+    '备':'備','东':'東','西':'西','南':'南','北':'北','中':'中','国':'國','美':'美',
+    '日':'日','本':'本','韩':'韓','英':'英','法':'法','德':'德','俄':'俄',
+    '天':'天','气':'氣','预':'預','报':'報','温':'溫','度':'度','湿':'濕','风':'風',
+    '速':'速','压':'壓','阳':'陽','光':'光','月':'月','亮':'亮','星':'星','期':'期',
+    '年':'年','月':'月','日':'日','小':'小','陈':'陳','公':'公','司':'司','集':'集',
+    '团':'團','有':'有','限':'限','无':'無','广':'廣','告':'告','易':'易','用':'用',
+    '快':'快','捷':'捷','方':'方','便':'便','高':'高','效':'效','系':'系','统':'統',
+    '桌':'桌','面':'面','任':'任','务':'務','栏':'欄','开':'開','始':'始','菜':'菜',
+    '单':'單','图':'圖','标':'標','窗':'窗','口':'口','关':'關','闭':'閉','最':'最',
+    '小':'小','化':'化','还':'還','原':'原','刷':'刷','新':'新','设':'設','置':'置',
+    '帮':'幫','助':'助','关':'關','于':'於','版':'版','权':'權','所':'所','有':'有'
+  };
+
+  function simplifiedToTraditional(text) {
+    return text.split('').map(ch => s2t[ch] || ch).join('');
+  }
+
+  function traditionalToSimplified(text) {
+    const t2s = {};
+    Object.keys(s2t).forEach(k => { t2s[s2t[k]] = k; });
+    return text.split('').map(ch => t2s[ch] || ch).join('');
+  }
+
+  swapBtn.addEventListener('click', () => {
+    const temp = sourceLang.value;
+    sourceLang.value = targetLang.value;
+    targetLang.value = temp;
+  });
+
+  async function translate() {
+    const text = inputText.value.trim();
+    if (!text) return;
+
+    const src = sourceLang.value;
+    const tgt = targetLang.value;
+
+    // 简繁互转
+    if (src === 'zh' && tgt === 'zh-Hant') {
+      resultBox.textContent = simplifiedToTraditional(text);
+      status.textContent = '简体 → 繁体 · 本地转换完成';
+      return;
+    }
+    if (src === 'zh-Hant' && tgt === 'zh') {
+      resultBox.textContent = traditionalToSimplified(text);
+      status.textContent = '繁体 → 简体 · 本地转换完成';
+      return;
+    }
+
+    // 其他语言用翻译 API
+    status.textContent = '翻译中...';
+    translateBtn.disabled = true;
+
+    try {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${src}|${tgt}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.responseStatus === 200) {
+        resultBox.textContent = data.responseData.translatedText;
+        status.textContent = '翻译完成';
+      } else {
+        resultBox.textContent = '翻译失败，请稍后重试';
+        status.textContent = '失败';
+      }
+    } catch (e) {
+      resultBox.textContent = '网络错误，翻译失败';
+      status.textContent = '失败';
+    }
+
+    translateBtn.disabled = false;
+  }
+
+  translateBtn.addEventListener('click', translate);
+
+  inputText.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.ctrlKey) translate();
+  });
+</script>
+
+</body>
+</html>

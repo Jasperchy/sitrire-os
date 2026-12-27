@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 计数器</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:420px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:30px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); text-align:center; position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:20px;
+    }
+    .count {
+      font-size:100px; font-weight:300; color:#f0f6fc; margin:20px 0;
+      text-shadow:0 0 20px rgba(120,180,255,0.25);
+    }
+    .buttons { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    button {
+      background:#16212c; border:1px solid #2a3a4a; color:#cfe1f0;
+      padding:14px 24px; border-radius:12px; cursor:pointer; font-size:18px;
+      font-family:inherit; transition:0.2s; min-width:70px;
+    }
+    button:hover { background:#1d2c3a; border-color:#3b5c78; }
+    button.green { background:#1b3a2a; border-color:#2a5c3a; color:#d0f0dd; }
+    button.danger { background:#3a1b1b; border-color:#5c2a2a; color:#f0b0b0; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 计数器 · SitrireOS 7.0</div>
+  <div class="count" id="count">0</div>
+  <div class="buttons">
+    <button id="minusBtn">−1</button>
+    <button id="plusBtn" class="green">+1</button>
+    <button id="resetBtn" class="danger">重置</button>
+  </div>
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  let count = parseInt(localStorage.getItem('xcCounter') || '0');
+  const countEl = document.getElementById('count');
+  countEl.textContent = count;
+
+  document.getElementById('plusBtn').onclick = () => {
+    count++;
+    localStorage.setItem('xcCounter', count);
+    countEl.textContent = count;
+  };
+
+  document.getElementById('minusBtn').onclick = () => {
+    count--;
+    localStorage.setItem('xcCounter', count);
+    countEl.textContent = count;
+  };
+
+  document.getElementById('resetBtn').onclick = () => {
+    count = 0;
+    localStorage.setItem('xcCounter', count);
+    countEl.textContent = count;
+  };
+</script>
+
+</body>
+</html>

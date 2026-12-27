@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Password</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:580px; max-width:95vw; max-height:90vh; overflow-y:auto;
+      background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:22px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:16px; text-align:center;
+    }
+    .add-form {
+      display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;
+    }
+    .add-form input {
+      flex:1; min-width:100px; background:#0e151d; border:1px solid #1e2e3c;
+      color:#f0f6fc; padding:10px 12px; border-radius:10px; font-size:13px; outline:none;
+    }
+    .add-form input:focus { border-color:#3b5c78; }
+    .add-form button {
+      background:#1b3a2a; border:1px solid #2a5c3a; color:#d0f0dd;
+      padding:10px 18px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:bold;
+    }
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .item {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .info { flex:1; min-width:0; }
+    .name { font-size:14px; color:#f0f6fc; word-break:break-all; }
+    .account { font-size:12px; color:#90a8bb; margin-top:2px; }
+    .pwd { font-size:13px; color:#7fa5c3; font-family:monospace; }
+    .actions { display:flex; gap:6px; }
+    .actions button {
+      background:transparent; border:none; color:#6c879c; cursor:pointer;
+      font-size:16px; padding:4px 6px; border-radius:6px;
+    }
+    .actions button:hover { background:#1a2530; color:#f0b0b0; }
+    .empty { text-align:center; color:#3c5569; font-size:14px; padding:30px 0; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC Password · SitrireOS 7.0</div>
+
+  <div class="add-form">
+    <input type="text" id="siteInput" placeholder="网站/应用名">
+    <input type="text" id="accountInput" placeholder="账号">
+    <input type="text" id="pwdInput" placeholder="密码">
+    <button id="addBtn">添加</button>
+  </div>
+
+  <div class="list" id="pwdList"></div>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('xcPasswords') || '[]');
+  const pwdList = document.getElementById('pwdList');
+
+  function save() { localStorage.setItem('xcPasswords', JSON.stringify(items)); }
+
+  function render() {
+    if (items.length === 0) {
+      pwdList.innerHTML = '<div class="empty">暂无密码</div>';
+      return;
+    }
+    pwdList.innerHTML = '';
+    items.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <div class="info">
+          <div class="name">${item.site}</div>
+          <div class="account">${item.account}</div>
+          <div class="pwd">${item.password}</div>
+        </div>
+        <div class="actions">
+          <button onclick="copyPwd(${idx})">📋</button>
+          <button onclick="deletePwd(${idx})">🗑️</button>
+        </div>
+      `;
+      pwdList.appendChild(div);
+    });
+  }
+
+  window.copyPwd = (idx) => {
+    navigator.clipboard.writeText(items[idx].password);
+    alert('密码已复制');
+  };
+
+  window.deletePwd = (idx) => {
+    if (confirm('删除这条密码？')) {
+      items.splice(idx, 1);
+      save();
+      render();
+    }
+  };
+
+  document.getElementById('addBtn').onclick = () => {
+    const site = document.getElementById('siteInput').value.trim();
+    const account = document.getElementById('accountInput').value.trim();
+    const password = document.getElementById('pwdInput').value.trim();
+    if (!site || !account || !password) {
+      alert('请填写完整');
+      return;
+    }
+    items.unshift({ site, account, password });
+    save();
+    render();
+    document.getElementById('siteInput').value = '';
+    document.getElementById('accountInput').value = '';
+    document.getElementById('pwdInput').value = '';
+  };
+
+  render();
+</script>
+
+</body>
+</html>

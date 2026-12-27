@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 倒计时日</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:480px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:30px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); text-align:center; position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:20px;
+    }
+    .days {
+      font-size:80px; font-weight:300; color:#90c8f0;
+      text-shadow:0 0 20px rgba(120,180,255,0.3); margin:10px 0;
+    }
+    .label { font-size:14px; color:#90a8bb; }
+    input[type="date"] {
+      background:#0e151d; border:1px solid #1e2e3c; color:#f0f6fc;
+      padding:12px; border-radius:12px; font-size:16px; outline:none; margin-top:16px;
+    }
+    input[type="date"]:focus { border-color:#3b5c78; }
+    .name-input {
+      background:#0e151d; border:1px solid #1e2e3c; color:#f0f6fc;
+      padding:12px; border-radius:12px; font-size:14px; outline:none; margin-top:10px;
+      width:80%; text-align:center; font-family:inherit;
+    }
+    .name-input:focus { border-color:#3b5c78; }
+    .event-name { font-size:18px; color:#f0f6fc; margin-bottom:6px; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 倒计时日 · SitrireOS 7.0</div>
+
+  <div class="event-name" id="eventName">距离目标日期</div>
+  <div class="days" id="days">--</div>
+  <div class="label">天</div>
+
+  <div>
+    <input type="date" id="targetDate">
+  </div>
+  <div>
+    <input type="text" class="name-input" id="eventInput" placeholder="事件名称，例如：高考">
+  </div>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  const daysEl = document.getElementById('days');
+  const eventNameEl = document.getElementById('eventName');
+  const targetDate = document.getElementById('targetDate');
+  const eventInput = document.getElementById('eventInput');
+
+  const savedDate = localStorage.getItem('xcCountdownDate');
+  const savedName = localStorage.getItem('xcCountdownName');
+
+  if (savedDate) targetDate.value = savedDate;
+  if (savedName) {
+    eventInput.value = savedName;
+    eventNameEl.textContent = '距离 ' + savedName;
+  }
+
+  function update() {
+    if (!targetDate.value) {
+      daysEl.textContent = '--';
+      return;
+    }
+    localStorage.setItem('xcCountdownDate', targetDate.value);
+
+    if (eventInput.value.trim()) {
+      localStorage.setItem('xcCountdownName', eventInput.value.trim());
+      eventNameEl.textContent = '距离 ' + eventInput.value.trim();
+    }
+
+    const target = new Date(targetDate.value);
+    const now = new Date();
+    const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    daysEl.textContent = diff >= 0 ? diff : '已过 ' + Math.abs(diff);
+  }
+
+  targetDate.onchange = update;
+  eventInput.oninput = () => {
+    if (eventInput.value.trim()) {
+      localStorage.setItem('xcCountdownName', eventInput.value.trim());
+      eventNameEl.textContent = '距离 ' + eventInput.value.trim();
+    }
+  };
+
+  update();
+</script>
+
+</body>
+</html>

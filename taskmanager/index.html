@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Task Manager</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:600px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:22px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:16px; text-align:center;
+    }
+    .sys-info {
+      display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px;
+    }
+    .info-card {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:14px; text-align:center;
+    }
+    .info-label { font-size:11px; color:#58748a; letter-spacing:1px; }
+    .info-value { font-size:20px; color:#90c8f0; margin-top:4px; }
+    .app-list { display:flex; flex-direction:column; gap:8px; }
+    .app-item {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:12px 14px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .app-name { font-size:14px; color:#f0f6fc; }
+    .app-status { font-size:12px; color:#4cd97b; }
+    .app-status.bg { color:#f0d8a0; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC Task Manager · SitrireOS 7.0</div>
+
+  <div class="sys-info">
+    <div class="info-card">
+      <div class="info-label">系统</div>
+      <div class="info-value">SitrireOS</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">版本</div>
+      <div class="info-value">7.0</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">运行中应用</div>
+      <div class="info-value" id="runningCount">0</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">内存状态</div>
+      <div class="info-value" id="memStatus">正常</div>
+    </div>
+  </div>
+
+  <div class="app-list" id="appList"></div>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  const apps = [
+    { name: 'XC Clock Pro', status: '运行中', bg: false },
+    { name: 'XC Calculator', status: '运行中', bg: false },
+    { name: 'XC Weather', status: '后台', bg: true },
+    { name: 'XC To-Do List', status: '运行中', bg: false },
+    { name: 'XC Browser', status: '后台', bg: true },
+    { name: 'XC Files', status: '运行中', bg: false }
+  ];
+
+  const appList = document.getElementById('appList');
+  document.getElementById('runningCount').textContent = apps.filter(a => !a.bg).length;
+
+  apps.forEach(app => {
+    const div = document.createElement('div');
+    div.className = 'app-item';
+    div.innerHTML = `
+      <div class="app-name">${app.name}</div>
+      <div class="app-status ${app.bg ? 'bg' : ''}">${app.status}</div>
+    `;
+    appList.appendChild(div);
+  });
+</script>
+
+</body>
+</html>

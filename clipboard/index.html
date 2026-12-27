@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC 剪贴板</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:580px; max-width:95vw; height:90vh; overflow-y:auto;
+      background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:22px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:16px; text-align:center;
+    }
+    .add-row { display:flex; gap:8px; margin-bottom:14px; }
+    .add-row textarea {
+      flex:1; background:#0e151d; border:1px solid #1e2e3c; color:#f0f6fc;
+      padding:10px; border-radius:10px; font-size:14px; resize:vertical; min-height:60px;
+      outline:none; font-family:inherit;
+    }
+    .add-row button {
+      background:#1b3a2a; border:1px solid #2a5c3a; color:#d0f0dd;
+      padding:10px 18px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:bold;
+      font-family:inherit;
+    }
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .item {
+      background:#0e151d; border:1px solid #1a2530; border-radius:10px;
+      padding:10px 14px; display:flex; gap:10px; align-items:flex-start;
+    }
+    .item-text { flex:1; font-size:14px; color:#f0f6fc; word-break:break-all; white-space:pre-wrap; }
+    .item-actions { display:flex; flex-direction:column; gap:4px; }
+    .item-actions button {
+      background:transparent; border:none; color:#6c879c; cursor:pointer;
+      font-size:14px; padding:2px 6px; border-radius:6px;
+    }
+    .item-actions button:hover { background:#1a2530; color:#f0b0b0; }
+    .empty { text-align:center; color:#3c5569; font-size:14px; padding:30px 0; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 剪贴板 · SitrireOS 7.0</div>
+
+  <div class="add-row">
+    <textarea id="clipInput" placeholder="粘贴或输入内容..."></textarea>
+    <button id="addBtn">保存</button>
+  </div>
+
+  <div class="list" id="clipList"></div>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  let clips = JSON.parse(localStorage.getItem('xcClips') || '[]');
+  const clipList = document.getElementById('clipList');
+
+  function save() { localStorage.setItem('xcClips', JSON.stringify(clips)); }
+
+  function render() {
+    if (clips.length === 0) {
+      clipList.innerHTML = '<div class="empty">暂无剪贴内容</div>';
+      return;
+    }
+    clipList.innerHTML = '';
+    clips.forEach((text, idx) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <div class="item-text">${text}</div>
+        <div class="item-actions">
+          <button onclick="copyClip(${idx})">📋</button>
+          <button onclick="deleteClip(${idx})">🗑️</button>
+        </div>
+      `;
+      clipList.appendChild(div);
+    });
+  }
+
+  window.copyClip = (idx) => {
+    navigator.clipboard.writeText(clips[idx]);
+    alert('已复制');
+  };
+
+  window.deleteClip = (idx) => {
+    clips.splice(idx, 1);
+    save();
+    render();
+  };
+
+  document.getElementById('addBtn').onclick = () => {
+    const text = document.getElementById('clipInput').value.trim();
+    if (!text) return;
+    clips.unshift(text);
+    save();
+    render();
+    document.getElementById('clipInput').value = '';
+  };
+
+  render();
+</script>
+
+</body>
+</html>

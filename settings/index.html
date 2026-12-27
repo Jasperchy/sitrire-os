@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>XC Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 560px;
+      max-width: 95vw;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: #7f9bb0;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #1a2530;
+      padding-bottom: 6px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      gap: 12px;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      color: #cfe1f0;
+    }
+
+    .setting-desc {
+      font-size: 11px;
+      color: #58748a;
+      margin-top: 2px;
+    }
+
+    select,
+    input[type="text"] {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+      min-width: 120px;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: #3b5c78;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: #1a2530;
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle.active {
+      background: #2a5c3a;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle.active::after {
+      left: 23px;
+    }
+
+    .system-info {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #90a8bb;
+      line-height: 1.8;
+    }
+
+    .version {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 10px;
+      color: #3c5569;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Settings · SitrireOS 7.0</div>
+
+    <div class="section">
+      <div class="section-title">显示</div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">主题</div>
+          <div class="setting-desc">选择系统配色</div>
+        </div>
+        <select id="themeSelect">
+          <option value="dark">深色</option>
+          <option value="light">浅色</option>
+          <option value="blue">蓝色</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">无广告</div>
+          <div class="setting-desc">保持开启</div>
+        </div>
+        <div class="toggle active" id="adToggle"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">用户</div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">用户名</div>
+          <div class="setting-desc">显示在系统中</div>
+        </div>
+        <input type="text" id="usernameInput" value="XiaoChen">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">系统信息</div>
+      <div class="system-info" id="systemInfo">
+        系统：SitrireOS 7.0<br>
+        品牌：THE NEU 旗下<br>
+        公司：小陈软件技术科技易用快捷方便高效无广集团有限公司
+      </div>
+    </div>
+
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <script>
+    const themeSelect = document.getElementById('themeSelect');
+    const adToggle = document.getElementById('adToggle');
+    const usernameInput = document.getElementById('usernameInput');
+
+    themeSelect.value = localStorage.getItem('xcTheme') || 'dark';
+    usernameInput.value = localStorage.getItem('xcUsername') || 'XiaoChen';
+
+    themeSelect.addEventListener('change', () => {
+      localStorage.setItem('xcTheme', themeSelect.value);
+    });
+
+    usernameInput.addEventListener('input', () => {
+      localStorage.setItem('xcUsername', usernameInput.value);
+    });
+
+    adToggle.addEventListener('click', () => {
+      // 无广告永远开启，不许关
+      adToggle.classList.add('active');
+    });
+  </script>
+
+</body>
+</html>
