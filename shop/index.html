@@ -1,1 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>小陈商店 - SitrireOS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    html, body {
+      min-height: 100%;
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(145deg, #111820, #0b0f14);
+      padding: 0 16px;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .app {
+      max-width: 1080px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 400;
+      color: #f0f6fc;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #58748a;
+      min-height: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .search-box input,
+    .sort-box select {
+      width: 100%;
+      height: 46px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-box input::placeholder {
+      color: #4c6579;
+    }
+
+    .search-box input:focus,
+    .sort-box select:focus {
+      border-color: #3b5c78;
+      background: #101923;
+    }
+
+    .sort-box {
+      flex: 0 0 168px;
+    }
+
+    .sort-box select {
+      cursor: pointer;
+      color: #cfe1f0;
+      padding-right: 10px;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #111820;
+      border: 1px solid #1e2e3c;
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+
+    .card:hover {
+      border-color: #2f465c;
+      background: #141d27;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tile {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      background: #16232f;
+      border: 1px solid #24384a;
+      color: #9fc4dd;
+    }
+
+    .tile-1 {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #a8e0bf;
+    }
+
+    .tile-2 {
+      background: #2a2438;
+      border-color: #44365c;
+      color: #cdb8ef;
+    }
+
+    .tile-3 {
+      background: #33291c;
+      border-color: #5a4727;
+      color: #e8c98f;
+    }
+
+    .card-name {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #e8f0f8;
+      word-break: break-word;
+    }
+
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid #1a2836;
+      padding-top: 10px;
+    }
+
+    .price-label {
+      font-size: 12px;
+      color: #58748a;
+      letter-spacing: 1px;
+    }
+
+    .price-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: #8fd6aa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .state {
+      text-align: center;
+      color: #6c879c;
+      font-size: 15px;
+      padding: 48px 16px;
+      border: 1px dashed #1e2e3c;
+      border-radius: 14px;
+      background: rgba(17, 24, 32, 0.5);
+    }
+
+    .state.error {
+      color: #e8a9a9;
+      border-color: #4a2525;
+    }
+
+    .state button {
+      display: inline-block;
+      margin-top: 14px;
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .state button:hover {
+      background: #24503a;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #3c5569;
+      padding-top: 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0 12px;
+      }
+
+      .app {
+        padding: 18px 0;
+      }
+
+      .title {
+        font-size: 27px;
+      }
+
+      .toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .search-box {
+        flex: 1 1 100%;
+      }
+
+      .sort-box {
+        flex: 1 1 100%;
+      }
+
+      .search-box input,
+      .sort-box select {
+        height: 44px;
+        font-size: 16px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        padding: 14px 12px;
+        gap: 10px;
+      }
+
+      .card-top {
+        gap: 10px;
+      }
+
+      .tile {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 9px;
+      }
+
+      .card-name {
+        font-size: 15px;
+      }
+
+      .price-value {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">SitrireOS · Shop</div>
+      <h1 class="title">小陈商店</h1>
+      <p class="subtitle" id="summary">正在加载商品…</p>
+    </header>
+
+    <section class="toolbar">
+      <label class="search-box">
+        <span class="sr-only">搜索商品</span>
+        <input id="searchInput" type="search" placeholder="搜索商品，例如 铅芯、尺子、胶带" autocomplete="off">
+      </label>
+      <label class="sort-box">
+        <span class="sr-only">价格排序</span>
+        <select id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+        </select>
+      </label>
+    </section>
+
+    <main class="content">
+      <div class="state" id="state">正在加载商品…</div>
+      <div class="grid" id="grid" hidden></div>
+    </main>
+
+    <footer class="footer">SitrireOS 7.0 · THE NEU 旗下</footer>
+  </div>
+
+  <script>
+    // Worker 与页面同域时留空；分开部署时填 Worker 地址，例如
+    // 'https://sitrire-shop-api.<your-subdomain>.workers.dev'
+    const API_BASE = "https://api/airplanewar.dpdns.org";
+
+    const gridEl = document.getElementById('grid');
+    const stateEl = document.getElementById('state');
+    const summaryEl = document.getElementById('summary');
+    const searchEl = document.getElementById('searchInput');
+    const sortEl = document.getElementById('sortSelect');
+
+    let products = [];
+    let loaded = false;
+
+    function setState(message, isError) {
+      stateEl.textContent = message;
+      stateEl.classList.toggle('error', !!isError);
+      if (isError) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '重试';
+        button.addEventListener('click', loadProducts);
+        stateEl.appendChild(document.createElement('br'));
+        stateEl.appendChild(button);
+      }
+      stateEl.hidden = false;
+      gridEl.hidden = true;
+    }
+
+    function getVisibleProducts() {
+      const query = searchEl.value.trim().toLowerCase();
+      const list = products.filter(function (item) {
+        return !query || String(item.name || '').toLowerCase().indexOf(query) !== -1;
+      });
+
+      if (sortEl.value === 'price-asc') {
+        list.sort(function (a, b) {
+          return a.price - b.price || String(a.name).localeCompare(String(b.name), 'zh');
+        });
+      } else if (sortEl.value === 'price-desc') {
+        list.sort(function (a, b) {
+          return b.price - a.price || String(a.name).localeCompare(String(b.name), 'zh');
+        });
+      }
+
+      return list;
+    }
+
+    function createCard(item, index) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+
+      const tile = document.createElement('span');
+      tile.className = 'tile tile-' + (index % 4);
+      tile.textContent = String(item.name || '?').charAt(0);
+
+      const name = document.createElement('span');
+      name.className = 'card-name';
+      name.textContent = item.name;
+
+      top.appendChild(tile);
+      top.appendChild(name);
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'card-price';
+
+      const label = document.createElement('span');
+      label.className = 'price-label';
+      label.textContent = '价格';
+
+      const value = document.createElement('span');
+      value.className = 'price-value';
+      value.textContent = Number(item.price).toLocaleString('zh-CN');
+
+      priceRow.appendChild(label);
+      priceRow.appendChild(value);
+
+      card.appendChild(top);
+      card.appendChild(priceRow);
+      return card;
+    }
+
+    function renderList() {
+      if (!loaded) return;
+
+      const list = getVisibleProducts();
+      gridEl.innerHTML = '';
+
+      if (!list.length) {
+        summaryEl.textContent = '共 ' + products.length + ' 件商品';
+        setState(products.length ? '没有找到匹配的商品' : '暂无商品', false);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      list.forEach(function (item, index) {
+        fragment.appendChild(createCard(item, index));
+      });
+      gridEl.appendChild(fragment);
+
+      summaryEl.textContent = '共 ' + list.length + ' 件商品';
+      stateEl.hidden = true;
+      gridEl.hidden = false;
+    }
+
+    async function loadProducts() {
+      loaded = false;
+      summaryEl.textContent = '正在加载商品…';
+      setState('正在加载商品…', false);
+
+      try {
+        const response = await fetch(API_BASE + '/api/products', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid product data');
+        }
+        products = data;
+        loaded = true;
+        renderList();
+      } catch (error) {
+        summaryEl.textContent = '商品加载失败';
+        setState('无法加载商品，请检查网络或商品接口地址。', true);
+      }
+    }
+
+    searchEl.addEventListener('input', renderList);
+    sortEl.addEventListener('change', renderList);
+
+    loadProducts();
+  </script>
+</body>
+</html>
