@@ -2,411 +2,491 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <title>SitrireOS 7.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>小陈商店 - SitrireOS</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      min-height: 100%;
       background: #0b0f14;
       color: #e8f0f8;
       font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      user-select: none;
     }
 
-    .desktop {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #0d1420, #111c2a);
-      position: relative;
-      overflow: hidden;
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(145deg, #111820, #0b0f14);
+      padding: 0 16px;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .desktop-icons {
-      display: grid;
-      grid-template-columns: repeat(5, 84px);
-      gap: 6px;
-      padding: 18px;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 5;
-    }
-
-    .desktop-icon {
-      width: 80px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.15s;
-      padding: 10px 4px;
-      border-radius: 12px;
-      background: transparent;
-      border: none;
-      color: #e8f0f8;
-      font-family: inherit;
-    }
-
-    .desktop-icon:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .desktop-icon:active {
-      background: rgba(255, 255, 255, 0.15);
-      transform: scale(0.96);
-    }
-
-    .icon-img {
-      font-size: 32px;
-      margin-bottom: 6px;
-      display: block;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    }
-
-    .icon-label {
-      font-size: 11px;
-      color: #f0f6fc;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-      word-break: break-all;
-    }
-
-    .taskbar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 48px;
-      background: rgba(10, 16, 24, 0.92);
-      border-top: 1px solid #2a3a4a;
+    .app {
+      max-width: 1080px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      z-index: 20;
-      backdrop-filter: blur(10px);
-    }
-
-    .taskbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .start-btn {
-      background: #1b3a2a;
-      border: 1px solid #2a5c3a;
-      color: #d0f0dd;
-      font-size: 14px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: bold;
-    }
-
-    .start-btn:hover {
-      background: #24503a;
-    }
-
-    .taskbar-time {
-      font-size: 13px;
-      color: #90a8bb;
-      letter-spacing: 1px;
-    }
-
-    .taskbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .taskbar-badge {
-      font-size: 12px;
-      color: #58748a;
-      letter-spacing: 2px;
-    }
-
-    .app-window {
-      position: absolute;
-      width: 82vw;
-      height: 82vh;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: #111820;
-      border: 1px solid #2a3a4a;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-      display: none;
       flex-direction: column;
-      z-index: 10;
-      overflow: hidden;
+      padding: 24px 0;
     }
 
-    .app-window.active {
-      display: flex;
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
     }
 
-    .app-titlebar {
-      height: 36px;
-      background: #0e151d;
-      border-bottom: 1px solid #1e2e3c;
+    .brand {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 400;
+      color: #f0f6fc;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #58748a;
+      min-height: 20px;
+    }
+
+    .toolbar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
+      gap: 10px;
+      margin-bottom: 18px;
       flex-shrink: 0;
     }
 
-    .app-titlebar span {
-      font-size: 13px;
-      color: #90a8bb;
+    .search-box {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
-    .app-close {
-      background: transparent;
-      border: none;
-      color: #6c879c;
-      font-size: 18px;
-      cursor: pointer;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .app-close:hover {
-      background: #3a1b1b;
-      color: #f0b0b0;
-    }
-
-    .app-frame {
-      flex: 1;
-      background: #0b0f14;
-    }
-
-    .app-frame iframe {
+    .search-box input,
+    .sort-box select {
       width: 100%;
-      height: 100%;
-      border: none;
-      background: #0b0f14;
+      height: 46px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    .start-menu {
-      position: absolute;
-      bottom: 56px;
-      left: 12px;
-      width: 300px;
-      background: #111820;
-      border: 1px solid #2a3a4a;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-      display: none;
-      padding: 12px;
-      z-index: 30;
-      max-height: 70vh;
-      overflow-y: auto;
+    .search-box input::placeholder {
+      color: #4c6579;
     }
 
-    .start-menu.show {
-      display: block;
+    .search-box input:focus,
+    .sort-box select:focus {
+      border-color: #3b5c78;
+      background: #101923;
     }
 
-    .start-menu-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+    .sort-box {
+      flex: 0 0 168px;
+    }
+
+    .sort-box select {
       cursor: pointer;
       color: #cfe1f0;
-      font-size: 14px;
-      transition: 0.15s;
-      background: transparent;
-      border: none;
-      width: 100%;
-      text-align: left;
+      padding-right: 10px;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #111820;
+      border: 1px solid #1e2e3c;
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+
+    .card:hover {
+      border-color: #2f465c;
+      background: #141d27;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tile {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      background: #16232f;
+      border: 1px solid #24384a;
+      color: #9fc4dd;
+    }
+
+    .tile-1 {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #a8e0bf;
+    }
+
+    .tile-2 {
+      background: #2a2438;
+      border-color: #44365c;
+      color: #cdb8ef;
+    }
+
+    .tile-3 {
+      background: #33291c;
+      border-color: #5a4727;
+      color: #e8c98f;
+    }
+
+    .card-name {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #e8f0f8;
+      word-break: break-word;
+    }
+
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid #1a2836;
+      padding-top: 10px;
+    }
+
+    .price-label {
+      font-size: 12px;
+      color: #58748a;
+      letter-spacing: 1px;
+    }
+
+    .price-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: #8fd6aa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .state {
+      text-align: center;
+      color: #6c879c;
+      font-size: 15px;
+      padding: 48px 16px;
+      border: 1px dashed #1e2e3c;
+      border-radius: 14px;
+      background: rgba(17, 24, 32, 0.5);
+    }
+
+    .state.error {
+      color: #e8a9a9;
+      border-color: #4a2525;
+    }
+
+    .state button {
+      display: inline-block;
+      margin-top: 14px;
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+      padding: 10px 22px;
+      border-radius: 10px;
       font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
     }
 
-    .start-menu-item:hover {
-      background: #1b2a38;
+    .state button:hover {
+      background: #24503a;
     }
 
-    .start-menu-item .icon-img {
-      font-size: 22px;
-      margin: 0;
-    }
-
-    .start-menu-divider {
-      height: 1px;
-      background: #1e2e3c;
-      margin: 8px 0;
-    }
-
-    .start-menu-footer {
+    .footer {
       text-align: center;
-      font-size: 10px;
-      color: #3c5569;
+      font-size: 11px;
       letter-spacing: 2px;
-      margin-top: 6px;
+      color: #3c5569;
+      padding-top: 24px;
     }
 
-    .wallpaper-text {
+    .sr-only {
       position: absolute;
-      top: 50%;
-      left: 55%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .wallpaper-text h1 {
-      font-size: 52px;
-      font-weight: 300;
-      color: rgba(240, 246, 252, 0.1);
-      letter-spacing: 8px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
       white-space: nowrap;
     }
 
-    .wallpaper-text p {
-      font-size: 14px;
-      color: rgba(144, 168, 187, 0.15);
-      letter-spacing: 4px;
-      margin-top: 8px;
+    @media (max-width: 640px) {
+      body {
+        padding: 0 12px;
+      }
+
+      .app {
+        padding: 18px 0;
+      }
+
+      .title {
+        font-size: 27px;
+      }
+
+      .toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .search-box {
+        flex: 1 1 100%;
+      }
+
+      .sort-box {
+        flex: 1 1 100%;
+      }
+
+      .search-box input,
+      .sort-box select {
+        height: 44px;
+        font-size: 16px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        padding: 14px 12px;
+        gap: 10px;
+      }
+
+      .card-top {
+        gap: 10px;
+      }
+
+      .tile {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 9px;
+      }
+
+      .card-name {
+        font-size: 15px;
+      }
+
+      .price-value {
+        font-size: 18px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">SitrireOS · Shop</div>
+      <h1 class="title">小陈商店</h1>
+      <p class="subtitle" id="summary">正在加载商品…</p>
+    </header>
 
-  <div class="desktop">
-    <div class="wallpaper-text">
-      <h1>SitrireOS 7.0</h1>
-      <p>THE NEU 旗下</p>
-    </div>
+    <section class="toolbar">
+      <label class="search-box">
+        <span class="sr-only">搜索商品</span>
+        <input id="searchInput" type="search" placeholder="搜索商品，例如 铅芯、尺子、胶带" autocomplete="off">
+      </label>
+      <label class="sort-box">
+        <span class="sr-only">价格排序</span>
+        <select id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+        </select>
+      </label>
+    </section>
 
-    <div class="desktop-icons" id="desktopIcons"></div>
+    <main class="content">
+      <div class="state" id="state">正在加载商品…</div>
+      <div class="grid" id="grid" hidden></div>
+    </main>
 
-    <div class="app-window" id="appWindow">
-      <div class="app-titlebar">
-        <span id="appTitle">App</span>
-        <button class="app-close" id="appClose">✕</button>
-      </div>
-      <div class="app-frame">
-        <iframe id="appFrame" src=""></iframe>
-      </div>
-    </div>
-
-    <div class="start-menu" id="startMenu"></div>
-
-    <div class="taskbar">
-      <div class="taskbar-left">
-        <button class="start-btn" id="startBtn">Sitrire</button>
-        <span class="taskbar-badge">7.0</span>
-      </div>
-      <div class="taskbar-right">
-        <span class="taskbar-time" id="taskbarTime">--:--</span>
-      </div>
-    </div>
+    <footer class="footer">SitrireOS 7.0 · THE NEU 旗下</footer>
   </div>
 
   <script>
-    const apps = {
-      clock:      { title: 'XC Clock',           url: 'clock/',    icon: '🕒' },
-      weather:    { title: 'XC Weather',          url: 'weather/',      icon: '🌤️' },
-      todo:       { title: 'XC To-Do List',      url: 'todolist/',   icon: '✅' },
-      calculator: { title: 'XC Calculator',      url: 'calculator/',   icon: '🔢' },
-      calendar:   { title: 'XC Calendar',        url: 'calendar/',     icon: '📅' },
-      browser:    { title: 'XC Browser',         url: 'browser/',      icon: '🌐' },
-      files:      { title: 'XC Files',           url: 'files/',        icon: '📁' },
-      notepad:    { title: 'XC Notepad',         url: 'notepad/',      icon: '📝' },
-      paint:      { title: 'XC Paint Pro',       url: 'paintpro/',    icon: '🎨' },
-      translator: { title: 'XC Translator',      url: 'translator/',   icon: '🌍' },
-      settings:   { title: 'XC Settings',        url: 'settings/',     icon: '⚙️' },
-      password:   { title: 'XC Password',        url: 'password/',     icon: '🔐' },
-      screenshot: { title: 'XC Screenshot',      url: 'screenshot/',   icon: '🖼️' },
-      clipboard:  { title: 'XC Clipboard',       url: 'clipboard/',    icon: '📋' },
-      taskmgr:    { title: 'XC Task Manager',    url: 'taskmanager/',  icon: '📊' },
-      flashlight: { title: 'XC 手电筒',          url: 'flashlight/',   icon: '🔦' },
-      ruler:      { title: 'XC 尺子',            url: 'ruler/',        icon: '📏' },
-      counter:    { title: 'XC 计数器',          url: 'counter/',      icon: '🔢' },
-      draw:       { title: 'XC 抽签',            url: 'draw/',         icon: '🎲' },
-      countdown:  { title: 'XC 倒计时日',        url: 'countdown/',    icon: '📅' },
-      colorpick:  { title: 'XC 颜色选择器',      url: 'colorpicker/',  icon: '🎨' },
-      bmi:        { title: 'XC BMI',             url: 'bmi/',          icon: '⚖️' },
-      mortgage:   { title: 'XC 房贷计算',        url: 'mortgage/',     icon: '🏠' },
-      age:        { title: 'XC 年龄计算',        url: 'age/',          icon: '🎂' }
-    };
+    // Worker 与页面同域时留空；分开部署时填 Worker 地址，例如
+    // 'https://sitrire-shop-api.<your-subdomain>.workers.dev'
+    const API_BASE = "https://api/airplanewar.dpdns.org";
 
-    const appWindow = document.getElementById('appWindow');
-    const appTitle = document.getElementById('appTitle');
-    const appFrame = document.getElementById('appFrame');
-    const appClose = document.getElementById('appClose');
-    const startMenu = document.getElementById('startMenu');
-    const startBtn = document.getElementById('startBtn');
-    const taskbarTime = document.getElementById('taskbarTime');
-    const desktopIcons = document.getElementById('desktopIcons');
+    const gridEl = document.getElementById('grid');
+    const stateEl = document.getElementById('state');
+    const summaryEl = document.getElementById('summary');
+    const searchEl = document.getElementById('searchInput');
+    const sortEl = document.getElementById('sortSelect');
 
-    function buildIcons() {
-      desktopIcons.innerHTML = '';
-      Object.keys(apps).forEach(key => {
-        const app = apps[key];
-        const btn = document.createElement('button');
-        btn.className = 'desktop-icon';
-        btn.innerHTML = `<span class="icon-img">${app.icon}</span><span class="icon-label">${app.title}</span>`;
-        btn.onclick = () => openApp(key);
-        desktopIcons.appendChild(btn);
+    let products = [];
+    let loaded = false;
+
+    function setState(message, isError) {
+      stateEl.textContent = message;
+      stateEl.classList.toggle('error', !!isError);
+      if (isError) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '重试';
+        button.addEventListener('click', loadProducts);
+        stateEl.appendChild(document.createElement('br'));
+        stateEl.appendChild(button);
+      }
+      stateEl.hidden = false;
+      gridEl.hidden = true;
+    }
+
+    function getVisibleProducts() {
+      const query = searchEl.value.trim().toLowerCase();
+      const list = products.filter(function (item) {
+        return !query || String(item.name || '').toLowerCase().indexOf(query) !== -1;
       });
+
+      if (sortEl.value === 'price-asc') {
+        list.sort(function (a, b) {
+          return a.price - b.price || String(a.name).localeCompare(String(b.name), 'zh');
+        });
+      } else if (sortEl.value === 'price-desc') {
+        list.sort(function (a, b) {
+          return b.price - a.price || String(a.name).localeCompare(String(b.name), 'zh');
+        });
+      }
+
+      return list;
     }
 
-    function buildStartMenu() {
-      startMenu.innerHTML = '';
-      Object.keys(apps).forEach(key => {
-        const app = apps[key];
-        const btn = document.createElement('button');
-        btn.className = 'start-menu-item';
-        btn.innerHTML = `<span class="icon-img">${app.icon}</span> ${app.title}`;
-        btn.onclick = () => openApp(key);
-        startMenu.appendChild(btn);
+    function createCard(item, index) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+
+      const tile = document.createElement('span');
+      tile.className = 'tile tile-' + (index % 4);
+      tile.textContent = String(item.name || '?').charAt(0);
+
+      const name = document.createElement('span');
+      name.className = 'card-name';
+      name.textContent = item.name;
+
+      top.appendChild(tile);
+      top.appendChild(name);
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'card-price';
+
+      const label = document.createElement('span');
+      label.className = 'price-label';
+      label.textContent = '价格';
+
+      const value = document.createElement('span');
+      value.className = 'price-value';
+      value.textContent = Number(item.price).toLocaleString('zh-CN');
+
+      priceRow.appendChild(label);
+      priceRow.appendChild(value);
+
+      card.appendChild(top);
+      card.appendChild(priceRow);
+      return card;
+    }
+
+    function renderList() {
+      if (!loaded) return;
+
+      const list = getVisibleProducts();
+      gridEl.innerHTML = '';
+
+      if (!list.length) {
+        summaryEl.textContent = '共 ' + products.length + ' 件商品';
+        setState(products.length ? '没有找到匹配的商品' : '暂无商品', false);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      list.forEach(function (item, index) {
+        fragment.appendChild(createCard(item, index));
       });
-      startMenu.innerHTML += '<div class="start-menu-divider"></div>';
-      startMenu.innerHTML += '<div class="start-menu-footer">SitrireOS 7.0 · THE NEU 旗下</div>';
+      gridEl.appendChild(fragment);
+
+      summaryEl.textContent = '共 ' + list.length + ' 件商品';
+      stateEl.hidden = true;
+      gridEl.hidden = false;
     }
 
-    function openApp(appId) {
-      const app = apps[appId];
-      if (!app) return;
-      appTitle.textContent = app.title;
-      appFrame.src = app.url;
-      appWindow.classList.add('active');
-      startMenu.classList.remove('show');
+    async function loadProducts() {
+      loaded = false;
+      summaryEl.textContent = '正在加载商品…';
+      setState('正在加载商品…', false);
+
+      try {
+        const response = await fetch(API_BASE + '/api/products', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid product data');
+        }
+        products = data;
+        loaded = true;
+        renderList();
+      } catch (error) {
+        summaryEl.textContent = '商品加载失败';
+        setState('无法加载商品，请检查网络或商品接口地址。', true);
+      }
     }
 
-    function closeApp() {
-      appWindow.classList.remove('active');
-      appFrame.src = '';
-    }
+    searchEl.addEventListener('input', renderList);
+    sortEl.addEventListener('change', renderList);
 
-    startBtn.onclick = () => startMenu.classList.toggle('show');
-    appClose.onclick = closeApp;
-
-    function updateTime() {
-      const now = new Date();
-      taskbarTime.textContent = now.toLocaleTimeString('zh-CN', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      });
-    }
-
-    buildIcons();
-    buildStartMenu();
-    updateTime();
-    setInterval(updateTime, 1000);
+    loadProducts();
   </script>
-
 </body>
 </html>
