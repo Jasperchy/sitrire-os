@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <title>SitrireOS 7.0</title>
+  <title>Sky-StarOS 7.0</title>
   <script>
     (function () {
       if (window.location.pathname.indexOf('/mobile/') !== -1) return;
@@ -287,13 +287,157 @@
       letter-spacing: 4px;
       margin-top: 8px;
     }
+
+    .account-btn {
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-btn:hover {
+      background: #1e3142;
+      border-color: #3b5c78;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 14, 0.72);
+      padding: 16px;
+    }
+
+    .auth-modal.show {
+      display: flex;
+    }
+
+    .auth-card {
+      width: min(360px, 100%);
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-card h2 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #f0f6fc;
+      text-align: center;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #90a8bb;
+      border-radius: 10px;
+      padding: 9px 0;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+      background: #16281e;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 42px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: #3b5c78;
+    }
+
+    .auth-error {
+      min-height: 18px;
+      font-size: 12px;
+      color: #e8a9a9;
+      text-align: center;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-actions button {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .auth-submit {
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+    }
+
+    .auth-submit:hover {
+      background: #24503a;
+    }
+
+    .auth-cancel {
+      background: transparent;
+      border: 1px solid #2a3a4a;
+      color: #90a8bb;
+    }
+
+    .auth-user-info {
+      text-align: center;
+      font-size: 13px;
+      color: #90a8bb;
+      line-height: 1.9;
+    }
+
+    .auth-user-info b {
+      color: #d0f0dd;
+      font-size: 17px;
+    }
   </style>
 </head>
 <body>
 
   <div class="desktop">
     <div class="wallpaper-text">
-      <h1>SitrireOS 7.0</h1>
+      <h1>Sky-StarOS 7.0</h1>
       <p>THE NEU 旗下</p>
     </div>
 
@@ -313,15 +457,49 @@
 
     <div class="taskbar">
       <div class="taskbar-left">
-        <button class="start-btn" id="startBtn">Sitrire</button>
+        <button class="start-btn" id="startBtn">Sky-Star</button>
         <span class="taskbar-badge">7.0</span>
       </div>
       <div class="taskbar-right">
+        <button class="account-btn" id="accountBtn" type="button">登录 / 注册</button>
         <span class="taskbar-time" id="taskbarTime">--:--</span>
       </div>
     </div>
   </div>
 
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <h2 id="authTitle">登录账号</h2>
+      <div id="authFormWrap">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="authTabLogin" type="button">登录</button>
+          <button class="auth-tab" id="authTabRegister" type="button">注册</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+          <input class="auth-input" id="authNickname" type="text" maxlength="20" placeholder="昵称" autocomplete="username">
+          <input class="auth-input" id="authPassword" type="password" maxlength="64" placeholder="密码（至少 6 位）" autocomplete="current-password">
+          <input class="auth-input" id="authConfirm" type="password" maxlength="64" placeholder="确认密码" autocomplete="new-password" style="display:none;">
+          <div class="auth-error" id="authError"></div>
+          <div class="auth-actions">
+            <button class="auth-submit" id="authSubmit" type="button">登 录</button>
+            <button class="auth-cancel" id="authCancel" type="button">取 消</button>
+          </div>
+        </div>
+      </div>
+      <div id="authUserWrap" style="display:none;">
+        <div class="auth-user-info">
+          当前账号<br><b id="authUserNickname">--</b><br>
+          ✈ 飞机币 <span id="authUserPlane">0</span> · 🪙 XC 币 <span id="authUserXc">0</span>
+        </div>
+        <div class="auth-actions" style="margin-top:12px;">
+          <button class="auth-submit" id="authClose" type="button">关 闭</button>
+          <button class="auth-cancel" id="authLogout" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
   <script>
     const apps = {
       clock:      { title: 'XC Clock',           url: 'clock/',    icon: '🕒' },
@@ -386,7 +564,7 @@
       startMenu.appendChild(divider);
       const footer = document.createElement('div');
       footer.className = 'start-menu-footer';
-      footer.textContent = 'SitrireOS 7.0 · THE NEU 旗下';
+      footer.textContent = 'Sky-StarOS 7.0 · THE NEU 旗下';
       startMenu.appendChild(footer);
     }
 
@@ -420,6 +598,135 @@
     buildStartMenu();
     updateTime();
     setInterval(updateTime, 1000);
+  </script>
+
+  <script>
+    (function () {
+      const A = window.XCAuth;
+      if (!A) return;
+
+      const modal = document.getElementById('authModal');
+      const accountBtn = document.getElementById('accountBtn');
+      const formWrap = document.getElementById('authFormWrap');
+      const userWrap = document.getElementById('authUserWrap');
+      const authTitle = document.getElementById('authTitle');
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabRegister = document.getElementById('authTabRegister');
+      const nicknameEl = document.getElementById('authNickname');
+      const passwordEl = document.getElementById('authPassword');
+      const confirmEl = document.getElementById('authConfirm');
+      const errorEl = document.getElementById('authError');
+      const submitBtn = document.getElementById('authSubmit');
+
+      let mode = 'login';
+      let busy = false;
+
+      function renderAccount() {
+        const user = A.getUser();
+        if (A.isLoggedIn() && user && user.nickname) {
+          accountBtn.textContent = '👤 ' + user.nickname;
+        } else if (A.isLoggedIn()) {
+          accountBtn.textContent = '👤 已登录';
+        } else {
+          accountBtn.textContent = '登录 / 注册';
+        }
+      }
+
+      function setMode(next) {
+        mode = next;
+        tabLogin.classList.toggle('active', mode === 'login');
+        tabRegister.classList.toggle('active', mode === 'register');
+        confirmEl.style.display = mode === 'register' ? '' : 'none';
+        submitBtn.textContent = mode === 'register' ? '注 册' : '登 录';
+        authTitle.textContent = mode === 'register' ? '注册账号' : '登录账号';
+        passwordEl.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+        errorEl.textContent = '';
+      }
+
+      function refreshModal() {
+        const logged = A.isLoggedIn();
+        formWrap.style.display = logged ? 'none' : '';
+        userWrap.style.display = logged ? '' : 'none';
+        if (logged) {
+          const user = A.getUser() || {};
+          authTitle.textContent = '我的账号';
+          document.getElementById('authUserNickname').textContent = user.nickname || '--';
+          document.getElementById('authUserPlane').textContent =
+            typeof user.plane_coins === 'number' ? user.plane_coins : '--';
+          document.getElementById('authUserXc').textContent =
+            typeof user.xc_coins === 'number' ? user.xc_coins : '--';
+        } else {
+          setMode(mode);
+        }
+      }
+
+      function openModal() {
+        errorEl.textContent = '';
+        refreshModal();
+        modal.classList.add('show');
+        if (!A.isLoggedIn()) nicknameEl.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('show');
+      }
+
+      async function submit() {
+        if (busy) return;
+        const nickname = nicknameEl.value.trim();
+        const password = passwordEl.value;
+        const confirm = confirmEl.value;
+        errorEl.textContent = '';
+        if (!nickname) {
+          errorEl.textContent = '请输入昵称';
+          return;
+        }
+        if (!password) {
+          errorEl.textContent = '请输入密码';
+          return;
+        }
+        if (mode === 'register' && password !== confirm) {
+          errorEl.textContent = '两次输入的密码不一致';
+          return;
+        }
+        busy = true;
+        try {
+          if (mode === 'register') await A.register(nickname, password, confirm);
+          else await A.login(nickname, password);
+          try { await A.me(); } catch (e) {}
+          passwordEl.value = '';
+          confirmEl.value = '';
+          nicknameEl.value = '';
+          renderAccount();
+          refreshModal();
+        } catch (error) {
+          errorEl.textContent = A.errorText(error);
+        } finally {
+          busy = false;
+        }
+      }
+
+      accountBtn.addEventListener('click', openModal);
+      tabLogin.addEventListener('click', function () { setMode('login'); });
+      tabRegister.addEventListener('click', function () { setMode('register'); });
+      submitBtn.addEventListener('click', submit);
+      document.getElementById('authCancel').addEventListener('click', closeModal);
+      document.getElementById('authClose').addEventListener('click', closeModal);
+      document.getElementById('authLogout').addEventListener('click', async function () {
+        await A.logout();
+        renderAccount();
+        setMode('login');
+        refreshModal();
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      renderAccount();
+      if (A.isLoggedIn()) {
+        A.me().then(function () { renderAccount(); refreshModal(); }).catch(function () { renderAccount(); });
+      }
+    })();
   </script>
 
 </body>
