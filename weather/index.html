@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>XC Weather</title>
   <style>
     * {
@@ -271,9 +271,260 @@
       color: #3c5569;
       letter-spacing: 1px;
     }
+
+    .app {
+      transition: background 0.6s ease;
+    }
+
+    .app.night {
+      background: linear-gradient(145deg, #0a1224, #060a12);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .clock {
+      font-size: 30px;
+      font-variant-numeric: tabular-nums;
+      color: #f0f6fc;
+      letter-spacing: 2px;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 12px;
+      color: #7f9bb0;
+    }
+
+    .daynight-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+    }
+
+    .refresh-btn {
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: #1e3142;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 12px;
+      padding: 0 12px;
+      color: #f0f6fc;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: #3b5c78;
+    }
+
+    .search-row button {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .search-row button:hover {
+      background: #1e3142;
+    }
+
+    .search-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .search-result {
+      text-align: left;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #cfe1f0;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .search-result:hover {
+      border-color: #3b5c78;
+      background: #141d27;
+    }
+
+    .search-result small {
+      display: block;
+      color: #58748a;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .location {
+      text-align: center;
+      font-size: 13px;
+      color: #7f9bb0;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .hourly-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .hourly-item {
+      flex: 0 0 auto;
+      width: 72px;
+      text-align: center;
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .hourly-time {
+      font-size: 12px;
+      color: #7f9bb0;
+    }
+
+    .hourly-icon {
+      font-size: 24px;
+      margin: 6px 0;
+    }
+
+    .hourly-temp {
+      font-size: 15px;
+      color: #f0f6fc;
+    }
+
+    .hourly-rain {
+      font-size: 10px;
+      color: #6fb7e8;
+      margin-top: 4px;
+      min-height: 13px;
+    }
+
+    .aqi-card {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .aqi-main {
+      font-size: 22px;
+      color: #f0f6fc;
+    }
+
+    .aqi-main b {
+      font-size: 28px;
+    }
+
+    .aqi-label {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+
+    .aqi-sub {
+      width: 100%;
+      font-size: 12px;
+      color: #58748a;
+    }
+
+    .advice-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .advice-item {
+      background: #0e151d;
+      border: 1px solid #1a2530;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .advice-title {
+      font-size: 13px;
+      color: #58748a;
+      margin-bottom: 6px;
+    }
+
+    .advice-text {
+      font-size: 15px;
+      color: #cfe1f0;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      .advice-list {
+        grid-template-columns: 1fr;
+      }
+
+      .clock {
+        font-size: 26px;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="../app-mobile.css?v=3">
 </head>
-<body>
+<body class="fullscreen-app">
 
   <div class="permission-mask" id="permMask">
     <div class="permission-box">
@@ -288,13 +539,30 @@
   </div>
 
   <div class="app">
-    <div class="brand">XC Weather · SitrireOS 7.0</div>
+    <div class="brand">XC Weather · Sky-StarOS 7.0</div>
 
     <div class="content">
+      <div class="topbar">
+        <div class="clock" id="currentTime">--:--</div>
+        <div class="topbar-meta">
+          <span id="currentDate">--</span>
+          <span class="daynight-badge" id="dayNightBadge">--</span>
+          <button class="refresh-btn" id="refreshBtn" type="button" title="刷新天气">↻ 刷新</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="citySearchInput" type="text" placeholder="搜索城市，例如 深圳 / 北京" autocomplete="off">
+        <button id="citySearchBtn" type="button">搜索</button>
+        <button id="locateBtn" type="button" title="回到当前位置">📍</button>
+      </div>
+      <div class="search-results" id="searchResults" hidden></div>
+
       <div id="loading" class="loading">正在获取天气...</div>
 
       <div id="weatherContent" style="display:none;">
         <div class="city" id="city">--</div>
+        <div class="location" id="locationPath">--</div>
         <div class="weather-icon" id="weatherIcon">☁️</div>
         <div class="temp" id="temp">--°</div>
         <div class="desc" id="desc">--</div>
@@ -341,6 +609,15 @@
           </div>
         </div>
 
+        <div class="section-title">⏰ 未来 24 小时</div>
+        <div class="hourly-list" id="hourlyList"></div>
+
+        <div class="section-title">🌫️ 空气质量</div>
+        <div class="aqi-card" id="aqiCard">--</div>
+
+        <div class="section-title">💡 生活建议</div>
+        <div class="advice-list" id="adviceList"></div>
+
         <div class="section-title">📅 未来 7 天</div>
         <div class="forecast-list" id="forecast7">--</div>
 
@@ -348,7 +625,7 @@
       </div>
     </div>
 
-    <div class="version">v3.0.0</div>
+    <div class="version">v3.1.0</div>
   </div>
 
   <script>
@@ -370,10 +647,32 @@
     const moonEl = document.getElementById('moon');
     const forecast7El = document.getElementById('forecast7');
     const updateTimeEl = document.getElementById('updateTime');
+    const currentTimeEl = document.getElementById('currentTime');
+    const currentDateEl = document.getElementById('currentDate');
+    const dayNightBadgeEl = document.getElementById('dayNightBadge');
+    const locationPathEl = document.getElementById('locationPath');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const hourlyListEl = document.getElementById('hourlyList');
+    const aqiCardEl = document.getElementById('aqiCard');
+    const adviceListEl = document.getElementById('adviceList');
+    const citySearchInput = document.getElementById('citySearchInput');
+    const citySearchBtn = document.getElementById('citySearchBtn');
+    const locateBtn = document.getElementById('locateBtn');
+    const searchResultsEl = document.getElementById('searchResults');
+    const appEl = document.querySelector('.app');
 
+    const TZ = 'Asia/Shanghai';
     let lat = null, lon = null;
+    let lastCoords = null;
+    let currentPlace = null;
+    let weatherData = null;
+    let lastNightState = null;
 
-    function getWeatherIcon(code) {
+    function getWeatherIcon(code, isNight) {
+      if (isNight) {
+        if (code === 0 || code === 1) return '🌙';
+        if (code === 2) return '☁️';
+      }
       const icons = {
         0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
         45: '🌫️', 48: '🌫️',
@@ -384,6 +683,67 @@
         85: '🌨️', 86: '🌨️', 95: '⛈️', 96: '⛈️', 99: '⛈️'
       };
       return icons[code] || '☁️';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      currentTimeEl.textContent = hh + ':' + mm;
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      currentDateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 周' + weekdays[now.getDay()];
+    }
+
+    function getZonedParts(date) {
+      try {
+        const fmt = new Intl.DateTimeFormat('zh-CN', {
+          timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false
+        });
+        const parts = {};
+        fmt.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+        return { hour: Number(parts.hour) % 24, minute: Number(parts.minute) };
+      } catch (e) {
+        const d = new Date(date);
+        return { hour: d.getHours(), minute: d.getMinutes() };
+      }
+    }
+
+    function isoToMinutes(iso) {
+      if (!iso) return null;
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      const p = getZonedParts(d);
+      return p.hour * 60 + p.minute;
+    }
+
+    function minutesIsNight(mins, sr, ss) {
+      if (sr === null || ss === null) return false;
+      if (ss > sr) return mins < sr || mins >= ss;
+      return mins >= ss && mins < sr;
+    }
+
+    function isNightNow() {
+      if (!weatherData) return false;
+      const daily = weatherData.daily || {};
+      const sr = isoToMinutes(daily.sunrise && daily.sunrise[0]);
+      const ss = isoToMinutes(daily.sunset && daily.sunset[0]);
+      const now = getZonedParts(new Date());
+      const cur = now.hour * 60 + now.minute;
+      if (sr !== null && ss !== null) return minutesIsNight(cur, sr, ss);
+      const curIsDay = weatherData.current && weatherData.current.is_day;
+      if (curIsDay === 0 || curIsDay === 1) return curIsDay === 0;
+      return cur >= 19 * 60 || cur < 6 * 60;
+    }
+
+    function applyDayNight() {
+      const night = isNightNow();
+      appEl.classList.toggle('night', night);
+      dayNightBadgeEl.textContent = night ? '🌙 夜晚' : '☀️ 白天';
+      if (!weatherData || !weatherData.current) return;
+      if (lastNightState !== night) {
+        lastNightState = night;
+        weatherIconEl.textContent = getWeatherIcon(weatherData.current.weather_code, night);
+      }
     }
 
     function getWeatherDesc(code) {
@@ -424,24 +784,227 @@
     }
 
     async function fetchWeather(lat, lon) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,uv_index,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,moon_phase&timezone=Asia/Shanghai&forecast_days=7`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,uv_index,visibility,is_day&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,moon_phase&timezone=Asia/Shanghai&forecast_days=7`;
       const res = await fetch(url);
       return await res.json();
     }
 
-    async function getCityName(lat, lon) {
+    async function fetchAirQuality(lat, lon) {
       try {
-        const url = `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&language=zh`;
+        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10&timezone=Asia/Shanghai`;
         const res = await fetch(url);
+        if (!res.ok) return null;
         const data = await res.json();
-        if (data.results && data.results.length > 0) {
-          return data.results[0].name || '当前位置';
-        }
-      } catch (e) {}
-      return '当前位置';
+        return data.current || null;
+      } catch (e) {
+        return null;
+      }
     }
 
-    function showWeather(data, city) {
+    function uniquePush(arr, value) {
+      if (value && !arr.includes(value)) arr.push(value);
+    }
+
+    function buildLocationPath(info) {
+      if (!info) return '';
+      const parts = [];
+      uniquePush(parts, info.countryName || info.country);
+      const admins = info.localityInfo && Array.isArray(info.localityInfo.administrative)
+        ? info.localityInfo.administrative.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); })
+        : [];
+      let added = 0;
+      admins.forEach(function (a) {
+        if (!a || !a.name) return;
+        if (a.adminLevel && a.adminLevel <= 2) return;
+        if (added >= 4) return;
+        const before = parts.length;
+        uniquePush(parts, a.name);
+        if (parts.length > before) added++;
+      });
+      if (added === 0) {
+        uniquePush(parts, info.principalSubdivision);
+        uniquePush(parts, info.city);
+        uniquePush(parts, info.locality);
+      }
+      return parts.slice(0, 5).join('/');
+    }
+
+    async function getLocationInfo(lat, lon) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 6000);
+        const res = await fetch(
+          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=zh`,
+          { signal: controller.signal }
+        );
+        clearTimeout(timer);
+        if (res.ok) {
+          const info = await res.json();
+          const path = buildLocationPath(info);
+          const city = info.city || info.locality || info.principalSubdivision || '';
+          if (path) return { path: path, city: city || path.split('/').pop() };
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&language=zh`
+        );
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          const r = data.results[0];
+          const parts = [];
+          uniquePush(parts, r.country);
+          uniquePush(parts, r.admin1);
+          uniquePush(parts, r.name);
+          return { path: parts.join('/') || r.name || '当前位置', city: r.name || '当前位置' };
+        }
+      } catch (e) {}
+
+      return { path: '当前位置', city: '当前位置' };
+    }
+
+    function renderHourly(data) {
+      const hourly = data.hourly;
+      if (!hourly || !hourly.time || !hourly.time.length) {
+        hourlyListEl.innerHTML = '';
+        return;
+      }
+      let start = 0;
+      const curTime = data.current && data.current.time;
+      if (curTime) {
+        const key = curTime.slice(0, 13);
+        const idx = hourly.time.findIndex(function (t) { return t.slice(0, 13) >= key; });
+        if (idx >= 0) start = idx;
+      }
+      const sr = isoToMinutes(data.daily && data.daily.sunrise && data.daily.sunrise[0]);
+      const ss = isoToMinutes(data.daily && data.daily.sunset && data.daily.sunset[0]);
+      let html = '';
+      const end = Math.min(start + 24, hourly.time.length);
+      for (let i = start; i < end; i++) {
+        const iso = hourly.time[i];
+        const label = iso.slice(11, 16);
+        const mins = Number(label.slice(0, 2)) * 60 + Number(label.slice(3, 5));
+        const hourNight = sr !== null && ss !== null
+          ? minutesIsNight(mins, sr, ss)
+          : (mins >= 19 * 60 || mins < 6 * 60);
+        const prob = hourly.precipitation_probability ? hourly.precipitation_probability[i] : null;
+        html += `
+          <div class="hourly-item">
+            <div class="hourly-time">${i === start ? '现在' : label}</div>
+            <div class="hourly-icon">${getWeatherIcon(hourly.weather_code[i], hourNight)}</div>
+            <div class="hourly-temp">${Math.round(hourly.temperature_2m[i])}°</div>
+            <div class="hourly-rain">${prob !== null && prob > 0 ? '💧' + Math.round(prob) + '%' : ''}</div>
+          </div>`;
+      }
+      hourlyListEl.innerHTML = html;
+    }
+
+    function aqiLevel(aqi) {
+      if (aqi <= 50) return { text: '优', color: '#4ade80' };
+      if (aqi <= 100) return { text: '良', color: '#a3e635' };
+      if (aqi <= 150) return { text: '轻度污染', color: '#fbbf24' };
+      if (aqi <= 200) return { text: '中度污染', color: '#fb923c' };
+      if (aqi <= 300) return { text: '重度污染', color: '#f87171' };
+      return { text: '严重污染', color: '#e879f9' };
+    }
+
+    function renderAirQuality(aqi) {
+      aqiCardEl.innerHTML = '';
+      if (!aqi || typeof aqi.us_aqi !== 'number') {
+        const empty = document.createElement('div');
+        empty.className = 'aqi-sub';
+        empty.textContent = '暂无法获取空气质量数据';
+        aqiCardEl.appendChild(empty);
+        return;
+      }
+      const level = aqiLevel(aqi.us_aqi);
+      const main = document.createElement('div');
+      main.className = 'aqi-main';
+      main.innerHTML = 'AQI <b>' + Math.round(aqi.us_aqi) + '</b>';
+      const label = document.createElement('div');
+      label.className = 'aqi-label';
+      label.style.color = level.color;
+      label.textContent = level.text;
+      const sub = document.createElement('div');
+      sub.className = 'aqi-sub';
+      const pm25 = typeof aqi.pm2_5 === 'number' ? aqi.pm2_5.toFixed(1) : '--';
+      const pm10 = typeof aqi.pm10 === 'number' ? aqi.pm10.toFixed(1) : '--';
+      sub.textContent = 'PM2.5 ' + pm25 + ' μg/m³ · PM10 ' + pm10 + ' μg/m³（美国 AQI）';
+      aqiCardEl.appendChild(main);
+      aqiCardEl.appendChild(label);
+      aqiCardEl.appendChild(sub);
+    }
+
+    function renderAdvice(data, aqi) {
+      const current = data.current;
+      const temp = current.temperature_2m;
+      const wind = current.wind_speed_10m || 0;
+      const uv = current.uv_index || 0;
+      const code = current.weather_code;
+      let maxRain = 0;
+      const hourly = data.hourly;
+      if (hourly && hourly.precipitation_probability && hourly.time) {
+        let start = 0;
+        if (current.time) {
+          const key = current.time.slice(0, 13);
+          const idx = hourly.time.findIndex(function (t) { return t.slice(0, 13) >= key; });
+          if (idx >= 0) start = idx;
+        }
+        const slice = hourly.precipitation_probability.slice(start, start + 12);
+        for (let i = 0; i < slice.length; i++) maxRain = Math.max(maxRain, Number(slice[i]) || 0);
+      }
+
+      let clothing;
+      if (temp < 0) clothing = '羽绒服、厚棉衣，注意保暖';
+      else if (temp < 10) clothing = '厚外套或毛衣';
+      else if (temp < 18) clothing = '外套 + 长袖';
+      else if (temp < 26) clothing = '长袖或薄外套';
+      else clothing = '短袖，注意散热';
+
+      const rainy = code >= 51 || maxRain >= 40;
+      let umbrella;
+      if (!rainy) umbrella = '未来 12 小时降雨概率低，无需带伞';
+      else if (maxRain >= 60) umbrella = '很可能下雨，记得带伞';
+      else umbrella = '未来可能降雨，建议带伞';
+
+      let sun;
+      if (isNightNow()) sun = '夜间无需防晒';
+      else if (uv >= 8) sun = '紫外线很强，做好防晒';
+      else if (uv >= 3) sun = '紫外线中等，适度防晒';
+      else sun = '紫外线较弱，无需特别防晒';
+
+      let sport;
+      if (aqi && typeof aqi.us_aqi === 'number' && aqi.us_aqi > 150) sport = '空气较差，建议室内运动';
+      else if (wind > 35 || code >= 95) sport = '风雨较大，不宜户外运动';
+      else if (rainy) sport = '可能有雨，建议室内或备好雨具';
+      else sport = '天气不错，适合户外运动';
+
+      const items = [
+        { title: '👕 穿衣建议', text: clothing },
+        { title: '🌂 带伞建议', text: umbrella },
+        { title: '🕶️ 防晒建议', text: sun },
+        { title: '🏃 运动建议', text: sport }
+      ];
+      adviceListEl.innerHTML = '';
+      items.forEach(function (it) {
+        const card = document.createElement('div');
+        card.className = 'advice-item';
+        const title = document.createElement('div');
+        title.className = 'advice-title';
+        title.textContent = it.title;
+        const text = document.createElement('div');
+        text.className = 'advice-text';
+        text.textContent = it.text;
+        card.appendChild(title);
+        card.appendChild(text);
+        adviceListEl.appendChild(card);
+      });
+    }
+
+    function showWeather(data, city, locationPath, aqi) {
+      weatherData = data;
+      lastNightState = null;
       loadingEl.style.display = 'none';
       contentEl.style.display = 'block';
 
@@ -449,9 +1012,9 @@
       const daily = data.daily;
 
       cityEl.textContent = city;
+      locationPathEl.textContent = locationPath || city;
       tempEl.textContent = `${Math.round(current.temperature_2m)}°C`;
       descEl.textContent = getWeatherDesc(current.weather_code);
-      weatherIconEl.textContent = getWeatherIcon(current.weather_code);
       feelsLikeEl.textContent = `${Math.round(current.apparent_temperature)}°C`;
       humidityEl.textContent = `${current.relative_humidity_2m}%`;
       windEl.textContent = `${Math.round(current.wind_speed_10m)} km/h`;
@@ -461,6 +1024,11 @@
       sunriseEl.textContent = formatTime(daily.sunrise[0]);
       sunsetEl.textContent = formatTime(daily.sunset[0]);
       moonEl.textContent = getMoonPhase(daily.moon_phase ? daily.moon_phase[0] : null);
+
+      applyDayNight();
+      renderHourly(data);
+      renderAirQuality(aqi);
+      renderAdvice(data, aqi);
 
       let html7 = '';
       for (let i = 0; i < 7; i++) {
@@ -483,6 +1051,32 @@
       loadingEl.textContent = msg;
     }
 
+    async function loadWeatherForCoords(latitude, longitude, place) {
+      loadingEl.style.display = 'block';
+      contentEl.style.display = 'none';
+      loadingEl.textContent = '正在获取天气...';
+      try {
+        const results = await Promise.all([
+          fetchWeather(latitude, longitude),
+          fetchAirQuality(latitude, longitude)
+        ]);
+        const data = results[0];
+        const aqi = results[1];
+        let city = place ? place.city : '当前位置';
+        let path = place ? place.path : city;
+        if (!place) {
+          const loc = await getLocationInfo(latitude, longitude);
+          city = loc.city;
+          path = loc.path;
+        }
+        lastCoords = { lat: latitude, lon: longitude };
+        currentPlace = place || null;
+        showWeather(data, city, path, aqi);
+      } catch (e) {
+        showError('天气获取失败，请检查网络后刷新');
+      }
+    }
+
     function startWeather() {
       loadingEl.style.display = 'block';
       contentEl.style.display = 'none';
@@ -497,17 +1091,94 @@
         async (pos) => {
           lat = pos.coords.latitude;
           lon = pos.coords.longitude;
-          try {
-            const [data, city] = await Promise.all([fetchWeather(lat, lon), getCityName(lat, lon)]);
-            showWeather(data, city);
-          } catch (e) {
-            showError('天气获取失败，请检查网络后刷新');
-          }
+          await loadWeatherForCoords(lat, lon, null);
         },
         () => showError('定位失败，请允许定位后刷新'),
         { timeout: 8000 }
       );
     }
+
+    async function searchCity() {
+      const q = citySearchInput.value.trim();
+      if (!q) {
+        citySearchInput.focus();
+        return;
+      }
+      searchResultsEl.hidden = false;
+      searchResultsEl.innerHTML = '';
+      const loadingRow = document.createElement('div');
+      loadingRow.className = 'search-result';
+      loadingRow.textContent = '搜索中…';
+      searchResultsEl.appendChild(loadingRow);
+      try {
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=zh&format=json`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const results = data.results || [];
+        searchResultsEl.innerHTML = '';
+        if (!results.length) {
+          const empty = document.createElement('div');
+          empty.className = 'search-result';
+          empty.textContent = '没有找到相关城市';
+          searchResultsEl.appendChild(empty);
+          return;
+        }
+        results.forEach(function (r) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-result';
+          btn.textContent = r.name;
+          const parts = [];
+          uniquePush(parts, r.country);
+          uniquePush(parts, r.admin1);
+          uniquePush(parts, r.name);
+          const small = document.createElement('small');
+          small.textContent = parts.join(' / ');
+          btn.appendChild(small);
+          btn.addEventListener('click', function () {
+            searchResultsEl.hidden = true;
+            searchResultsEl.innerHTML = '';
+            citySearchInput.value = '';
+            loadWeatherForCoords(r.latitude, r.longitude, { city: r.name, path: parts.join('/') });
+          });
+          searchResultsEl.appendChild(btn);
+        });
+      } catch (e) {
+        searchResultsEl.innerHTML = '';
+        const err = document.createElement('div');
+        err.className = 'search-result';
+        err.textContent = '搜索失败，请稍后重试';
+        searchResultsEl.appendChild(err);
+      }
+    }
+
+    function refreshWeather() {
+      if (lastCoords) {
+        if (currentPlace) loadWeatherForCoords(lastCoords.lat, lastCoords.lon, currentPlace);
+        else startWeather();
+      } else {
+        startWeather();
+      }
+    }
+
+    refreshBtn.addEventListener('click', refreshWeather);
+    locateBtn.addEventListener('click', startWeather);
+    citySearchBtn.addEventListener('click', searchCity);
+    citySearchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') searchCity();
+    });
+
+    updateClock();
+    setInterval(function () {
+      updateClock();
+      applyDayNight();
+    }, 1000);
+    setInterval(function () {
+      if (lastCoords) {
+        if (currentPlace) loadWeatherForCoords(lastCoords.lat, lastCoords.lon, currentPlace);
+        else startWeather();
+      }
+    }, 10 * 60 * 1000);
 
     document.getElementById('permBlock').onclick = () => {
       permMask.style.display = 'none';
