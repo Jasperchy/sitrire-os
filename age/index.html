@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>XC 年龄计算</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#0b0f14; color:#e8f0f8;
+      font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+      height:100vh; display:flex; align-items:center; justify-content:center;
+      user-select:none; overflow:hidden;
+    }
+    .app {
+      width:440px; max-width:95vw; background:linear-gradient(145deg,#111820,#0d131b);
+      border:1px solid #2a3a4a; border-radius:20px; padding:30px 20px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.55); text-align:center; position:relative;
+    }
+    .brand {
+      font-size:12px; letter-spacing:3px; color:#6c879c;
+      text-transform:uppercase; margin-bottom:20px;
+    }
+    input[type="date"] {
+      background:#0e151d; border:1px solid #1e2e3c; color:#f0f6fc;
+      padding:12px; border-radius:10px; font-size:16px; outline:none; margin-bottom:14px;
+    }
+    input[type="date"]:focus { border-color:#3b5c78; }
+    .btn {
+      background:#1b3a2a; border:1px solid #2a5c3a; color:#d0f0dd;
+      padding:12px 30px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:bold;
+      font-family:inherit;
+    }
+    .btn:hover { background:#24503a; }
+    .result {
+      margin-top:16px; font-size:38px; font-weight:300; color:#90c8f0;
+    }
+    .result-label { font-size:13px; color:#90a8bb; margin-top:6px; }
+    .version { position:absolute; right:16px; bottom:10px; font-size:10px; color:#3c5569; letter-spacing:1px; }
+  </style>
+  <link rel="stylesheet" href="../app-mobile.css?v=3">
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">XC 年龄计算 · Sky-StarOS 7.0</div>
+
+  <input type="date" id="birthDate">
+
+  <div>
+    <button class="btn" id="calcBtn">计算年龄</button>
+  </div>
+
+  <div class="result" id="result">--</div>
+  <div class="result-label" id="resultLabel">请输入出生日期</div>
+
+  <div class="version">v1.0.0</div>
+</div>
+
+<script>
+  document.getElementById('calcBtn').onclick = () => {
+    const birth = new Date(document.getElementById('birthDate').value);
+    if (!document.getElementById('birthDate').value || isNaN(birth.getTime())) {
+      alert('请输入出生日期');
+      return;
+    }
+
+    const now = new Date();
+    let age = now.getFullYear() - birth.getFullYear();
+    const m = now.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age--;
+
+    const days = Math.floor((now - new Date(now.getFullYear(), birth.getMonth(), birth.getDate())) / (1000 * 60 * 60 * 24));
+
+    document.getElementById('result').textContent = age + ' 岁';
+    document.getElementById('resultLabel').textContent = `已出生约 ${Math.floor((now - birth) / (1000 * 60 * 60 * 24))} 天`;
+  };
+</script>
+
+</body>
+</html>
