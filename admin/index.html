@@ -1,1 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>XC Admin · 小陈商店后台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      padding: 20px 14px 36px;
+      overflow-y: auto;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #111820, #0d131b);
+      border: 1px solid #2a3a4a;
+      border-radius: 20px;
+      padding: 20px 20px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6c879c;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #f0f6fc;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #cfe1f0;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #8fb0c7;
+    }
+
+    .field input {
+      min-height: 46px;
+      padding: 10px 12px;
+      background: #0b1219;
+      border: 1px solid #1e2e3c;
+      border-radius: 10px;
+      color: #e8f0f8;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #3b5c78;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 0 18px;
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #24503a;
+    }
+
+    button.danger {
+      background: #2a1616;
+      border-color: #4a2525;
+      color: #e8a9a9;
+    }
+
+    .login-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-row .field {
+      flex: 1 1 200px;
+      margin-bottom: 0;
+    }
+
+    .login-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .login-actions button {
+      flex: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .who {
+      font-size: 14px;
+      color: #8fd6aa;
+    }
+
+    .command-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .command-row input {
+      flex: 1 1 240px;
+      min-height: 46px;
+      padding: 10px 12px;
+      background: #0b1219;
+      border: 1px solid #1e2e3c;
+      border-radius: 10px;
+      color: #e8f0f8;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .command-row input:focus {
+      border-color: #3b5c78;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #6c879c;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .hint code {
+      color: #9fc4dd;
+      background: #0b1219;
+      border: 1px solid #1a2836;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    .message {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      background: #12251a;
+      border: 1px solid #244a32;
+      color: #a8e0bf;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .message.error {
+      background: #2a1616;
+      border-color: #4a2525;
+      color: #e8a9a9;
+    }
+
+    .message[hidden] {
+      display: none;
+    }
+
+    .user-card {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #111a23;
+      border: 1px solid #1e2e3c;
+      font-size: 13px;
+      color: #8fb0c7;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .user-card b {
+      color: #e8f0f8;
+    }
+
+    .order-card {
+      background: #111a23;
+      border: 1px solid #1e2e3c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .order-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .order-no {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 14px;
+      color: #e8f0f8;
+      word-break: break-all;
+    }
+
+    .status-chip {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #24384a;
+      background: #16232f;
+      color: #9fc4dd;
+      white-space: nowrap;
+    }
+
+    .status-chip.done {
+      background: #12251a;
+      border-color: #244a32;
+      color: #a8e0bf;
+    }
+
+    .status-chip.cancelled {
+      background: #2a1616;
+      border-color: #4a2525;
+      color: #e8a9a9;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 6px 14px;
+      font-size: 13px;
+      color: #9fb6c8;
+      line-height: 1.6;
+    }
+
+    .order-grid b {
+      color: #cfe1f0;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 13px;
+      color: #58748a;
+      padding: 20px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+
+      .app {
+        padding: 14px 10px 18px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="brand">XC Admin · Sky-StarOS</div>
+    <h1>小陈商店管理后台</h1>
+
+    <section id="loginView" class="card">
+      <h2>管理员登录</h2>
+      <div class="login-row">
+        <label class="field">
+          <span>管理员用户名</span>
+          <input id="loginUsername" type="text" value="Xiaochen" autocomplete="username" maxlength="32">
+        </label>
+        <label class="field">
+          <span>管理员密码</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="由服务端 ADMIN_PASSWORD 配置">
+        </label>
+      </div>
+      <div class="login-actions">
+        <button id="loginBtn" class="primary" type="button">登录</button>
+      </div>
+      <p class="hint" style="margin-top:12px;margin-bottom:0;">管理员密码仅保存在服务端环境变量，不写死在前端。</p>
+    </section>
+
+    <section id="mainView" class="hidden">
+      <div class="topbar">
+        <span class="who" id="whoAmI">管理员：Xiaochen</span>
+        <button id="logoutBtn" class="danger" type="button">退出登录</button>
+      </div>
+
+      <div class="card">
+        <h2>输入命令</h2>
+        <div class="command-row">
+          <input id="commandInput" type="text" placeholder="例如：check 小明 或 check 小明 #2" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button id="runBtn" class="primary" type="button">执行</button>
+        </div>
+        <p class="hint">
+          <code>check &lt;用户名&gt;</code> 列出用户全部订单（按创建时间升序）<br>
+          <code>check &lt;用户名&gt; #n</code> 查看该用户第 n 个订单（n 从 1 开始）<br>
+          <code>done &lt;订单号&gt;</code> 标记完成　<code>cancel &lt;订单号&gt;</code> 标记取消
+        </p>
+        <div id="message" class="message" role="status" hidden></div>
+        <div id="userInfo" class="user-card hidden"></div>
+        <div id="result"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = (function () {
+        const host = location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1') return 'http://127.0.0.1:8787';
+        return 'https://api.airplanewar.dpdns.org';
+      })();
+      const TOKEN_KEY = 'xc_admin_token';
+
+      const loginView = document.getElementById('loginView');
+      const mainView = document.getElementById('mainView');
+      const loginUsername = document.getElementById('loginUsername');
+      const loginPassword = document.getElementById('loginPassword');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const whoAmI = document.getElementById('whoAmI');
+      const commandInput = document.getElementById('commandInput');
+      const runBtn = document.getElementById('runBtn');
+      const messageEl = document.getElementById('message');
+      const userInfoEl = document.getElementById('userInfo');
+      const resultEl = document.getElementById('result');
+
+      const ERROR_TEXT = {
+        network_error: '网络连接失败，请检查网络或服务地址',
+        invalid_json: '请求格式错误',
+        invalid_credentials: '用户名或密码错误',
+        admin_not_configured: '服务端尚未配置管理员密码（ADMIN_PASSWORD）',
+        unauthorized: '请先登录管理员账号',
+        forbidden: '无权限：仅管理员可以查询订单或修改状态',
+        invalid_command: '命令格式有误',
+        user_not_found: '未找到用户',
+        ambiguous_user: '存在重名用户，请输入完整显示名',
+        order_not_found: '未找到订单',
+        order_index_out_of_range: '订单序号超出范围',
+      };
+
+      function getToken() {
+        try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+      }
+
+      function setToken(token) {
+        try {
+          if (token) localStorage.setItem(TOKEN_KEY, token);
+          else localStorage.removeItem(TOKEN_KEY);
+        } catch (e) {}
+      }
+
+      let messageTimer = null;
+
+      function setMessage(text, isError, autoHideMs) {
+        if (messageTimer) {
+          clearTimeout(messageTimer);
+          messageTimer = null;
+        }
+        if (!text) {
+          messageEl.hidden = true;
+          messageEl.textContent = '';
+          return;
+        }
+        messageEl.hidden = false;
+        messageEl.textContent = text;
+        messageEl.classList.toggle('error', !!isError);
+        if (autoHideMs) {
+          messageTimer = setTimeout(function () {
+            messageTimer = null;
+            messageEl.hidden = true;
+            messageEl.textContent = '';
+          }, autoHideMs);
+        }
+      }
+
+      function clearResult() {
+        userInfoEl.classList.add('hidden');
+        userInfoEl.textContent = '';
+        resultEl.innerHTML = '';
+      }
+
+      function showLogin() {
+        loginView.classList.remove('hidden');
+        mainView.classList.add('hidden');
+        setMessage('', false);
+        clearResult();
+      }
+
+      function showMain() {
+        loginView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+        commandInput.focus();
+      }
+
+      async function apiRequest(path, options) {
+        const opts = options || {};
+        const headers = { Accept: 'application/json' };
+        const token = getToken();
+        if (token) headers.Authorization = 'Bearer ' + token;
+        if (opts.body) headers['Content-Type'] = 'application/json';
+        let response;
+        try {
+          response = await fetch(API_BASE + path, {
+            method: opts.method || 'GET',
+            headers,
+            body: opts.body,
+          });
+        } catch (e) {
+          throw Object.assign(new Error('network_error'), { status: 0, data: null });
+        }
+        let data = null;
+        try { data = await response.json(); } catch (e) {}
+        if (!response.ok) {
+          throw Object.assign(new Error((data && data.error) || ('HTTP ' + response.status)), {
+            status: response.status,
+            data,
+          });
+        }
+        return data;
+      }
+
+      function errorText(error) {
+        const code = error && error.message;
+        if (error && error.data && error.data.message) return error.data.message;
+        return ERROR_TEXT[code] || ('操作失败：' + (code || '未知错误'));
+      }
+
+      function addGridRow(grid, label, value) {
+        const wrap = document.createElement('div');
+        const labelEl = document.createElement('span');
+        labelEl.textContent = label + '：';
+        const valueEl = document.createElement('b');
+        valueEl.textContent = value === undefined || value === null || value === '' ? '-' : String(value);
+        wrap.appendChild(labelEl);
+        wrap.appendChild(valueEl);
+        grid.appendChild(wrap);
+      }
+
+      function renderOrders(orders) {
+        resultEl.innerHTML = '';
+        if (!orders || !orders.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = '没有订单';
+          resultEl.appendChild(empty);
+          return;
+        }
+        orders.forEach(function (order) {
+          const card = document.createElement('div');
+          card.className = 'order-card';
+
+          const head = document.createElement('div');
+          head.className = 'order-head';
+          const no = document.createElement('span');
+          no.className = 'order-no';
+          no.textContent = order.order_no || '(无订单号)';
+          const chip = document.createElement('span');
+          chip.className = 'status-chip' + (order.status === 'done' ? ' done' : (order.status === 'cancelled' ? ' cancelled' : ''));
+          chip.textContent = order.status_label || order.status || '';
+          head.appendChild(no);
+          head.appendChild(chip);
+          card.appendChild(head);
+
+          const grid = document.createElement('div');
+          grid.className = 'order-grid';
+          addGridRow(grid, '商品编号', order.product_code);
+          addGridRow(grid, '商品', order.product_name);
+          addGridRow(grid, '规格', order.spec);
+          addGridRow(grid, '价格', order.price + ' XC 币');
+          addGridRow(grid, '状态', order.status_label || order.status);
+          addGridRow(grid, '配送方式', order.delivery_label || order.delivery_type);
+          addGridRow(grid, '下单时间', order.created_at_text);
+          card.appendChild(grid);
+          resultEl.appendChild(card);
+        });
+      }
+
+      function renderUserInfo(user) {
+        if (!user) {
+          userInfoEl.classList.add('hidden');
+          userInfoEl.textContent = '';
+          return;
+        }
+        userInfoEl.classList.remove('hidden');
+        userInfoEl.innerHTML = '';
+        const parts = [
+          '显示名：' + (user.username || '-'),
+          '原始昵称：' + (user.nickname || '-'),
+          'dup_index：' + (user.dup_index || 1),
+          'uid_short：' + (user.uid_short || '-'),
+          'user_id：' + (user.user_id || '-'),
+        ];
+        const b = document.createElement('b');
+        b.textContent = parts.join(' ｜ ');
+        userInfoEl.appendChild(b);
+      }
+
+      async function doLogin() {
+        const username = loginUsername.value.trim();
+        const password = loginPassword.value;
+        if (!username || !password) {
+          setMessage('请输入管理员用户名和密码', true);
+          return;
+        }
+        loginBtn.disabled = true;
+        setMessage('正在登录…', false);
+        try {
+          const data = await apiRequest('/api/admin/login', {
+            method: 'POST',
+            body: JSON.stringify({ username, password }),
+          });
+          setToken(data.token);
+          loginPassword.value = '';
+          whoAmI.textContent = '管理员：' + (data.nickname || username);
+          showMain();
+          setMessage('登录成功', false, 1500);
+        } catch (error) {
+          setToken('');
+          setMessage(errorText(error), true);
+        } finally {
+          loginBtn.disabled = false;
+        }
+      }
+
+      async function runCommand() {
+        const command = commandInput.value.trim();
+        if (!command) {
+          setMessage('请输入命令，例如：check 小明 或 check 小明 #2', true);
+          commandInput.focus();
+          return;
+        }
+        runBtn.disabled = true;
+        setMessage('正在执行…', false);
+        clearResult();
+        try {
+          const data = await apiRequest('/api/admin/command', {
+            method: 'POST',
+            body: JSON.stringify({ command }),
+          });
+          setMessage(data.message || '执行成功', false);
+          renderUserInfo(data.user || null);
+          const orders = data.orders && data.orders.length ? data.orders : (data.order ? [data.order] : []);
+          renderOrders(orders);
+        } catch (error) {
+          if (error && (error.status === 401 || error.status === 403)) {
+            if (error.status === 401) setToken('');
+            setMessage(errorText(error), true);
+            if (error.status === 401) {
+              showLogin();
+              setMessage(errorText(error), true);
+            }
+          } else {
+            setMessage(errorText(error), true);
+          }
+        } finally {
+          runBtn.disabled = false;
+        }
+      }
+
+      loginBtn.addEventListener('click', doLogin);
+      loginPassword.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter') doLogin();
+      });
+      loginUsername.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter') loginPassword.focus();
+      });
+      logoutBtn.addEventListener('click', function () {
+        setToken('');
+        setMessage('', false);
+        showLogin();
+      });
+      runBtn.addEventListener('click', runCommand);
+      commandInput.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter') runCommand();
+      });
+
+      if (getToken()) {
+        whoAmI.textContent = '管理员：Xiaochen';
+        showMain();
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
