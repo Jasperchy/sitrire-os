@@ -798,7 +798,7 @@
       calculator: { title: 'XC Calculator',      url: 'calculator/',   icon: '🔢' },
       calendar:   { title: 'XC Calendar',        url: 'calendar/',     icon: '📅' },
       browser:    { title: 'XC Browser',         url: 'browser/',      icon: '🌐' },
-      files:      { title: 'XC Files',           url: 'files/',        icon: '📁' },
+      files:      { title: '文件资源管理器',      url: 'files/',        icon: '📁' },
       notepad:    { title: 'XC Notepad',         url: 'notepad/',      icon: '📝' },
       paint:      { title: 'XC Paint Pro',       url: 'paintpro/',    icon: '🎨' },
       translator: { title: 'XC Translator',      url: 'translator/',   icon: '🌍' },
@@ -816,11 +816,13 @@
       bmi:        { title: 'XC BMI',             url: 'bmi/',          icon: '⚖️' },
       mortgage:   { title: 'XC 房贷计算',        url: 'mortgage/',     icon: '🏠' },
       age:        { title: 'XC 年龄计算',        url: 'age/',          icon: '🎂' },
+      sysmon:     { title: '系统监控',           url: 'sysmon/',       icon: '📈' },
+      cmd:        { title: '命令提示符',          url: 'cmd/',          icon: '⌨️' },
       shop:       { title: '小陈商店',           url: 'shop/',         icon: '🛒' },
       admin:      { title: '管理后台',           url: 'admin/',        icon: '🛡️', adminOnly: true }
     };
 
-    const UTILITY_APPS = ['screenshot', 'clipboard', 'taskmgr', 'flashlight', 'ruler', 'counter', 'draw', 'countdown', 'colorpick', 'bmi', 'mortgage', 'age'];
+    const UTILITY_APPS = ['cmd', 'sysmon', 'screenshot', 'clipboard', 'taskmgr', 'flashlight', 'ruler', 'counter', 'draw', 'countdown', 'colorpick', 'bmi', 'mortgage', 'age'];
     const DESKTOP_ITEMS_KEY = 'xc_desktop_items_v1';
 
     const appWindow = document.getElementById('appWindow');
@@ -1246,10 +1248,10 @@
       taskbarApps.hidden = false;
     }
 
-    function openApp(appId) {
+    function openApp(appId, force) {
       const app = apps[appId];
       if (!app) return;
-      if (app.adminOnly && !isAdminUser()) return;
+      if (app.adminOnly && !isAdminUser() && !force) return;
       currentAppId = appId;
       appMinimized = false;
       appTitle.textContent = app.title;
@@ -1308,6 +1310,28 @@
         if (inputModal.classList.contains('show')) finishInput(null);
         if (fileModal.classList.contains('show')) closeFileModal();
         if (folderPanel.classList.contains('active')) closeFolder();
+      }
+    });
+
+    // 主界面连续输入 admin 进入管理员后台
+    let adminKeyBuffer = '';
+    let adminKeyTimer = null;
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target;
+      const tag = String((target && target.tagName) || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+      if (document.getElementById('authModal').classList.contains('show')) return;
+      if (inputModal.classList.contains('show') || fileModal.classList.contains('show')) return;
+      const key = String(e.key || '').toLowerCase();
+      if (key.length !== 1) return;
+      adminKeyBuffer = (adminKeyBuffer + key).slice(-5);
+      if (adminKeyTimer) clearTimeout(adminKeyTimer);
+      adminKeyTimer = setTimeout(function () { adminKeyBuffer = ''; }, 2000);
+      if (adminKeyBuffer === 'admin') {
+        adminKeyBuffer = '';
+        if (adminKeyTimer) { clearTimeout(adminKeyTimer); adminKeyTimer = null; }
+        openApp('admin', true);
       }
     });
 

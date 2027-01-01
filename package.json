@@ -1,0 +1,59 @@
+{
+  "name": "sky-star-os-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sky-StarOS 7.0 desktop shell (Electron) with system monitor IPC",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "org.sitrire.skystaros",
+    "productName": "Sky-StarOS",
+    "files": [
+      "index.html",
+      "auth.js",
+      "fs-api.js",
+      "app-mobile.css",
+      "electron/**/*",
+      "admin/**/*",
+      "age/**/*",
+      "bmi/**/*",
+      "browser/**/*",
+      "calculator/**/*",
+      "calendar/**/*",
+      "clipboard/**/*",
+      "clock/**/*",
+      "cmd/**/*",
+      "colorpicker/**/*",
+      "countdown/**/*",
+      "counter/**/*",
+      "draw/**/*",
+      "files/**/*",
+      "flashlight/**/*",
+      "mobile/**/*",
+      "mortgage/**/*",
+      "notepad/**/*",
+      "paintpro/**/*",
+      "password/**/*",
+      "ruler/**/*",
+      "screenshot/**/*",
+      "settings/**/*",
+      "shop/**/*",
+      "sysmon/**/*",
+      "taskmanager/**/*",
+      "todolist/**/*",
+      "translator/**/*",
+      "weather/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
