@@ -1,1 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sky-StarOS CMD</title>
+  <link rel="stylesheet" href="../app-mobile.css?v=3">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #e8f0f8;
+      font-family: "Segoe UI", "Microsoft YaHei", monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 980px;
+      height: 86vh;
+      max-height: 820px;
+      background: #0a0f14;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .titlebar {
+      flex-shrink: 0;
+      background: #0e151d;
+      border-bottom: 1px solid #1e2e3c;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #6c879c;
+      text-transform: uppercase;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .env-badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #2a3a4a;
+      background: #111a23;
+      color: #8fb0c7;
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      min-height: 36px;
+      padding: 0 12px;
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .terminal {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 8px;
+      font-family: "Consolas", "Cascadia Mono", "Courier New", "Microsoft YaHei", monospace;
+    }
+
+    .output {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+      padding-right: 4px;
+    }
+
+    .line {
+      min-height: 1.2em;
+    }
+
+    .line.echo {
+      color: #8fd6aa;
+    }
+
+    .line.error {
+      color: #e8a9a9;
+    }
+
+    .line.success {
+      color: #a8e0bf;
+    }
+
+    .line.muted {
+      color: #7f9bb0;
+    }
+
+    .line.banner {
+      color: #9fc4dd;
+    }
+
+    .input-line {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #1a2530;
+      padding-top: 8px;
+    }
+
+    .prompt {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: #8fd6aa;
+      white-space: nowrap;
+      max-width: 55%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-line input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 9px;
+      color: #f0f6fc;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .input-line input:focus {
+      border-color: #3b5c78;
+    }
+
+    .statusbar {
+      flex-shrink: 0;
+      border-top: 1px solid #1a2530;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: #58748a;
+      background: #0e151d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 6px;
+        overflow: hidden;
+      }
+
+      .app {
+        height: calc(100dvh - 12px);
+        max-height: none;
+        border-radius: 12px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+
+      .output {
+        font-size: 12.5px;
+      }
+
+      .input-line input {
+        height: 44px;
+        font-size: 16px;
+      }
+
+      .prompt {
+        font-size: 12px;
+        max-width: 42%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="titlebar">
+      <span class="brand">Sky-StarOS CMD · 7.0</span>
+      <div class="actions">
+        <span class="env-badge" id="envBadge">检测环境…</span>
+        <button class="btn" id="rootBtn" type="button" hidden>选择根目录</button>
+        <button class="btn" id="copyBtn" type="button">复制输出</button>
+        <button class="btn" id="clearBtn" type="button">清屏</button>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="output" id="output" aria-live="polite"></div>
+      <form class="input-line" id="inputForm" autocomplete="off">
+        <span class="prompt" id="prompt">xiaochen@sky-star:~$</span>
+        <input id="cmdInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="输入 help 查看命令">
+      </form>
+    </div>
+
+    <div class="statusbar" id="statusBar">就绪 · 历史记录可用 ↑/↓ 键</div>
+  </div>
+
+  <script src="../auth.js"></script>
+  <script src="../fs-api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const FS = window.SkyFS;
+      const API_BASE = (function () {
+        if (window.skyStarElectron && window.skyStarElectron.apiBase) {
+          return window.skyStarElectron.apiBase;
+        }
+        const host = location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1') return 'http://127.0.0.1:8787';
+        return 'https://api.airplanewar.dpdns.org';
+      })();
+
+      const HISTORY_KEY = 'xc_cmd_history_v1';
+      const outputEl = document.getElementById('output');
+      const promptEl = document.getElementById('prompt');
+      const inputForm = document.getElementById('inputForm');
+      const inputEl = document.getElementById('cmdInput');
+      const envBadge = document.getElementById('envBadge');
+      const rootBtn = document.getElementById('rootBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const statusBar = document.getElementById('statusBar');
+
+      let cwd = FS.isElectron ? '/' : FS.DEFAULT_HOME;
+      let homePath = FS.isElectron ? '/' : FS.DEFAULT_HOME;
+      let history = [];
+      let histIndex = 0;
+
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) history = parsed.filter(function (x) { return typeof x === 'string'; }).slice(-100);
+      } catch (e) {
+        history = [];
+      }
+      histIndex = history.length;
+
+      function setStatus(text) {
+        statusBar.textContent = text;
+      }
+
+      function scrollOutput() {
+        outputEl.scrollTop = outputEl.scrollHeight;
+      }
+
+      function appendLine(text, cls) {
+        const lines = String(text === undefined || text === null ? '' : text).split(/\r?\n/);
+        lines.forEach(function (line) {
+          const div = document.createElement('div');
+          div.className = 'line' + (cls ? ' ' + cls : '');
+          div.textContent = line === '' ? ' ' : line;
+          outputEl.appendChild(div);
+        });
+        scrollOutput();
+      }
+
+      function currentUser() {
+        try {
+          if (window.XCAuth && window.XCAuth.isLoggedIn()) {
+            const user = window.XCAuth.getUser();
+            if (user && user.nickname) return user.nickname;
+          }
+        } catch (e) {}
+        return 'xiaochen';
+      }
+
+      function updatePrompt() {
+        promptEl.textContent = currentUser() + '@sky-star:' + cwd + '$ ';
+      }
+
+      function tokenize(str) {
+        const args = [];
+        let cur = '';
+        let quote = null;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charAt(i);
+          if (quote) {
+            if (ch === quote) quote = null;
+            else cur += ch;
+          } else if (ch === '"' || ch === "'") {
+            quote = ch;
+          } else if (/\s/.test(ch)) {
+            if (cur !== '') {
+              args.push(cur);
+              cur = '';
+            }
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur !== '') args.push(cur);
+        return args;
+      }
+
+      function isDrivePath(p) {
+        return /^[A-Za-z]:[\\/]/.test(p) || /^\\\\/.test(p);
+      }
+
+      function pathErrorForLocal(p) {
+        if (!isDrivePath(p)) return null;
+        if (!FS.isElectron) return '本机路径/真实文件操作仅桌面版可用：' + p;
+        return '终端只能访问所选本地根目录内的路径，请使用以 / 开头的路径（根目录即所选文件夹）';
+      }
+
+      function resolveArg(raw) {
+        if (raw === undefined || raw === null || raw === '') return cwd;
+        if (raw === '~') return homePath;
+        if (isDrivePath(raw)) throw Object.assign(new Error(pathErrorForLocal(raw)), { code: 'desktop_only' });
+        return FS.resolvePath(raw, cwd);
+      }
+
+      function formatDate(ms) {
+        const d = new Date(Number(ms) || Date.now());
+        if (isNaN(d.getTime())) return '--';
+        const p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      const DANGEROUS_PATTERNS = [
+        /\brm\s+(-[a-z]*r[a-z]*f|-[a-z]*f[a-z]*r|-rf|-fr)\b/i,
+        /^\s*format(\s|$)/i,
+        /^\s*shutdown(\s|$)/i,
+        /^\s*restart-computer(\s|$)/i,
+        /^\s*stop-computer(\s|$)/i,
+        /^\s*taskkill(\s|$)/i,
+        /^\s*mkfs(\s|$)/i,
+        /^\s*diskpart(\s|$)/i,
+        /^\s*bcdedit(\s|$)/i,
+        /\bdel\s+\/[sq]/i,
+        /\brd\s+\/s/i,
+        /\breg\s+delete\b/i,
+        /\bnet\s+user\b/i
+      ];
+
+      const SYSTEM_COMMANDS = [
+        'ver',
+        'hostname',
+        'ipconfig',
+        'systeminfo',
+        'node -v',
+        'node --version',
+        'npm -v',
+        'npm --version',
+        'python --version'
+      ];
+
+      function buildHelpLines() {
+        return [
+          'Sky-StarOS CMD 可用命令：',
+          '  help                 显示帮助',
+          '  ls / dir [路径]      列出目录内容',
+          '  cd [路径]            切换目录（无参数返回主目录）',
+          '  pwd                  显示当前路径',
+          '  cat / type <文件>    查看文本文件',
+          '  mkdir [-p] <目录>    创建目录',
+          '  touch <文件>         创建空文件或更新修改时间',
+          '  rm <文件>            删除文件（拒绝 rm -rf 等危险参数）',
+          '  rmdir <空目录>       删除空目录',
+          '  echo <文本>          输出文本，支持 echo 文本 > 文件 / >> 追加',
+          '  clear                清屏',
+          '  whoami               显示当前用户',
+          '  date                 显示当前日期时间',
+          '',
+          '管理员命令（需先登录管理后台获取管理员 token）：',
+          '  check <用户名>',
+          '  check <用户名> #n',
+          '  done <订单号>',
+          '  cancel <订单号>',
+          '',
+          '系统命令（ver / hostname / ipconfig / systeminfo / node -v / npm -v / python --version）：',
+          FS.isElectron ? '  桌面版：按白名单通过 IPC 执行。' : '  网页版：仅提示“仅桌面版可用”，无法执行真实系统命令。',
+          '文件系统：' + (FS.isElectron ? '桌面版本地根目录（当前根目录：' + (FS.currentRoot || '/') + '）' : '网页版虚拟文件系统（localStorage）')
+        ];
+      }
+
+      async function commandHelp() {
+        buildHelpLines().forEach(function (line) { appendLine(line, 'muted'); });
+      }
+
+      async function commandLs(args) {
+        const paths = args.filter(function (a) { return !a.startsWith('-'); });
+        const target = resolveArg(paths[0]);
+        const entries = await FS.list(target);
+        if (!entries.length) {
+          appendLine('（空目录）', 'muted');
+          return;
+        }
+        entries.forEach(function (entry) {
+          const type = entry.type === 'dir' ? 'd' : '-';
+          const size = entry.type === 'dir' ? '      DIR' : String(entry.size).padStart(8, ' ');
+          appendLine(type + ' ' + size + '  ' + formatDate(entry.mtime) + '  ' + entry.name + (entry.type === 'dir' ? '/' : ''));
+        });
+      }
+
+      async function commandCd(args) {
+        if (!args.length) {
+          cwd = homePath;
+          updatePrompt();
+          return;
+        }
+        const target = resolveArg(args[0]);
+        await FS.list(target);
+        cwd = target;
+        updatePrompt();
+      }
+
+      async function commandCat(args) {
+        if (!args.length) throw new Error('用法：cat <文件路径>');
+        const target = resolveArg(args[0]);
+        const content = await FS.read(target);
+        appendLine(content);
+      }
+
+      async function commandMkdir(args) {
+        let recursive = false;
+        const rest = [];
+        args.forEach(function (a) {
+          if (a === '-p') recursive = true;
+          else rest.push(a);
+        });
+        if (!rest.length) throw new Error('用法：mkdir [-p] <目录>');
+        for (const item of rest) {
+          const target = resolveArg(item);
+          await FS.mkdir(target, { recursive: recursive });
+        }
+      }
+
+      async function commandTouch(args) {
+        if (!args.length) throw new Error('用法：touch <文件>');
+        for (const item of args) {
+          const target = resolveArg(item);
+          try {
+            const content = await FS.read(target);
+            await FS.write(target, content);
+          } catch (err) {
+            if (err.code === 'not_found') {
+              await FS.write(target, '');
+            } else {
+              throw err;
+            }
+          }
+        }
+      }
+
+      async function commandRm(args) {
+        if (!args.length) throw new Error('用法：rm <文件>');
+        if (args.some(function (a) { return a.startsWith('-'); })) {
+          throw new Error('已拒绝：rm 不支持 -rf 等危险参数，请直接使用 rm <文件>');
+        }
+        for (const item of args) {
+          const target = resolveArg(item);
+          try {
+            await FS.read(target);
+          } catch (err) {
+            if (err.code === 'is_directory') throw new Error('是目录，请使用 rmdir：' + target);
+            throw err;
+          }
+          await FS.remove(target, { recursive: false });
+        }
+      }
+
+      async function commandRmdir(args) {
+        if (!args.length) throw new Error('用法：rmdir <空目录>');
+        if (args.some(function (a) { return a.startsWith('-'); })) {
+          throw new Error('已拒绝：rmdir 不支持递归/危险参数，仅能删除空目录');
+        }
+        for (const item of args) {
+          const target = resolveArg(item);
+          try {
+            await FS.list(target);
+          } catch (err) {
+            if (err.code === 'not_found') throw err;
+            throw new Error('不是目录：' + target);
+          }
+          await FS.remove(target, { recursive: false });
+        }
+      }
+
+      async function commandEcho(rest) {
+        const tokens = tokenize(rest);
+        let redirIndex = -1;
+        let mode = '';
+        for (let i = 0; i < tokens.length; i++) {
+          if (tokens[i] === '>' || tokens[i] === '>>') {
+            redirIndex = i;
+            mode = tokens[i];
+            break;
+          }
+        }
+        if (redirIndex !== -1) {
+          const text = tokens.slice(0, redirIndex).join(' ');
+          const targetToken = tokens[redirIndex + 1];
+          if (!targetToken) throw new Error('用法：echo <文本> ' + mode + ' <文件>');
+          const target = resolveArg(targetToken);
+          if (mode === '>') {
+            await FS.write(target, text);
+          } else {
+            let prev = '';
+            try { prev = await FS.read(target); } catch (err) { if (err.code !== 'not_found') throw err; }
+            await FS.write(target, prev + (prev && !prev.endsWith('\n') ? '\n' : '') + text);
+          }
+          return;
+        }
+        appendLine(rest);
+      }
+
+      async function commandDate() {
+        const now = new Date();
+        appendLine(now.toLocaleString('zh-CN', { hour12: false }));
+        appendLine(now.toString());
+      }
+
+      async function handleAdminCommand(raw) {
+        let token = '';
+        try { token = localStorage.getItem('xc_admin_token') || ''; } catch (e) {}
+        if (!token) {
+          appendLine('管理员命令需要管理员 token：请先在“管理后台”（admin/）登录管理员账号。', 'error');
+          return;
+        }
+        try {
+          const resp = await fetch(API_BASE + '/api/admin/command', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + token
+            },
+            body: JSON.stringify({ command: raw })
+          });
+          let data = null;
+          try { data = await resp.json(); } catch (e) {}
+          if (!resp.ok) {
+            const msg = (data && data.message) || (data && data.error) || ('HTTP ' + resp.status);
+            const prefix = (resp.status === 401 || resp.status === 403) ? '管理员 token 无效或无权限：' : '命令执行失败：';
+            appendLine(prefix + msg, 'error');
+            return;
+          }
+          if (data && data.message) appendLine(data.message, 'success');
+          if (data && Array.isArray(data.lines)) {
+            data.lines.forEach(function (line) { appendLine(line); });
+          } else if (data && Array.isArray(data.orders)) {
+            data.orders.forEach(function (order) { appendLine(JSON.stringify(order)); });
+          }
+        } catch (err) {
+          appendLine('请求失败：' + String((err && err.message) || err), 'error');
+        }
+      }
+
+      async function handleSystemCommand(raw) {
+        const lower = raw.replace(/\s+/g, ' ').trim().toLowerCase();
+        if (SYSTEM_COMMANDS.indexOf(lower) === -1) {
+          appendLine('未识别命令：' + raw.split(/\s+/)[0] + '。输入 help 查看可用命令；真实系统命令仅桌面版可用。', 'error');
+          return;
+        }
+        if (!FS.isElectron) {
+          appendLine('该命令需要真实系统环境，仅桌面版可用：' + raw, 'error');
+          return;
+        }
+        try {
+          const res = await FS.execCommand(raw);
+          const out = [res && res.stdout, res && res.stderr].filter(Boolean).join('\n');
+          appendLine(out || '（命令已执行，无输出）');
+        } catch (err) {
+          appendLine(err.message || '命令执行失败', 'error');
+        }
+      }
+
+      async function runCommand(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return;
+
+        const promptText = currentUser() + '@sky-star:' + cwd + '$ ';
+        appendLine(promptText + trimmed, 'echo');
+
+        if (history[history.length - 1] !== trimmed) {
+          history.push(trimmed);
+          if (history.length > 100) history.shift();
+          try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (e) {}
+        }
+        histIndex = history.length;
+
+        for (const pattern of DANGEROUS_PATTERNS) {
+          if (pattern.test(trimmed)) {
+            appendLine('已拒绝：危险命令不允许执行。', 'error');
+            return;
+          }
+        }
+
+        const firstSpace = trimmed.search(/\s/);
+        const cmd = (firstSpace === -1 ? trimmed : trimmed.slice(0, firstSpace)).toLowerCase();
+        const rest = firstSpace === -1 ? '' : trimmed.slice(firstSpace + 1).trim();
+        const args = rest ? tokenize(rest) : [];
+
+        if (cmd === 'check' || cmd === 'done' || cmd === 'cancel') {
+          await handleAdminCommand(trimmed);
+          return;
+        }
+
+        try {
+          switch (cmd) {
+            case 'help':
+              await commandHelp();
+              return;
+            case 'ls':
+            case 'dir':
+              await commandLs(args);
+              return;
+            case 'cd':
+              await commandCd(args);
+              return;
+            case 'pwd':
+              appendLine(cwd);
+              return;
+            case 'cat':
+            case 'type':
+              await commandCat(args);
+              return;
+            case 'mkdir':
+              await commandMkdir(args);
+              return;
+            case 'touch':
+              await commandTouch(args);
+              return;
+            case 'rm':
+              await commandRm(args);
+              return;
+            case 'rmdir':
+              await commandRmdir(args);
+              return;
+            case 'echo':
+              await commandEcho(rest);
+              return;
+            case 'clear':
+            case 'cls':
+              outputEl.innerHTML = '';
+              return;
+            case 'whoami':
+              appendLine(currentUser());
+              return;
+            case 'date':
+              await commandDate();
+              return;
+            default:
+              await handleSystemCommand(trimmed);
+              return;
+          }
+        } catch (err) {
+          appendLine(String((err && err.message) || err || '命令执行出错'), 'error');
+        }
+      }
+
+      inputForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = inputEl.value;
+        inputEl.value = '';
+        runCommand(value).then(updatePrompt);
+      });
+
+      inputEl.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowUp') {
+          if (!history.length) return;
+          if (histIndex > 0) histIndex -= 1;
+          inputEl.value = history[histIndex] || '';
+          e.preventDefault();
+          setTimeout(function () { inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length); }, 0);
+        } else if (e.key === 'ArrowDown') {
+          if (!history.length) return;
+          if (histIndex < history.length - 1) {
+            histIndex += 1;
+            inputEl.value = history[histIndex] || '';
+          } else {
+            histIndex = history.length;
+            inputEl.value = '';
+          }
+          e.preventDefault();
+        }
+      });
+
+      outputEl.addEventListener('click', function () {
+        inputEl.focus();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        outputEl.innerHTML = '';
+        setStatus('已清屏');
+        inputEl.focus();
+      });
+
+      async function copyOutput() {
+        const text = outputEl.innerText;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            setStatus('已复制输出到剪贴板');
+            return;
+          }
+        } catch (e) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          setStatus(ok ? '已复制输出到剪贴板' : '复制失败，请手动选择文本');
+        } catch (e) {
+          setStatus('复制失败，请手动选择文本');
+        }
+      }
+
+      copyBtn.addEventListener('click', copyOutput);
+
+      rootBtn.addEventListener('click', async function () {
+        try {
+          const res = await FS.chooseRoot();
+          if (res && res.ok && !res.canceled) {
+            FS.currentRoot = res.root;
+            cwd = '/';
+            homePath = '/';
+            updatePrompt();
+            appendLine('本地根目录已切换：' + res.root, 'success');
+            setStatus('已切换本地根目录');
+          }
+        } catch (err) {
+          appendLine((err && err.message) || '选择根目录失败', 'error');
+        }
+      });
+
+      async function init() {
+        await FS.init();
+        if (FS.isElectron) {
+          envBadge.textContent = '桌面版 · 本地文件系统';
+          rootBtn.hidden = false;
+          try {
+            const info = await FS.getRootInfo();
+            FS.currentRoot = info.root || '/';
+            envBadge.title = '本地根目录：' + FS.currentRoot;
+          } catch (e) {}
+          cwd = '/';
+          homePath = '/';
+        } else {
+          envBadge.textContent = '网页版 · 虚拟文件系统';
+          rootBtn.hidden = true;
+          cwd = FS.DEFAULT_HOME;
+          homePath = FS.DEFAULT_HOME;
+        }
+        appendLine('Sky-StarOS 命令提示符 7.0', 'banner');
+        appendLine('运行环境：' + (FS.isElectron ? '桌面版（本地根目录映射到 /）' : '网页版（虚拟文件系统）'), 'muted');
+        appendLine('输入 help 查看可用命令；真实系统命令与本地文件操作仅桌面版可用。', 'muted');
+        appendLine('', 'muted');
+        updatePrompt();
+        inputEl.focus();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
