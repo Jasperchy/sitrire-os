@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>小陈商店 - SitrireOS</title>
+  <title>小陈商店 - Sky-StarOS</title>
   <style>
     * {
       margin: 0;
@@ -193,6 +193,41 @@
       padding-top: 10px;
     }
 
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-btn {
+      flex: 1 1 auto;
+      min-height: 34px;
+      padding: 6px 10px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 9px;
+      color: #9fb6c8;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .spec-btn:hover:not(:disabled) {
+      border-color: #3b5c78;
+    }
+
+    .spec-btn.active {
+      background: #16324a;
+      border-color: #3b6c98;
+      color: #e6f2fc;
+    }
+
+    .spec-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .price-label {
       font-size: 12px;
       color: #58748a;
@@ -296,6 +331,167 @@
     .buy-btn:hover:not(:disabled) {
       background: #1e3142;
       border-color: #3b5c78;
+    }
+
+    .account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #7e9ab0;
+    }
+
+    .account-name {
+      color: #cfe1f0;
+    }
+
+    .account-link {
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .account-link:hover {
+      background: #1e3142;
+      border-color: #3b5c78;
+    }
+
+    .login-hint {
+      font-size: 12px;
+      color: #e8c98f;
+      margin-left: auto;
+    }
+
+    .login-hint[hidden] {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 14, 0.72);
+      padding: 16px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(360px, 100%);
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-card h2 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #f0f6fc;
+      text-align: center;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      height: 40px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #90a8bb;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+      background: #16281e;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: #3b5c78;
+    }
+
+    .auth-hint {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #6c879c;
+      margin: 4px 0 2px;
+    }
+
+    .auth-error {
+      min-height: 18px;
+      font-size: 12px;
+      color: #e8a9a9;
+      text-align: center;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-actions button {
+      flex: 1;
+      height: 42px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .auth-submit {
+      background: #1b3a2a;
+      border: 1px solid #2a5c3a;
+      color: #d0f0dd;
+    }
+
+    .auth-submit:hover {
+      background: #24503a;
+    }
+
+    .auth-cancel {
+      background: transparent;
+      border: 1px solid #2a3a4a;
+      color: #90a8bb;
     }
 
     .orders {
@@ -467,15 +663,26 @@
       .price-value {
         font-size: 18px;
       }
+
+      .spec-btn {
+        min-height: 44px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <div class="brand">SitrireOS · Shop</div>
+      <div class="brand">Sky-StarOS · Shop</div>
       <h1 class="title">小陈商店</h1>
       <p class="subtitle" id="summary">正在加载商品…</p>
+      <div class="account-bar">
+        <span class="account-name" id="accountName">未登录</span>
+        <button class="account-link" id="loginBtn" type="button">登录</button>
+        <button class="account-link" id="registerBtn" type="button">注册</button>
+        <button class="account-link" id="logoutBtn" type="button" hidden>退出登录</button>
+      </div>
     </header>
 
     <section class="wallet" id="wallet" aria-label="我的余额">
@@ -488,6 +695,7 @@
         <b class="wallet-value xc" id="xcCoins">--</b>
       </div>
       <button class="exchange-btn" id="exchangeBtn" type="button" disabled>10 飞机币兑换 1 XC 币</button>
+      <span class="login-hint" id="loginHint"><span aria-hidden="true">🔒</span> 请先登录后兑换 / 购买</span>
     </section>
 
     <p class="notice" id="notice" role="status" hidden></p>
@@ -519,15 +727,34 @@
       </div>
     </section>
 
-    <footer class="footer">SitrireOS 7.0 · THE NEU 旗下</footer>
+    <footer class="footer">Sky-StarOS 7.0 · THE NEU 旗下</footer>
   </div>
 
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <h2 id="authModalTitle">登录账号</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin" type="button">登录</button>
+        <button class="auth-tab" id="authTabRegister" type="button">注册</button>
+      </div>
+      <input class="auth-input" id="authNickname" type="text" maxlength="64" placeholder="昵称 / 完整显示名" autocomplete="username">
+      <input class="auth-input" id="authPassword" type="password" maxlength="64" placeholder="密码（至少 6 位）" autocomplete="current-password">
+      <input class="auth-input" id="authConfirm" type="password" maxlength="64" placeholder="确认密码" autocomplete="new-password" style="display:none;">
+      <p class="auth-hint">昵称允许重名，重名时自动追加 _002、_003 等后缀；登录请使用完整显示名。</p>
+      <div class="auth-error" id="authError"></div>
+      <div class="auth-actions">
+        <button class="auth-submit" id="authSubmit" type="button">登 录</button>
+        <button class="auth-cancel" id="authCancel" type="button">取 消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../auth.js"></script>
   <script>
     // Worker 与页面同域时留空；分开部署时填 Worker 地址，例如
     // 'https://sitrire-shop-api.<your-subdomain>.workers.dev'
     const API_BASE = "https://api.airplanewar.dpdns.org";
-    const USER_KEY = 'xc_user_id';
-    const SHARED_COOKIE = 'xc_user_id';
+    const A = window.XCAuth;
 
     const gridEl = document.getElementById('grid');
     const stateEl = document.getElementById('state');
@@ -539,95 +766,41 @@
     const exchangeBtn = document.getElementById('exchangeBtn');
     const noticeEl = document.getElementById('notice');
     const ordersEl = document.getElementById('ordersList');
+    const accountNameEl = document.getElementById('accountName');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginHintEl = document.getElementById('loginHint');
+    const authModal = document.getElementById('authModal');
+    const authTitleEl = document.getElementById('authModalTitle');
+    const authTabLogin = document.getElementById('authTabLogin');
+    const authTabRegister = document.getElementById('authTabRegister');
+    const authNicknameEl = document.getElementById('authNickname');
+    const authPasswordEl = document.getElementById('authPassword');
+    const authConfirmEl = document.getElementById('authConfirm');
+    const authErrorEl = document.getElementById('authError');
+    const authSubmitEl = document.getElementById('authSubmit');
 
     let products = [];
     let loaded = false;
-    let userId = '';
     let profile = { plane_coins: 0, xc_coins: 0 };
     let profileLoaded = false;
     let orders = [];
+    let selectedOptions = Object.create(null);
     let busy = false;
     let noticeTimer = null;
+    let authMode = 'login';
+    let authBusy = false;
 
-    function readSharedCookie() {
-      try {
-        const match = document.cookie.match(/(?:^|;\s*)xc_user_id=([^;]+)/);
-        return match ? decodeURIComponent(match[1]) : '';
-      } catch (error) {
-        return '';
-      }
-    }
-
-    function writeSharedCookie(id) {
-      try {
-        const host = location.hostname;
-        let domain = '';
-        if (host === 'airplanewar.dpdns.org' || /\.airplanewar\.dpdns\.org$/.test(host)) {
-          domain = '; domain=.airplanewar.dpdns.org';
-        }
-        document.cookie = SHARED_COOKIE + '=' + encodeURIComponent(id) +
-          '; path=/; max-age=31536000; SameSite=Lax' + domain;
-      } catch (error) {
-        // file:// 或禁用 Cookie 时忽略，仍使用 localStorage
-      }
-    }
-
-    function generateUserId() {
-      try {
-        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-          return 'u_' + window.crypto.randomUUID();
-        }
-      } catch (error) {}
-      return 'u_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    }
-
-    function getUserId() {
-      let id = '';
-      try {
-        id = localStorage.getItem(USER_KEY) || '';
-      } catch (error) {}
-      if (!id) {
-        id = readSharedCookie();
-      }
-      if (!id) {
-        id = generateUserId();
-      }
-      try {
-        localStorage.setItem(USER_KEY, id);
-      } catch (error) {}
-      if (readSharedCookie() !== id) {
-        writeSharedCookie(id);
-      }
-      return id;
+    function isLoggedIn() {
+      return !!A && A.isLoggedIn();
     }
 
     async function apiRequest(path, options) {
-      const opts = options || {};
-      const headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
-      if (opts.body) {
-        headers['Content-Type'] = 'application/json';
-      }
-      let response;
-      try {
-        response = await fetch(API_BASE + path, {
-          method: opts.method || 'GET',
-          headers: headers,
-          body: opts.body,
-        });
-      } catch (error) {
+      if (!A) {
         throw Object.assign(new Error('network_error'), { status: 0, data: null });
       }
-      let data = null;
-      try {
-        data = await response.json();
-      } catch (error) {}
-      if (!response.ok) {
-        throw Object.assign(new Error((data && data.error) || ('HTTP ' + response.status)), {
-          status: response.status,
-          data: data,
-        });
-      }
-      return data;
+      return A.request(path, options);
     }
 
     function errorText(error) {
@@ -636,7 +809,111 @@
       if (code === 'insufficient_plane_coins') return '飞机币不足';
       if (code === 'insufficient_xc_coins') return 'XC 币不足';
       if (code === 'product_not_found') return '商品不存在';
+      if (code === 'unauthorized' || code === 'login_required') return '请先登录';
+      if (A) return A.errorText(error);
       return '操作失败：' + (code || '未知错误');
+    }
+
+    function renderAccount() {
+      const logged = isLoggedIn();
+      const user = A ? A.getUser() : null;
+      if (logged) {
+        accountNameEl.textContent = '👤 ' + ((user && user.nickname) || '已登录');
+        loginBtn.hidden = true;
+        registerBtn.hidden = true;
+        logoutBtn.hidden = false;
+        loginHintEl.hidden = true;
+      } else {
+        accountNameEl.textContent = '未登录';
+        loginBtn.hidden = false;
+        registerBtn.hidden = false;
+        logoutBtn.hidden = true;
+        loginHintEl.hidden = false;
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode === 'register' ? 'register' : 'login';
+      authTabLogin.classList.toggle('active', authMode === 'login');
+      authTabRegister.classList.toggle('active', authMode === 'register');
+      authConfirmEl.style.display = authMode === 'register' ? '' : 'none';
+      authSubmitEl.textContent = authMode === 'register' ? '注 册' : '登 录';
+      authTitleEl.textContent = authMode === 'register' ? '注册账号' : '登录账号';
+      authPasswordEl.setAttribute('autocomplete', authMode === 'register' ? 'new-password' : 'current-password');
+      authErrorEl.textContent = '';
+    }
+
+    function openAuth(mode) {
+      if (!A) return;
+      setAuthMode(mode || 'login');
+      authModal.classList.add('show');
+      authNicknameEl.focus();
+    }
+
+    function closeAuth() {
+      authModal.classList.remove('show');
+    }
+
+    async function submitAuth() {
+      if (authBusy || !A) return;
+      const nickname = authNicknameEl.value.trim();
+      const password = authPasswordEl.value;
+      const confirm = authConfirmEl.value;
+      authErrorEl.textContent = '';
+      if (!nickname) {
+        authErrorEl.textContent = '请输入昵称';
+        return;
+      }
+      if (!password) {
+        authErrorEl.textContent = '请输入密码';
+        return;
+      }
+      if (authMode === 'register' && password !== confirm) {
+        authErrorEl.textContent = '两次输入的密码不一致';
+        return;
+      }
+      authBusy = true;
+      try {
+        if (authMode === 'register') await A.register(nickname, password, confirm);
+        else await A.login(nickname, password);
+        try { await A.me(); } catch (error) {}
+        authNicknameEl.value = '';
+        authPasswordEl.value = '';
+        authConfirmEl.value = '';
+        closeAuth();
+        profileLoaded = false;
+        renderAccount();
+        renderWallet();
+        const user = A.getUser();
+        showNotice('登录成功：' + ((user && user.nickname) || nickname), false);
+        await loadProfile();
+        await loadOrders();
+        if (loaded) renderList();
+      } catch (error) {
+        authErrorEl.textContent = errorText(error);
+      } finally {
+        authBusy = false;
+      }
+    }
+
+    async function logoutAccount() {
+      if (!A) return;
+      await A.logout();
+      profile = { plane_coins: 0, xc_coins: 0 };
+      profileLoaded = false;
+      orders = [];
+      renderAccount();
+      renderWallet();
+      loadOrders();
+      if (loaded) renderList();
+      showNotice('已退出登录', false);
+    }
+
+    function requireLogin() {
+      if (isLoggedIn()) return true;
+      showNotice('请先登录后再兑换 / 购买', true);
+      openAuth('login');
+      return false;
     }
 
     function showNotice(message, isError) {
@@ -660,8 +937,14 @@
     }
 
     function renderWallet() {
-      planeCoinsEl.textContent = profileLoaded ? String(profile.plane_coins) : '--';
-      xcCoinsEl.textContent = profileLoaded ? String(profile.xc_coins) : '--';
+      const logged = isLoggedIn();
+      planeCoinsEl.textContent = logged && profileLoaded ? String(profile.plane_coins) : '--';
+      xcCoinsEl.textContent = logged && profileLoaded ? String(profile.xc_coins) : '--';
+      if (!logged) {
+        exchangeBtn.disabled = busy;
+        exchangeBtn.title = '请先登录后兑换';
+        return;
+      }
       exchangeBtn.disabled = busy || !profileLoaded || profile.plane_coins < 10;
       exchangeBtn.title = profileLoaded && profile.plane_coins < 10 ? '飞机币不足，至少需要 10 个' : '';
     }
@@ -676,10 +959,30 @@
     }
 
     async function loadProfile() {
+      if (!isLoggedIn()) {
+        profileLoaded = false;
+        renderAccount();
+        renderWallet();
+        return;
+      }
       try {
-        const data = await apiRequest('/api/profile?userId=' + encodeURIComponent(userId));
+        const data = A ? await A.me() : await apiRequest('/api/auth/me');
+        if (!data) {
+          profileLoaded = false;
+          renderAccount();
+          renderWallet();
+          return;
+        }
+        renderAccount();
         syncProfileFrom(data);
       } catch (error) {
+        if (error.status === 401) {
+          profileLoaded = false;
+          renderAccount();
+          renderWallet();
+          loadOrders();
+          return;
+        }
         if (!profileLoaded) {
           showNotice('余额加载失败：' + errorText(error), true);
         }
@@ -707,21 +1010,24 @@
         ordersEl.appendChild(empty);
         return;
       }
+      const statusText = { pending: '待处理', done: '已完成', cancelled: '已取消' };
       orders.forEach(function (order) {
         const item = document.createElement('div');
         item.className = 'order-item';
 
         const name = document.createElement('span');
         name.className = 'order-name';
-        name.textContent = order.product_name;
+        const spec = order.spec && order.spec !== order.product_name ? ' ' + order.spec : '';
+        name.textContent = (order.product_name || '') + spec;
 
         const status = document.createElement('span');
         status.className = 'order-status';
-        status.textContent = order.status === 'pending' ? '待处理' : String(order.status || '');
+        status.textContent = statusText[order.status] || String(order.status || '');
 
         const meta = document.createElement('span');
         meta.className = 'order-meta';
-        meta.textContent = '订单 #' + order.id + ' · ' + Number(order.price).toLocaleString('zh-CN') +
+        const orderLabel = order.order_no ? order.order_no : ('#' + order.id);
+        meta.textContent = '订单 ' + orderLabel + ' · ' + Number(order.price).toLocaleString('zh-CN') +
           ' XC 币 · ' + formatTime(order.created_at);
 
         item.appendChild(name);
@@ -732,16 +1038,25 @@
     }
 
     async function loadOrders() {
+      if (!isLoggedIn()) {
+        orders = [];
+        ordersEl.innerHTML = '';
+        const empty = document.createElement('div');
+        empty.className = 'orders-empty';
+        empty.textContent = '请先登录后查看订单';
+        ordersEl.appendChild(empty);
+        return;
+      }
       try {
-        const data = await apiRequest('/api/orders?userId=' + encodeURIComponent(userId));
+        const data = await apiRequest('/api/orders');
         orders = Array.isArray(data) ? data : [];
         renderOrders();
       } catch (error) {
         ordersEl.innerHTML = '';
-        const empty = document.createElement('div');
-        empty.className = 'orders-empty';
-        empty.textContent = '订单加载失败：' + errorText(error);
-        ordersEl.appendChild(empty);
+        const prompt = document.createElement('div');
+        prompt.className = 'orders-empty';
+        prompt.textContent = error.status === 401 ? '请先登录后查看订单' : '订单加载失败：' + errorText(error);
+        ordersEl.appendChild(prompt);
       }
     }
 
@@ -760,39 +1075,70 @@
       gridEl.hidden = true;
     }
 
+    function getProductOptions(item) {
+      if (Array.isArray(item.options) && item.options.length) {
+        return item.options;
+      }
+      return [{ id: item.id, name: item.name, price: Number(item.price) || 0 }];
+    }
+
+    function getSelectedOption(item) {
+      const options = getProductOptions(item);
+      const selectedId = selectedOptions[item.id];
+      return options.find(function (opt) { return opt.id === selectedId; }) || options[0];
+    }
+
+    function optionLabel(item, option) {
+      if (!option || option.name === item.name) return item.name;
+      return item.name + ' ' + option.name;
+    }
+
+    function productMinPrice(item) {
+      return Math.min.apply(null, getProductOptions(item).map(function (opt) {
+        return Number(opt.price) || 0;
+      }));
+    }
+
     function getVisibleProducts() {
       const query = searchEl.value.trim().toLowerCase();
       const list = products.filter(function (item) {
-        return !query || String(item.name || '').toLowerCase().indexOf(query) !== -1;
+        if (!query) return true;
+        if (String(item.name || '').toLowerCase().indexOf(query) !== -1) return true;
+        return getProductOptions(item).some(function (opt) {
+          return String(opt.name || '').toLowerCase().indexOf(query) !== -1;
+        });
       });
 
       if (sortEl.value === 'price-asc') {
         list.sort(function (a, b) {
-          return a.price - b.price || String(a.name).localeCompare(String(b.name), 'zh');
+          return productMinPrice(a) - productMinPrice(b) || String(a.name).localeCompare(String(b.name), 'zh');
         });
       } else if (sortEl.value === 'price-desc') {
         list.sort(function (a, b) {
-          return b.price - a.price || String(a.name).localeCompare(String(b.name), 'zh');
+          return productMinPrice(b) - productMinPrice(a) || String(a.name).localeCompare(String(b.name), 'zh');
         });
       }
 
       return list;
     }
 
-    async function buyProduct(item) {
+    async function buyProduct(item, option) {
       if (busy) return;
+      if (!requireLogin()) return;
+      option = option || getSelectedOption(item);
       busy = true;
       renderWallet();
       renderList();
-      showNotice('正在下单：' + item.name + '…', false);
+      const label = optionLabel(item, option);
+      showNotice('正在下单：' + label + '…', false);
       try {
         const data = await apiRequest('/api/orders', {
           method: 'POST',
-          body: JSON.stringify({ userId: userId, productId: item.id }),
+          body: JSON.stringify({ productId: item.id, optionId: option.id }),
         });
         syncProfileFrom(data);
         await loadOrders();
-        showNotice('已下单：' + item.name + '（待处理）', false);
+        showNotice('已下单：' + label + '（待处理）', false);
       } catch (error) {
         if (error.data) syncProfileFrom(error.data);
         showNotice(errorText(error), true);
@@ -805,6 +1151,7 @@
 
     async function exchangeCoins() {
       if (busy) return;
+      if (!requireLogin()) return;
       if (!profileLoaded) {
         showNotice('余额尚未加载完成，请稍候', true);
         return;
@@ -820,7 +1167,7 @@
       try {
         const data = await apiRequest('/api/exchange', {
           method: 'POST',
-          body: JSON.stringify({ userId: userId }),
+          body: JSON.stringify({}),
         });
         syncProfileFrom(data);
         showNotice('兑换成功：-10 飞机币，+1 XC 币', false);
@@ -835,6 +1182,8 @@
     }
 
     function createCard(item, index) {
+      const options = getProductOptions(item);
+      const selected = getSelectedOption(item);
       const card = document.createElement('article');
       card.className = 'card';
 
@@ -852,6 +1201,27 @@
       top.appendChild(tile);
       top.appendChild(name);
 
+      let specs = null;
+      if (options.length > 1) {
+        specs = document.createElement('div');
+        specs.className = 'card-specs';
+        specs.setAttribute('role', 'group');
+        specs.setAttribute('aria-label', '选择规格');
+        options.forEach(function (option) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'spec-btn' + (option.id === selected.id ? ' active' : '');
+          btn.textContent = option.name;
+          btn.disabled = busy;
+          btn.setAttribute('aria-pressed', option.id === selected.id ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            selectedOptions[item.id] = option.id;
+            renderList();
+          });
+          specs.appendChild(btn);
+        });
+      }
+
       const priceRow = document.createElement('div');
       priceRow.className = 'card-price';
 
@@ -861,7 +1231,7 @@
 
       const value = document.createElement('span');
       value.className = 'price-value';
-      value.textContent = Number(item.price).toLocaleString('zh-CN');
+      value.textContent = Number(selected.price).toLocaleString('zh-CN');
 
       priceRow.appendChild(label);
       priceRow.appendChild(value);
@@ -870,11 +1240,14 @@
       buyBtn.type = 'button';
       buyBtn.className = 'buy-btn';
       buyBtn.textContent = '购买';
-      buyBtn.disabled = busy || (profileLoaded && profile.xc_coins < item.price);
-      buyBtn.title = profileLoaded && profile.xc_coins < item.price ? 'XC 币不足' : '';
-      buyBtn.addEventListener('click', function () { buyProduct(item); });
+      buyBtn.disabled = busy || (isLoggedIn() && profileLoaded && profile.xc_coins < selected.price);
+      buyBtn.title = !isLoggedIn()
+        ? '请先登录后购买'
+        : (profileLoaded && profile.xc_coins < selected.price ? 'XC 币不足' : '');
+      buyBtn.addEventListener('click', function () { buyProduct(item, selected); });
 
       card.appendChild(top);
+      if (specs) card.appendChild(specs);
       card.appendChild(priceRow);
       card.appendChild(buyBtn);
       return card;
@@ -931,8 +1304,18 @@
     searchEl.addEventListener('input', renderList);
     sortEl.addEventListener('change', renderList);
     exchangeBtn.addEventListener('click', exchangeCoins);
+    loginBtn.addEventListener('click', function () { openAuth('login'); });
+    registerBtn.addEventListener('click', function () { openAuth('register'); });
+    logoutBtn.addEventListener('click', logoutAccount);
+    authTabLogin.addEventListener('click', function () { setAuthMode('login'); });
+    authTabRegister.addEventListener('click', function () { setAuthMode('register'); });
+    authSubmitEl.addEventListener('click', submitAuth);
+    document.getElementById('authCancel').addEventListener('click', closeAuth);
+    authModal.addEventListener('click', function (e) {
+      if (e.target === authModal) closeAuth();
+    });
 
-    userId = getUserId();
+    renderAccount();
     renderWallet();
     loadProducts();
     loadProfile();
