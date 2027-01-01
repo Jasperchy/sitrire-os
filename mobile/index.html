@@ -575,6 +575,209 @@
       color: #d0f0dd;
       font-size: 18px;
     }
+
+    .multi-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      font-size: 18px;
+      font-family: inherit;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .multi-btn:active {
+      background: #1e3142;
+    }
+
+    .app-titlebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .app-mini-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 6px;
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      font-size: 17px;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .app-mini-btn:active {
+      background: #1e3142;
+    }
+
+    .app-mini-btn.app-close-mobile {
+      color: #f0b0b0;
+      border-color: #5a2a2a;
+      background: #241418;
+    }
+
+    .app-window.fullscreen {
+      z-index: 80;
+    }
+
+    .gesture-zone {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(28px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 6;
+      touch-action: none;
+      background: linear-gradient(to top, rgba(8, 12, 18, 0.55), rgba(8, 12, 18, 0));
+    }
+
+    .gesture-pill {
+      width: 48px;
+      height: 5px;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: rgba(207, 225, 240, 0.55);
+    }
+
+    .folder-panel {
+      position: fixed;
+      inset: 0;
+      background: #111820;
+      display: none;
+      flex-direction: column;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    .folder-panel.active {
+      display: flex;
+    }
+
+    .folder-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      padding-left: calc(12px + env(safe-area-inset-left));
+      padding-right: calc(12px + env(safe-area-inset-right));
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 6px;
+    }
+
+    .folder-grid .desktop-icon {
+      height: auto;
+      min-height: 96px;
+    }
+
+    .multitask {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(8, 12, 18, 0.96);
+      display: none;
+      flex-direction: column;
+      padding-top: calc(14px + env(safe-area-inset-top));
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      padding-left: calc(12px + env(safe-area-inset-left));
+      padding-right: calc(12px + env(safe-area-inset-right));
+      touch-action: none;
+    }
+
+    .multitask.show {
+      display: flex;
+    }
+
+    .multitask-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #cfe1f0;
+      font-size: 16px;
+    }
+
+    .multitask-cards {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .recent-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 88px;
+      padding: 14px 16px;
+      background: #111a23;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      color: #e8f0f8;
+      touch-action: none;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .recent-card:active {
+      background: #16232f;
+    }
+
+    .recent-card .icon-img {
+      font-size: 34px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .recent-card .recent-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .recent-card .recent-hint {
+      font-size: 12px;
+      color: #58748a;
+      flex-shrink: 0;
+    }
+
+    .multitask-hint {
+      text-align: center;
+      font-size: 12px;
+      color: #58748a;
+      padding-top: 8px;
+    }
+
+    .multitask-empty {
+      text-align: center;
+      color: #58748a;
+      padding: 40px 0;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
@@ -593,6 +796,7 @@
     <div class="taskbar">
       <button class="start-btn" id="startBtn" type="button">Sky-Star</button>
       <div class="taskbar-right">
+        <button class="multi-btn" id="taskBtn" type="button" aria-label="多任务" title="多任务">▤</button>
         <button class="account-btn" id="accountBtn" type="button">登录 / 注册</button>
         <span class="taskbar-time" id="taskbarTime">--:--</span>
       </div>
@@ -603,10 +807,35 @@
     <div class="app-titlebar">
       <button class="app-back" id="appBack" type="button">← 返回桌面</button>
       <span class="app-title" id="appTitle">App</span>
+      <div class="app-titlebar-actions">
+        <button class="app-mini-btn" id="appMinimize" type="button" aria-label="最小化" title="最小化">—</button>
+        <button class="app-mini-btn" id="appFullscreen" type="button" aria-label="全屏" title="全屏">⛶</button>
+        <button class="app-mini-btn app-close-mobile" id="appClose" type="button" aria-label="关闭" title="关闭">✕</button>
+      </div>
     </div>
     <div class="app-frame">
       <iframe id="appFrame" src="about:blank" title="Application"></iframe>
     </div>
+    <div class="gesture-zone" id="gestureZone" aria-label="从底部上滑返回桌面">
+      <span class="gesture-pill"></span>
+    </div>
+  </div>
+
+  <div class="folder-panel" id="folderPanel" role="dialog" aria-label="实用工具">
+    <div class="app-titlebar">
+      <button class="app-back" id="folderBack" type="button">← 返回</button>
+      <span class="app-title" id="folderTitle">实用工具</span>
+    </div>
+    <div class="folder-body" id="folderBody"></div>
+  </div>
+
+  <div class="multitask" id="multitaskOverlay" aria-hidden="true">
+    <div class="multitask-header">
+      <span>最近应用</span>
+      <button class="app-back" id="multitaskClose" type="button">关闭</button>
+    </div>
+    <div class="multitask-cards" id="multitaskCards"></div>
+    <div class="multitask-hint">点卡片恢复 · 上滑卡片关闭</div>
   </div>
 
   <div class="start-menu" id="startMenu"></div>
@@ -620,7 +849,7 @@
           <button class="auth-tab" id="authTabRegister" type="button">注册</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-          <input class="auth-input" id="authNickname" type="text" maxlength="20" placeholder="昵称" autocomplete="username">
+          <input class="auth-input" id="authNickname" type="text" maxlength="64" placeholder="昵称 / 完整显示名" autocomplete="username">
           <input class="auth-input" id="authPassword" type="password" maxlength="64" placeholder="密码（至少 6 位）" autocomplete="current-password">
           <input class="auth-input" id="authConfirm" type="password" maxlength="64" placeholder="确认密码" autocomplete="new-password" style="display:none;">
           <div class="auth-error" id="authError"></div>
@@ -671,7 +900,9 @@
       colorpick:  { title: 'XC 颜色选择器',       url: APP_BASE + 'colorpicker/',   icon: '🎨' },
       bmi:        { title: 'XC BMI',              url: APP_BASE + 'bmi/',           icon: '⚖️' },
       mortgage:   { title: 'XC 房贷计算',         url: APP_BASE + 'mortgage/',      icon: '🏠' },
-      age:        { title: 'XC 年龄计算',         url: APP_BASE + 'age/',           icon: '🎂' }
+      age:        { title: 'XC 年龄计算',         url: APP_BASE + 'age/',           icon: '🎂' },
+      shop:       { title: '小陈商店',             url: APP_BASE + 'shop/',          icon: '🛒' },
+      admin:      { title: '管理后台',             url: APP_BASE + 'admin/',         icon: '🛡️', adminOnly: true }
     };
 
     const appWindow = document.getElementById('appWindow');
@@ -684,8 +915,35 @@
     const pager = document.getElementById('pager');
     const track = document.getElementById('track');
     const pagerDots = document.getElementById('pagerDots');
+    const appMinimizeBtn = document.getElementById('appMinimize');
+    const appFullscreenBtn = document.getElementById('appFullscreen');
+    const appCloseBtn = document.getElementById('appClose');
+    const gestureZone = document.getElementById('gestureZone');
+    const folderPanel = document.getElementById('folderPanel');
+    const folderBack = document.getElementById('folderBack');
+    const folderTitle = document.getElementById('folderTitle');
+    const folderBody = document.getElementById('folderBody');
+    const multitaskOverlay = document.getElementById('multitaskOverlay');
+    const multitaskCards = document.getElementById('multitaskCards');
+    const multitaskClose = document.getElementById('multitaskClose');
+    const taskBtn = document.getElementById('taskBtn');
+    const UTILITY_APPS = ['screenshot', 'clipboard', 'taskmgr', 'flashlight', 'ruler', 'counter', 'draw', 'countdown', 'colorpick', 'bmi', 'mortgage', 'age'];
     let currentPage = 0;
     let pageCount = 0;
+    let loadedAppId = null;
+    let recentApps = [];
+
+    function isAdminUser() {
+      return !!(window.XCAuth && typeof window.XCAuth.isAdmin === 'function' && window.XCAuth.isAdmin());
+    }
+
+    function touchRecent(appId) {
+      const app = apps[appId];
+      if (!app) return;
+      recentApps = recentApps.filter(function (item) { return item.appId !== appId; });
+      recentApps.unshift({ appId: appId, title: app.title, icon: app.icon, url: app.url });
+      if (recentApps.length > 8) recentApps.length = 8;
+    }
 
     function pageWidth() {
       return pager.clientWidth || 1;
@@ -747,11 +1005,53 @@
       });
     }
 
+    function getDesktopKeys() {
+      const keys = Object.keys(apps).filter(function (key) {
+        const app = apps[key];
+        if (!app || app.adminOnly) return false;
+        return UTILITY_APPS.indexOf(key) === -1;
+      });
+      keys.push('__utilities__');
+      if (isAdminUser()) keys.push('admin');
+      return keys;
+    }
+
+    function createDesktopButton(key) {
+      let icon;
+      let title;
+      let onOpen;
+      if (key === '__utilities__') {
+        icon = '🧰';
+        title = '实用工具';
+        onOpen = openUtilitiesFolder;
+      } else {
+        const app = apps[key];
+        if (!app) return null;
+        icon = app.icon;
+        title = app.title;
+        onOpen = function () { openApp(key); };
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'desktop-icon';
+      btn.setAttribute('aria-label', title);
+      const img = document.createElement('span');
+      img.className = 'icon-img';
+      img.textContent = icon;
+      const label = document.createElement('span');
+      label.className = 'icon-label';
+      label.textContent = title;
+      btn.appendChild(img);
+      btn.appendChild(label);
+      btn.addEventListener('click', onOpen);
+      return btn;
+    }
+
     function buildPages() {
       const cols = getColumnCount();
       const rows = getRowCount();
       const perPage = cols * rows;
-      const keys = Object.keys(apps);
+      const keys = getDesktopKeys();
       const pages = [];
       for (let i = 0; i < keys.length; i += perPage) {
         pages.push(keys.slice(i, i + perPage));
@@ -767,20 +1067,49 @@
         page.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
         page.style.gridTemplateRows = 'repeat(' + rows + ', minmax(0, 1fr))';
         pageKeys.forEach(function (key) {
-          const app = apps[key];
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'desktop-icon';
-          btn.setAttribute('aria-label', app.title);
-          btn.innerHTML = '<span class="icon-img">' + app.icon + '</span><span class="icon-label">' + app.title + '</span>';
-          btn.addEventListener('click', function () { openApp(key); });
-          page.appendChild(btn);
+          const btn = createDesktopButton(key);
+          if (btn) page.appendChild(btn);
         });
         track.appendChild(page);
       });
 
       buildDots();
       snapToCurrentPage();
+    }
+
+    function openUtilitiesFolder() {
+      startMenu.classList.remove('show');
+      folderTitle.textContent = '实用工具';
+      folderBody.innerHTML = '';
+      const grid = document.createElement('div');
+      grid.className = 'folder-grid';
+      UTILITY_APPS.forEach(function (key) {
+        const app = apps[key];
+        if (!app) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'desktop-icon';
+        btn.setAttribute('aria-label', app.title);
+        const img = document.createElement('span');
+        img.className = 'icon-img';
+        img.textContent = app.icon;
+        const label = document.createElement('span');
+        label.className = 'icon-label';
+        label.textContent = app.title;
+        btn.appendChild(img);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          closeFolder();
+          openApp(key);
+        });
+        grid.appendChild(btn);
+      });
+      folderBody.appendChild(grid);
+      folderPanel.classList.add('active');
+    }
+
+    function closeFolder() {
+      folderPanel.classList.remove('active');
     }
 
     let drag = null;
@@ -907,10 +1236,17 @@
       startMenu.innerHTML = '';
       Object.keys(apps).forEach(key => {
         const app = apps[key];
+        if (app.adminOnly && !isAdminUser()) return;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'start-menu-item';
-        btn.innerHTML = '<span class="icon-img">' + app.icon + '</span><span>' + app.title + '</span>';
+        const icon = document.createElement('span');
+        icon.className = 'icon-img';
+        icon.textContent = app.icon;
+        const text = document.createElement('span');
+        text.textContent = app.title;
+        btn.appendChild(icon);
+        btn.appendChild(text);
         btn.addEventListener('click', function () { openApp(key); });
         startMenu.appendChild(btn);
       });
@@ -926,23 +1262,257 @@
     function openApp(appId) {
       const app = apps[appId];
       if (!app) return;
+      if (app.adminOnly && !isAdminUser()) return;
+      loadedAppId = appId;
+      touchRecent(appId);
       appTitle.textContent = app.title;
       appFrame.src = app.url;
       appWindow.classList.add('active');
+      appWindow.classList.remove('fullscreen');
+      updateFullscreenLabel(false);
       startMenu.classList.remove('show');
+      closeFolder();
+      closeMultitask();
       document.title = app.title + ' - Sky-StarOS Mobile';
     }
 
-    function closeApp() {
+    function minimizeApp() {
+      if (!loadedAppId) return;
       appWindow.classList.remove('active');
-      appFrame.src = 'about:blank';
+      startMenu.classList.remove('show');
       document.title = 'Sky-StarOS 7.0 Mobile';
     }
+
+    function closeApp() {
+      const id = loadedAppId;
+      appWindow.classList.remove('active');
+      appFrame.src = 'about:blank';
+      loadedAppId = null;
+      if (id) recentApps = recentApps.filter(function (item) { return item.appId !== id; });
+      closeMultitask();
+      document.title = 'Sky-StarOS 7.0 Mobile';
+    }
+
+    function updateFullscreenLabel(on) {
+      appFullscreenBtn.textContent = on ? '🗗' : '⛶';
+      appFullscreenBtn.title = on ? '退出全屏' : '全屏';
+      appFullscreenBtn.setAttribute('aria-label', appFullscreenBtn.title);
+    }
+
+    function toggleFullscreen() {
+      const el = appWindow;
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+        return;
+      }
+      if (el.requestFullscreen) {
+        el.requestFullscreen().then(function () {
+          updateFullscreenLabel(true);
+        }).catch(function () {
+          el.classList.toggle('fullscreen');
+          updateFullscreenLabel(el.classList.contains('fullscreen'));
+        });
+      } else {
+        el.classList.toggle('fullscreen');
+        updateFullscreenLabel(el.classList.contains('fullscreen'));
+      }
+    }
+
+    document.addEventListener('fullscreenchange', function () {
+      const on = !!document.fullscreenElement;
+      updateFullscreenLabel(on);
+      if (!on) appWindow.classList.remove('fullscreen');
+    });
+
+    function restoreFromRecent(appId) {
+      closeMultitask();
+      const hasLoaded = loadedAppId === appId && appFrame.src && appFrame.src.indexOf('about:blank') === -1;
+      if (hasLoaded) {
+        touchRecent(appId);
+        const app = apps[appId];
+        if (app) {
+          appTitle.textContent = app.title;
+          document.title = app.title + ' - Sky-StarOS Mobile';
+        }
+        appWindow.classList.add('active');
+      } else {
+        openApp(appId);
+      }
+    }
+
+    function closeRecentApp(appId) {
+      recentApps = recentApps.filter(function (item) { return item.appId !== appId; });
+      if (loadedAppId === appId) {
+        appWindow.classList.remove('active');
+        appFrame.src = 'about:blank';
+        loadedAppId = null;
+        document.title = 'Sky-StarOS 7.0 Mobile';
+      }
+      renderMultitask();
+      if (!recentApps.length) closeMultitask();
+    }
+
+    function openMultitask() {
+      startMenu.classList.remove('show');
+      closeFolder();
+      renderMultitask();
+      multitaskOverlay.classList.add('show');
+      multitaskOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMultitask() {
+      multitaskOverlay.classList.remove('show');
+      multitaskOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderMultitask() {
+      multitaskCards.innerHTML = '';
+      if (!recentApps.length) {
+        const empty = document.createElement('div');
+        empty.className = 'multitask-empty';
+        empty.textContent = '暂无最近应用';
+        multitaskCards.appendChild(empty);
+        return;
+      }
+      recentApps.forEach(function (app) {
+        const card = document.createElement('div');
+        card.className = 'recent-card';
+        card.dataset.app = app.appId;
+        const img = document.createElement('span');
+        img.className = 'icon-img';
+        img.textContent = app.icon;
+        const title = document.createElement('span');
+        title.className = 'recent-title';
+        title.textContent = app.title;
+        const hint = document.createElement('span');
+        hint.className = 'recent-hint';
+        hint.textContent = '点按恢复 · 上滑关闭';
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(hint);
+        card.addEventListener('click', function () {
+          if (card.dataset.swiped === '1') return;
+          restoreFromRecent(app.appId);
+        });
+        let cardStartY = null;
+        card.addEventListener('pointerdown', function (e) {
+          cardStartY = e.clientY;
+          card.dataset.swiped = '0';
+          try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        card.addEventListener('pointermove', function (e) {
+          if (cardStartY === null) return;
+          const dy = cardStartY - e.clientY;
+          if (dy > 0) card.style.transform = 'translateY(-' + Math.min(dy, 80) + 'px)';
+        });
+        card.addEventListener('pointerup', function (e) {
+          if (cardStartY === null) return;
+          const dy = cardStartY - e.clientY;
+          cardStartY = null;
+          card.style.transform = '';
+          if (dy >= 50) {
+            card.dataset.swiped = '1';
+            closeRecentApp(app.appId);
+          }
+        });
+        card.addEventListener('pointercancel', function () {
+          cardStartY = null;
+          card.style.transform = '';
+        });
+        multitaskCards.appendChild(card);
+      });
+    }
+
+    // ---------- 底部上滑手势 ----------
+    let gesture = null;
+    let multitaskTimer = null;
+
+    function startGesture(y) {
+      gesture = { startY: y, moved: 0, multitask: false, ended: false, startTime: Date.now() };
+    }
+
+    function moveGesture(y) {
+      if (!gesture) return;
+      const dy = gesture.startY - y;
+      if (dy > gesture.moved) gesture.moved = dy;
+      if (dy >= 110) {
+        if (multitaskTimer) clearTimeout(multitaskTimer);
+        multitaskTimer = setTimeout(function () {
+          multitaskTimer = null;
+          if (gesture && !gesture.ended) {
+            gesture.multitask = true;
+            openMultitask();
+          }
+        }, 280);
+      } else if (multitaskTimer) {
+        clearTimeout(multitaskTimer);
+        multitaskTimer = null;
+      }
+    }
+
+    function endGesture(y) {
+      if (!gesture) return;
+      gesture.ended = true;
+      if (multitaskTimer) {
+        clearTimeout(multitaskTimer);
+        multitaskTimer = null;
+      }
+      const dy = Math.max(gesture.moved, gesture.startY - y);
+      const wasMultitask = gesture.multitask;
+      const elapsed = Date.now() - gesture.startTime;
+      gesture = null;
+      if (wasMultitask) return;
+      if (dy >= 48 || (dy > 24 && elapsed < 220)) {
+        minimizeApp();
+      }
+    }
+
+    function cancelGesture() {
+      if (multitaskTimer) {
+        clearTimeout(multitaskTimer);
+        multitaskTimer = null;
+      }
+      gesture = null;
+    }
+
+    gestureZone.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      try { gestureZone.setPointerCapture(e.pointerId); } catch (err) {}
+      startGesture(e.clientY);
+    });
+    gestureZone.addEventListener('pointermove', function (e) {
+      if (!gesture) return;
+      e.preventDefault();
+      moveGesture(e.clientY);
+    });
+    gestureZone.addEventListener('pointerup', function (e) {
+      if (!gesture) return;
+      endGesture(e.clientY);
+    });
+    gestureZone.addEventListener('pointercancel', cancelGesture);
 
     startBtn.addEventListener('click', function () {
       startMenu.classList.toggle('show');
     });
-    appBack.addEventListener('click', closeApp);
+    appBack.addEventListener('click', minimizeApp);
+    appCloseBtn.addEventListener('click', closeApp);
+    appMinimizeBtn.addEventListener('click', minimizeApp);
+    appFullscreenBtn.addEventListener('click', toggleFullscreen);
+    folderBack.addEventListener('click', closeFolder);
+    multitaskClose.addEventListener('click', closeMultitask);
+    taskBtn.addEventListener('click', openMultitask);
+
+    let lastAdminState = isAdminUser();
+    window.addEventListener('xc-auth-change', function () {
+      const adminNow = isAdminUser();
+      if (adminNow === lastAdminState) return;
+      lastAdminState = adminNow;
+      buildPages();
+      buildStartMenu();
+      if (loadedAppId && apps[loadedAppId] && apps[loadedAppId].adminOnly && !adminNow) {
+        closeApp();
+      }
+    });
 
     function updateTime() {
       const now = new Date();
@@ -989,6 +1559,7 @@
         } else {
           accountBtn.textContent = '登录 / 注册';
         }
+        window.dispatchEvent(new CustomEvent('xc-auth-change'));
       }
 
       function setMode(next) {
