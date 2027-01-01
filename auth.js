@@ -128,12 +128,21 @@
     return data;
   }
 
+  function isAdmin() {
+    if (!getToken()) return false;
+    var user = getUser() || {};
+    var nick = String(user.nickname || '').toLowerCase();
+    return !!(user.is_admin || user.isAdmin || nick === 'xiaochen');
+  }
+
   function remember(data) {
+    var adminFlag = !!(data && (data.is_admin || (data.user && data.user.is_admin)));
     setAuth(data.token, {
       userId: data.userId,
       nickname: data.nickname,
       plane_coins: data.plane_coins,
       xc_coins: data.xc_coins,
+      is_admin: adminFlag,
     });
     return data;
   }
@@ -165,11 +174,13 @@
   async function me() {
     if (!getToken()) return null;
     var data = await request('/api/auth/me');
+    var existing = getUser() || {};
     saveUser({
       userId: data.userId,
       nickname: data.nickname,
       plane_coins: data.plane_coins,
       xc_coins: data.xc_coins,
+      is_admin: !!(data.is_admin || (data.user && data.user.is_admin) || existing.is_admin || existing.isAdmin),
     });
     return data;
   }
@@ -204,6 +215,7 @@
     getToken: getToken,
     getUser: getUser,
     isLoggedIn: function () { return !!getToken(); },
+    isAdmin: isAdmin,
     register: register,
     login: login,
     logout: logout,

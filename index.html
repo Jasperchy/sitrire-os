@@ -431,6 +431,257 @@
       color: #d0f0dd;
       font-size: 17px;
     }
+
+    .app-titlebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .app-win-btn {
+      background: transparent;
+      border: none;
+      color: #7f9bb0;
+      font-size: 14px;
+      cursor: pointer;
+      width: 30px;
+      height: 28px;
+      border-radius: 6px;
+      font-family: inherit;
+      line-height: 1;
+    }
+
+    .app-win-btn:hover {
+      background: #1b2a38;
+      color: #e8f0f8;
+    }
+
+    .app-window.fullscreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      transform: none;
+      border-radius: 0;
+      border: none;
+      z-index: 90;
+    }
+
+    .taskbar-apps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .taskbar-app {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 160px;
+      height: 34px;
+      padding: 0 12px;
+      background: #16232f;
+      border: 1px solid #2a4459;
+      color: #cfe1f0;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .taskbar-app.active {
+      border-color: #3b6c98;
+      background: #1b2a38;
+    }
+
+    .taskbar-app:hover {
+      background: #1e3142;
+    }
+
+    .folder-panel {
+      position: absolute;
+      width: 60vw;
+      max-width: 720px;
+      height: 60vh;
+      max-height: 520px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      display: none;
+      flex-direction: column;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .folder-panel.active {
+      display: flex;
+    }
+
+    .folder-titlebar {
+      height: 40px;
+      flex-shrink: 0;
+      background: #0e151d;
+      border-bottom: 1px solid #1e2e3c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .folder-titlebar span {
+      font-size: 13px;
+      color: #90a8bb;
+    }
+
+    .folder-body {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+    }
+
+    .folder-empty {
+      color: #58748a;
+      font-size: 13px;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .context-menu {
+      position: fixed;
+      min-width: 168px;
+      background: #111a23;
+      border: 1px solid #2a3a4a;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      padding: 6px;
+      z-index: 120;
+      display: none;
+    }
+
+    .context-menu.show {
+      display: block;
+    }
+
+    .context-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      color: #cfe1f0;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: left;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .context-menu-item:hover {
+      background: #1b2a38;
+    }
+
+    .context-menu-item.danger {
+      color: #e8a9a9;
+    }
+
+    .context-menu-sep {
+      height: 1px;
+      background: #1e2e3c;
+      margin: 4px 2px;
+    }
+
+    .mini-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 14, 0.72);
+      padding: 16px;
+    }
+
+    .mini-modal.show {
+      display: flex;
+    }
+
+    .mini-card {
+      width: min(360px, 100%);
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini-card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #f0f6fc;
+    }
+
+    .mini-card input,
+    .mini-card textarea {
+      width: 100%;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      user-select: text;
+    }
+
+    .mini-card input {
+      height: 42px;
+    }
+
+    .mini-card textarea {
+      min-height: 150px;
+      padding: 10px 12px;
+      resize: vertical;
+      line-height: 1.5;
+      font-family: "Consolas", "Microsoft YaHei", monospace;
+    }
+
+    .mini-card input:focus,
+    .mini-card textarea:focus {
+      border-color: #3b5c78;
+    }
+
+    .mini-error {
+      min-height: 16px;
+      font-size: 12px;
+      color: #e8a9a9;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -446,11 +697,23 @@
     <div class="app-window" id="appWindow">
       <div class="app-titlebar">
         <span id="appTitle">App</span>
-        <button class="app-close" id="appClose">✕</button>
+        <div class="app-titlebar-actions">
+          <button class="app-win-btn" id="appMinimize" type="button" title="最小化" aria-label="最小化">—</button>
+          <button class="app-win-btn" id="appFullscreen" type="button" title="全屏" aria-label="全屏">⛶</button>
+          <button class="app-close" id="appClose" type="button" title="关闭" aria-label="关闭">✕</button>
+        </div>
       </div>
       <div class="app-frame">
         <iframe id="appFrame" src=""></iframe>
       </div>
+    </div>
+
+    <div class="folder-panel" id="folderPanel" role="dialog" aria-label="文件夹">
+      <div class="folder-titlebar">
+        <span id="folderTitle">文件夹</span>
+        <button class="app-close" id="folderClose" type="button" aria-label="关闭文件夹">✕</button>
+      </div>
+      <div class="folder-body" id="folderBody"></div>
     </div>
 
     <div class="start-menu" id="startMenu"></div>
@@ -459,10 +722,37 @@
       <div class="taskbar-left">
         <button class="start-btn" id="startBtn">Sky-Star</button>
         <span class="taskbar-badge">7.0</span>
+        <div class="taskbar-apps" id="taskbarApps" hidden></div>
       </div>
       <div class="taskbar-right">
         <button class="account-btn" id="accountBtn" type="button">登录 / 注册</button>
         <span class="taskbar-time" id="taskbarTime">--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="context-menu" id="contextMenu" role="menu"></div>
+
+  <div class="mini-modal" id="inputModal" role="dialog" aria-modal="true" aria-labelledby="inputModalTitle">
+    <div class="mini-card">
+      <h3 id="inputModalTitle">新建</h3>
+      <input id="inputModalField" type="text" maxlength="40" autocomplete="off">
+      <div class="mini-error" id="inputModalError"></div>
+      <div class="auth-actions">
+        <button class="auth-submit" id="inputModalOk" type="button">确定</button>
+        <button class="auth-cancel" id="inputModalCancel" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-modal" id="fileModal" role="dialog" aria-modal="true" aria-labelledby="fileModalTitle">
+    <div class="mini-card">
+      <h3 id="fileModalTitle">文件</h3>
+      <textarea id="fileModalContent" spellcheck="false"></textarea>
+      <div class="mini-error" id="fileModalError"></div>
+      <div class="auth-actions">
+        <button class="auth-submit" id="fileModalSave" type="button">保存</button>
+        <button class="auth-cancel" id="fileModalClose" type="button">关闭</button>
       </div>
     </div>
   </div>
@@ -476,7 +766,7 @@
           <button class="auth-tab" id="authTabRegister" type="button">注册</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-          <input class="auth-input" id="authNickname" type="text" maxlength="20" placeholder="昵称" autocomplete="username">
+          <input class="auth-input" id="authNickname" type="text" maxlength="64" placeholder="昵称 / 完整显示名" autocomplete="username">
           <input class="auth-input" id="authPassword" type="password" maxlength="64" placeholder="密码（至少 6 位）" autocomplete="current-password">
           <input class="auth-input" id="authConfirm" type="password" maxlength="64" placeholder="确认密码" autocomplete="new-password" style="display:none;">
           <div class="auth-error" id="authError"></div>
@@ -525,38 +815,155 @@
       colorpick:  { title: 'XC 颜色选择器',      url: 'colorpicker/',  icon: '🎨' },
       bmi:        { title: 'XC BMI',             url: 'bmi/',          icon: '⚖️' },
       mortgage:   { title: 'XC 房贷计算',        url: 'mortgage/',     icon: '🏠' },
-      age:        { title: 'XC 年龄计算',        url: 'age/',          icon: '🎂' }
+      age:        { title: 'XC 年龄计算',        url: 'age/',          icon: '🎂' },
+      shop:       { title: '小陈商店',           url: 'shop/',         icon: '🛒' },
+      admin:      { title: '管理后台',           url: 'admin/',        icon: '🛡️', adminOnly: true }
     };
+
+    const UTILITY_APPS = ['screenshot', 'clipboard', 'taskmgr', 'flashlight', 'ruler', 'counter', 'draw', 'countdown', 'colorpick', 'bmi', 'mortgage', 'age'];
+    const DESKTOP_ITEMS_KEY = 'xc_desktop_items_v1';
 
     const appWindow = document.getElementById('appWindow');
     const appTitle = document.getElementById('appTitle');
     const appFrame = document.getElementById('appFrame');
     const appClose = document.getElementById('appClose');
+    const appMinimizeBtn = document.getElementById('appMinimize');
+    const appFullscreenBtn = document.getElementById('appFullscreen');
     const startMenu = document.getElementById('startMenu');
     const startBtn = document.getElementById('startBtn');
     const taskbarTime = document.getElementById('taskbarTime');
     const desktopIcons = document.getElementById('desktopIcons');
+    const taskbarApps = document.getElementById('taskbarApps');
+    const folderPanel = document.getElementById('folderPanel');
+    const folderTitle = document.getElementById('folderTitle');
+    const folderBody = document.getElementById('folderBody');
+    const folderClose = document.getElementById('folderClose');
+    const contextMenu = document.getElementById('contextMenu');
+    const inputModal = document.getElementById('inputModal');
+    const inputModalTitle = document.getElementById('inputModalTitle');
+    const inputModalField = document.getElementById('inputModalField');
+    const inputModalError = document.getElementById('inputModalError');
+    const inputModalOk = document.getElementById('inputModalOk');
+    const inputModalCancel = document.getElementById('inputModalCancel');
+    const fileModal = document.getElementById('fileModal');
+    const fileModalTitle = document.getElementById('fileModalTitle');
+    const fileModalContent = document.getElementById('fileModalContent');
+    const fileModalError = document.getElementById('fileModalError');
+    const fileModalSave = document.getElementById('fileModalSave');
+    const fileModalClose = document.getElementById('fileModalClose');
+
+    let desktopItems = [];
+    let folderOpen = null;
+    let currentAppId = null;
+    let appMinimized = false;
+    let editingFileId = null;
+    let inputResolve = null;
+
+    function isAdminUser() {
+      return !!(window.XCAuth && typeof window.XCAuth.isAdmin === 'function' && window.XCAuth.isAdmin());
+    }
+
+    function loadDesktopItems() {
+      try {
+        const raw = localStorage.getItem(DESKTOP_ITEMS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        return list.filter(function (item) {
+          return item && typeof item.id === 'string' && (item.type === 'file' || item.type === 'folder') && typeof item.name === 'string';
+        }).map(function (item) {
+          return {
+            id: item.id,
+            type: item.type,
+            name: item.name.slice(0, 40),
+            parent: typeof item.parent === 'string' ? item.parent : null,
+            content: typeof item.content === 'string' ? item.content.slice(0, 20000) : '',
+            createdAt: Number(item.createdAt) || Date.now()
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDesktopItems() {
+      try {
+        localStorage.setItem(DESKTOP_ITEMS_KEY, JSON.stringify(desktopItems));
+      } catch (e) {}
+    }
+
+    function makeIcon(icon, title, onClick, menuItems) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'desktop-icon';
+      btn.title = title;
+      const img = document.createElement('span');
+      img.className = 'icon-img';
+      img.textContent = icon;
+      const label = document.createElement('span');
+      label.className = 'icon-label';
+      label.textContent = title;
+      btn.appendChild(img);
+      btn.appendChild(label);
+      btn.addEventListener('click', onClick);
+      if (menuItems && menuItems.length) {
+        btn.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          showContextMenu(e.clientX, e.clientY, menuItems);
+        });
+      }
+      return btn;
+    }
+
+    function makeCustomIcon(item) {
+      const isFolder = item.type === 'folder';
+      const open = function () {
+        if (isFolder) openFolder({ type: 'custom', id: item.id });
+        else openFileItem(item);
+      };
+      return makeIcon(isFolder ? '📁' : '📄', item.name, open, [
+        { label: '打开', action: open },
+        { label: '重命名', action: function () { promptRename(item); } },
+        { label: '删除', danger: true, action: function () { deleteDesktopItem(item); } }
+      ]);
+    }
 
     function buildIcons() {
       desktopIcons.innerHTML = '';
-      Object.keys(apps).forEach(key => {
+      const admin = isAdminUser();
+      Object.keys(apps).forEach(function (key) {
         const app = apps[key];
-        const btn = document.createElement('button');
-        btn.className = 'desktop-icon';
-        btn.innerHTML = `<span class="icon-img">${app.icon}</span><span class="icon-label">${app.title}</span>`;
-        btn.onclick = () => openApp(key);
-        desktopIcons.appendChild(btn);
+        if (app.adminOnly && !admin) return;
+        if (UTILITY_APPS.indexOf(key) !== -1) return;
+        desktopIcons.appendChild(makeIcon(app.icon, app.title, function () { openApp(key); }, [
+          { label: '打开', action: function () { openApp(key); } }
+        ]));
+      });
+      desktopIcons.appendChild(makeIcon('🧰', '实用工具', function () { openFolder({ type: 'utilities' }); }, [
+        { label: '打开', action: function () { openFolder({ type: 'utilities' }); } },
+        { label: '刷新', action: refreshDesktop }
+      ]));
+      desktopItems.filter(function (item) { return !item.parent; }).forEach(function (item) {
+        desktopIcons.appendChild(makeCustomIcon(item));
       });
     }
 
     function buildStartMenu() {
       startMenu.innerHTML = '';
-      Object.keys(apps).forEach(key => {
+      const admin = isAdminUser();
+      Object.keys(apps).forEach(function (key) {
         const app = apps[key];
+        if (app.adminOnly && !admin) return;
         const btn = document.createElement('button');
         btn.className = 'start-menu-item';
-        btn.innerHTML = `<span class="icon-img">${app.icon}</span> ${app.title}`;
-        btn.onclick = () => openApp(key);
+        const icon = document.createElement('span');
+        icon.className = 'icon-img';
+        icon.textContent = app.icon;
+        const text = document.createElement('span');
+        text.textContent = app.title;
+        btn.appendChild(icon);
+        btn.appendChild(text);
+        btn.onclick = function () { openApp(key); };
         startMenu.appendChild(btn);
       });
       const divider = document.createElement('div');
@@ -568,22 +975,355 @@
       startMenu.appendChild(footer);
     }
 
+    // ---------- 文件夹面板 ----------
+    function openFolder(target) {
+      folderOpen = target;
+      hideContextMenu();
+      renderFolder();
+      folderPanel.classList.add('active');
+    }
+
+    function closeFolder() {
+      folderOpen = null;
+      folderPanel.classList.remove('active');
+    }
+
+    function renderFolder() {
+      if (!folderOpen) return;
+      folderBody.innerHTML = '';
+      folderPanel.dataset.parent = '';
+      if (folderOpen.type === 'utilities') {
+        folderTitle.textContent = '实用工具';
+        const grid = document.createElement('div');
+        grid.className = 'folder-grid';
+        UTILITY_APPS.forEach(function (key) {
+          const app = apps[key];
+          if (!app) return;
+          grid.appendChild(makeIcon(app.icon, app.title, function () {
+            closeFolder();
+            openApp(key);
+          }, [{ label: '打开', action: function () { closeFolder(); openApp(key); } }]));
+        });
+        folderBody.appendChild(grid);
+        return;
+      }
+      const folder = desktopItems.find(function (item) { return item.id === folderOpen.id; });
+      if (!folder) {
+        closeFolder();
+        return;
+      }
+      folderTitle.textContent = folder.name;
+      folderPanel.dataset.parent = folder.id;
+      const children = desktopItems.filter(function (item) { return item.parent === folder.id; });
+      if (!children.length) {
+        const empty = document.createElement('div');
+        empty.className = 'folder-empty';
+        empty.textContent = '文件夹是空的，右键空白处可新建文件或文件夹';
+        folderBody.appendChild(empty);
+        return;
+      }
+      const grid = document.createElement('div');
+      grid.className = 'folder-grid';
+      children.forEach(function (item) { grid.appendChild(makeCustomIcon(item)); });
+      folderBody.appendChild(grid);
+    }
+
+    function refreshDesktop() {
+      desktopItems = loadDesktopItems();
+      buildIcons();
+      buildStartMenu();
+      if (folderOpen && folderPanel.classList.contains('active')) renderFolder();
+      renderTaskbarApps();
+    }
+
+    // ---------- 右键菜单 ----------
+    function showContextMenu(x, y, items) {
+      contextMenu.innerHTML = '';
+      items.forEach(function (item) {
+        if (item.separator) {
+          const sep = document.createElement('div');
+          sep.className = 'context-menu-sep';
+          contextMenu.appendChild(sep);
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'context-menu-item' + (item.danger ? ' danger' : '');
+        btn.setAttribute('role', 'menuitem');
+        btn.textContent = item.label;
+        btn.addEventListener('click', function () {
+          hideContextMenu();
+          item.action();
+        });
+        contextMenu.appendChild(btn);
+      });
+      contextMenu.classList.add('show');
+      const rect = contextMenu.getBoundingClientRect();
+      const px = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
+      const py = Math.max(8, Math.min(y, window.innerHeight - rect.height - 8));
+      contextMenu.style.left = px + 'px';
+      contextMenu.style.top = py + 'px';
+    }
+
+    function hideContextMenu() {
+      contextMenu.classList.remove('show');
+    }
+
+    document.querySelector('.desktop').addEventListener('contextmenu', function (e) {
+      if (e.target.closest('.app-window') || e.target.closest('.folder-panel') || e.target.closest('.start-menu') || e.target.closest('.taskbar')) return;
+      if (e.target.closest('.desktop-icon')) return;
+      e.preventDefault();
+      showContextMenu(e.clientX, e.clientY, [
+        { label: '新建文件', action: function () { promptCreate('file', null); } },
+        { label: '新建文件夹', action: function () { promptCreate('folder', null); } },
+        { separator: true },
+        { label: '刷新', action: refreshDesktop }
+      ]);
+    });
+
+    folderBody.addEventListener('contextmenu', function (e) {
+      if (e.target.closest('.desktop-icon')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const parentId = folderPanel.dataset.parent || '';
+      const items = [];
+      if (parentId) {
+        items.push({ label: '新建文件', action: function () { promptCreate('file', parentId); } });
+        items.push({ label: '新建文件夹', action: function () { promptCreate('folder', parentId); } });
+        items.push({ separator: true });
+      }
+      items.push({ label: '刷新', action: refreshDesktop });
+      showContextMenu(e.clientX, e.clientY, items);
+    });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.context-menu')) hideContextMenu();
+    });
+    window.addEventListener('resize', hideContextMenu);
+
+    // ---------- 输入 / 文件弹窗 ----------
+    function promptInput(title, defaultValue, placeholder) {
+      return new Promise(function (resolve) {
+        inputResolve = resolve;
+        inputModalTitle.textContent = title;
+        inputModalField.value = defaultValue || '';
+        inputModalField.placeholder = placeholder || '';
+        inputModalError.textContent = '';
+        inputModal.classList.add('show');
+        setTimeout(function () {
+          inputModalField.focus();
+          inputModalField.select();
+        }, 30);
+      });
+    }
+
+    function finishInput(value) {
+      inputModal.classList.remove('show');
+      const resolve = inputResolve;
+      inputResolve = null;
+      if (resolve) resolve(value);
+    }
+
+    function submitInput() {
+      const value = inputModalField.value.trim();
+      if (!value) {
+        inputModalError.textContent = '名称不能为空';
+        return;
+      }
+      if (value.length > 40) {
+        inputModalError.textContent = '名称不能超过 40 个字符';
+        return;
+      }
+      finishInput(value);
+    }
+
+    inputModalOk.addEventListener('click', submitInput);
+    inputModalCancel.addEventListener('click', function () { finishInput(null); });
+    inputModalField.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') submitInput();
+      if (e.key === 'Escape') finishInput(null);
+    });
+    inputModal.addEventListener('click', function (e) {
+      if (e.target === inputModal) finishInput(null);
+    });
+
+    function promptCreate(type, parentId) {
+      promptInput(type === 'folder' ? '新建文件夹' : '新建文件', '', type === 'folder' ? '文件夹名称' : '文件名称').then(function (name) {
+        if (!name) return;
+        desktopItems.push({
+          id: 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
+          type: type,
+          name: name,
+          parent: parentId || null,
+          content: '',
+          createdAt: Date.now()
+        });
+        saveDesktopItems();
+        refreshDesktop();
+      });
+    }
+
+    function promptRename(item) {
+      promptInput('重命名', item.name, '新名称').then(function (name) {
+        if (!name) return;
+        item.name = name;
+        saveDesktopItems();
+        refreshDesktop();
+      });
+    }
+
+    function deleteDesktopItem(item) {
+      if (!window.confirm('确定删除“' + item.name + '”吗？')) return;
+      const ids = {};
+      ids[item.id] = true;
+      let changed = true;
+      while (changed) {
+        changed = false;
+        desktopItems.forEach(function (it) {
+          if (it.parent && ids[it.parent] && !ids[it.id]) {
+            ids[it.id] = true;
+            changed = true;
+          }
+        });
+      }
+      desktopItems = desktopItems.filter(function (it) { return !ids[it.id]; });
+      saveDesktopItems();
+      if (folderOpen && folderOpen.type === 'custom' && ids[folderOpen.id]) closeFolder();
+      refreshDesktop();
+    }
+
+    function openFileItem(item) {
+      editingFileId = item.id;
+      fileModalTitle.textContent = '文件：' + item.name;
+      fileModalContent.value = item.content || '';
+      fileModalError.textContent = '';
+      fileModal.classList.add('show');
+      setTimeout(function () { fileModalContent.focus(); }, 30);
+    }
+
+    function closeFileModal() {
+      fileModal.classList.remove('show');
+      editingFileId = null;
+    }
+
+    fileModalSave.addEventListener('click', function () {
+      const item = desktopItems.find(function (it) { return it.id === editingFileId; });
+      if (item) {
+        item.content = fileModalContent.value.slice(0, 20000);
+        saveDesktopItems();
+      }
+      closeFileModal();
+    });
+    fileModalClose.addEventListener('click', closeFileModal);
+    fileModal.addEventListener('click', function (e) {
+      if (e.target === fileModal) closeFileModal();
+    });
+
+    // ---------- 应用窗口 ----------
+    function setFullscreenLabel(on) {
+      appFullscreenBtn.textContent = on ? '🗗' : '⛶';
+      appFullscreenBtn.title = on ? '退出全屏' : '全屏';
+      appFullscreenBtn.setAttribute('aria-label', appFullscreenBtn.title);
+    }
+
+    function renderTaskbarApps() {
+      taskbarApps.innerHTML = '';
+      if (!currentAppId || !apps[currentAppId]) {
+        taskbarApps.hidden = true;
+        return;
+      }
+      const app = apps[currentAppId];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'taskbar-app' + (!appMinimized && appWindow.classList.contains('active') ? ' active' : '');
+      btn.textContent = app.icon + ' ' + app.title;
+      btn.title = app.title;
+      btn.addEventListener('click', function () {
+        if (appMinimized) restoreApp();
+        else minimizeApp();
+      });
+      taskbarApps.appendChild(btn);
+      taskbarApps.hidden = false;
+    }
+
     function openApp(appId) {
       const app = apps[appId];
       if (!app) return;
+      if (app.adminOnly && !isAdminUser()) return;
+      currentAppId = appId;
+      appMinimized = false;
       appTitle.textContent = app.title;
       appFrame.src = app.url;
+      appWindow.classList.remove('fullscreen');
       appWindow.classList.add('active');
+      setFullscreenLabel(false);
       startMenu.classList.remove('show');
+      closeFolder();
+      hideContextMenu();
+      renderTaskbarApps();
     }
 
     function closeApp() {
       appWindow.classList.remove('active');
+      appWindow.classList.remove('fullscreen');
       appFrame.src = '';
+      currentAppId = null;
+      appMinimized = false;
+      setFullscreenLabel(false);
+      renderTaskbarApps();
     }
 
-    startBtn.onclick = () => startMenu.classList.toggle('show');
+    function minimizeApp() {
+      if (!currentAppId) return;
+      appWindow.classList.remove('active');
+      appMinimized = true;
+      renderTaskbarApps();
+    }
+
+    function restoreApp() {
+      if (!currentAppId) return;
+      appMinimized = false;
+      appWindow.classList.add('active');
+      renderTaskbarApps();
+    }
+
+    function toggleFullscreen() {
+      const on = appWindow.classList.toggle('fullscreen');
+      setFullscreenLabel(on);
+    }
+
+    startBtn.onclick = function () { startMenu.classList.toggle('show'); };
     appClose.onclick = closeApp;
+    appMinimizeBtn.onclick = minimizeApp;
+    appFullscreenBtn.onclick = toggleFullscreen;
+    folderClose.onclick = closeFolder;
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        hideContextMenu();
+        if (appWindow.classList.contains('fullscreen')) {
+          appWindow.classList.remove('fullscreen');
+          setFullscreenLabel(false);
+        }
+        if (inputModal.classList.contains('show')) finishInput(null);
+        if (fileModal.classList.contains('show')) closeFileModal();
+        if (folderPanel.classList.contains('active')) closeFolder();
+      }
+    });
+
+    let lastAdminState = isAdminUser();
+    window.addEventListener('xc-auth-change', function () {
+      const adminNow = isAdminUser();
+      if (adminNow === lastAdminState) return;
+      lastAdminState = adminNow;
+      buildIcons();
+      buildStartMenu();
+      if (currentAppId && apps[currentAppId] && apps[currentAppId].adminOnly && !adminNow) {
+        closeApp();
+      }
+    });
+
+    desktopItems = loadDesktopItems();
 
     function updateTime() {
       const now = new Date();
@@ -630,6 +1370,7 @@
         } else {
           accountBtn.textContent = '登录 / 注册';
         }
+        window.dispatchEvent(new CustomEvent('xc-auth-change'));
       }
 
       function setMode(next) {
