@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>XC Browser</title>
   <style>
     * {
@@ -31,25 +31,58 @@
       position: relative;
     }
 
+    .top-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 16px 18px;
+    }
+
     .brand {
       font-size: 15px;
       letter-spacing: 3px;
       color: #6c879c;
       text-transform: uppercase;
-      padding: 18px;
-      text-align: center;
-      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .settings-btn {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
     }
 
     .toolbar {
       display: flex;
       gap: 10px;
-      padding: 0 16px 14px;
+      padding: 0 16px 12px;
       flex-wrap: wrap;
       flex-shrink: 0;
+      align-items: center;
     }
 
-    .toolbar button {
+    .toolbar > button {
       background: #16212c;
       border: 1px solid #2a3a4a;
       color: #cfe1f0;
@@ -62,24 +95,26 @@
       font-family: inherit;
     }
 
-    .toolbar button:hover {
+    .toolbar > button:hover {
       background: #1d2c3a;
       border-color: #3b5c78;
     }
 
     .address-bar {
       flex: 1;
+      position: relative;
       display: flex;
-      gap: 10px;
+      align-items: center;
       min-width: 220px;
     }
 
     .address-bar input {
       flex: 1;
+      width: 100%;
       background: #0e151d;
       border: 1px solid #1e2e3c;
       color: #f0f6fc;
-      padding: 14px 18px;
+      padding: 14px 96px 14px 18px;
       border-radius: 14px;
       font-size: 17px;
       outline: none;
@@ -92,13 +127,17 @@
     }
 
     .address-bar button {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
       background: #1b3a2a;
       border: 1px solid #2a5c3a;
       color: #d0f0dd;
-      padding: 14px 24px;
-      border-radius: 14px;
+      padding: 10px 18px;
+      border-radius: 11px;
       cursor: pointer;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       transition: 0.2s;
       font-family: inherit;
@@ -106,6 +145,98 @@
 
     .address-bar button:hover {
       background: #24503a;
+    }
+
+    .bookmark-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .bookmark-list {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .shortcut-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #90a8bb;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+      max-width: 220px;
+      flex: 0 0 auto;
+      transition: 0.2s;
+    }
+
+    .shortcut-chip:hover {
+      background: #1b2a38;
+      color: #f0f6fc;
+      border-color: #3b5c78;
+    }
+
+    .shortcut-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .shortcut-arrow {
+      font-size: 11px;
+      color: #58748a;
+    }
+
+    .shortcut-empty {
+      width: 100%;
+      background: #0e151d;
+      border: 1px dashed #2a3a4a;
+      color: #7b95a8;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .shortcut-empty:hover {
+      color: #cfe1f0;
+      border-color: #3b5c78;
+    }
+
+    .bar-btn {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-family: inherit;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+
+    .bar-btn:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .bar-btn[hidden] {
+      display: none;
     }
 
     .browser-area {
@@ -173,43 +304,277 @@
       display: block;
     }
 
-    .bottom-bar {
-      display: flex;
-      background: #1b2a38;
-      border-top: 1px solid #2a3a4a;
-      padding: 12px 20px;
-      flex-shrink: 0;
+    .error-page {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      z-index: 10;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+      background: #0b0f14;
     }
 
-    .bottom-url {
-      flex: 1;
-      font-size: 14px;
-      color: #90a8bb;
+    .error-page.show {
+      display: flex;
+    }
+
+    .error-title {
+      font-size: 22px;
+      color: #f0f6fc;
+    }
+
+    .error-desc {
+      font-size: 15px;
+      color: #7b95a8;
+      max-width: 520px;
       word-break: break-all;
+    }
+
+    .error-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .error-actions button {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 14px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .error-actions button:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .dropdown {
+      position: fixed;
+      display: none;
+      flex-direction: column;
+      min-width: 180px;
+      max-width: 320px;
+      max-height: 60vh;
+      overflow-y: auto;
+      background: #131c25;
+      border: 1px solid #2a3a4a;
+      border-radius: 12px;
+      padding: 6px;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .dropdown.show {
+      display: flex;
+    }
+
+    .menu-item {
+      background: transparent;
+      border: none;
+      color: #cfe1f0;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-item:hover:not(:disabled) {
+      background: #1d2c3a;
+    }
+
+    .menu-item:disabled {
+      color: #58748a;
+      cursor: default;
+    }
+
+    .menu-item.danger {
+      color: #ff9c9c;
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: #22313f;
+      margin: 6px 4px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 12, 0.65);
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 520px;
+      max-width: 100%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      background: #111820;
+      border: 1px solid #2a3a4a;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      font-size: 17px;
+      color: #f0f6fc;
+      border-bottom: 1px solid #1e2e3c;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 12px 18px 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-body input[type="text"] {
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      color: #f0f6fc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .modal-body input[type="text"]:focus {
+      border-color: #3b5c78;
+    }
+
+    .field-label {
+      font-size: 13px;
+      color: #7b95a8;
+      margin-bottom: -6px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #7b95a8;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
+    .btn {
+      background: #16212c;
+      border: 1px solid #2a3a4a;
+      color: #cfe1f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #1d2c3a;
+      border-color: #3b5c78;
+    }
+
+    .btn.primary {
+      background: #1b3a2a;
+      border-color: #2a5c3a;
+      color: #d0f0dd;
+      font-weight: bold;
+    }
+
+    .btn.primary:hover {
+      background: #24503a;
+    }
+
+    .whitelist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .whitelist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0e151d;
+      border: 1px solid #1e2e3c;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      color: #cfe1f0;
+    }
+
+    .whitelist-item span {
+      flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .bottom-btn {
-      background: #1b3a2a;
-      border: 1px solid #2a5c3a;
-      color: #d0f0dd;
-      padding: 14px 22px;
-      border-radius: 14px;
+    .whitelist-item button {
+      background: transparent;
+      border: none;
+      color: #7b95a8;
       cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      white-space: nowrap;
+      font-size: 15px;
       font-family: inherit;
-      transition: 0.2s;
+      padding: 2px 6px;
     }
 
-    .bottom-btn:hover {
-      background: #24503a;
+    .whitelist-item button:hover {
+      color: #ff9c9c;
+    }
+
+    .empty-tip {
+      font-size: 14px;
+      color: #58748a;
     }
 
     .version {
@@ -222,11 +587,15 @@
       z-index: 1;
     }
   </style>
+  <link rel="stylesheet" href="../app-mobile.css?v=3">
 </head>
-<body>
+<body class="fullscreen-app">
 
   <div class="app">
-    <div class="brand">XC Browser · SitrireOS 7.0</div>
+    <div class="top-bar">
+      <div class="brand">XC Browser · Sky-StarOS 7.0</div>
+      <button class="icon-btn settings-btn" id="settingsBtn" title="设置">⚙</button>
+    </div>
 
     <div class="toolbar">
       <button id="backBtn">←</button>
@@ -237,6 +606,12 @@
         <input type="text" id="urlInput" placeholder="输入网址或搜索关键词">
         <button id="goBtn">前往</button>
       </div>
+    </div>
+
+    <div class="bookmark-bar">
+      <div class="bookmark-list" id="bookmarkList"></div>
+      <button class="bar-btn" id="bookmarkMoreBtn" title="显示更多" hidden>▾</button>
+      <button class="bar-btn" id="bookmarkAddBtn" title="添加快捷链接" hidden>＋</button>
     </div>
 
     <div class="browser-area">
@@ -251,12 +626,46 @@
         </div>
       </div>
       <iframe id="webFrame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
-      <div class="version">v5.1.0</div>
+      <div class="error-page" id="errorPage">
+        <div class="error-title">无法打开该网页</div>
+        <div class="error-desc" id="errorDesc"></div>
+        <div class="error-actions">
+          <button id="errorRetryBtn">重试</button>
+          <button id="errorExternalBtn">用默认浏览器打开</button>
+        </div>
+      </div>
+      <div class="version">v5.3.0</div>
     </div>
+  </div>
 
-    <div class="bottom-bar">
-      <div class="bottom-url" id="bottomUrl">https://cn.bing.com/</div>
-      <button class="bottom-btn" id="openExternalBtn">前往浏览器</button>
+  <div class="dropdown" id="dropdownMenu"></div>
+
+  <div class="modal" id="formModal">
+    <div class="modal-panel">
+      <div class="modal-header" id="formTitle">添加</div>
+      <div class="modal-body" id="formBody"></div>
+      <div class="modal-footer">
+        <button class="btn" id="formCancelBtn">取消</button>
+        <button class="btn primary" id="formConfirmBtn">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal">
+    <div class="modal-panel">
+      <div class="modal-header">设置</div>
+      <div class="modal-body">
+        <div class="hint">白名单里的站点：点击其中的链接会自动跳转到系统默认浏览器；不在白名单里的站点，仍然在 XC Browser 内打开。</div>
+        <div class="field-label">添加白名单站点</div>
+        <div class="row">
+          <input type="text" id="whitelistInput" placeholder="例如：bilibili.com">
+          <button class="btn primary" id="whitelistAddBtn">添加</button>
+        </div>
+        <div class="whitelist-list" id="whitelistList"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn primary" id="settingsCloseBtn">完成</button>
+      </div>
     </div>
   </div>
 
@@ -269,44 +678,186 @@
     const homeBtn = document.getElementById('homeBtn');
     const startPage = document.getElementById('startPage');
     const webFrame = document.getElementById('webFrame');
-    const bottomUrl = document.getElementById('bottomUrl');
-    const openExternalBtn = document.getElementById('openExternalBtn');
+    const openExternalBtn = document.getElementById('errorExternalBtn');
+    const browserArea = document.querySelector('.browser-area');
+    const errorPage = document.getElementById('errorPage');
+    const errorDesc = document.getElementById('errorDesc');
+    const errorRetryBtn = document.getElementById('errorRetryBtn');
+    const bookmarkList = document.getElementById('bookmarkList');
+    const bookmarkMoreBtn = document.getElementById('bookmarkMoreBtn');
+    const bookmarkAddBtn = document.getElementById('bookmarkAddBtn');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+    const whitelistInput = document.getElementById('whitelistInput');
+    const whitelistAddBtn = document.getElementById('whitelistAddBtn');
+    const whitelistList = document.getElementById('whitelistList');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const formModal = document.getElementById('formModal');
+    const formTitle = document.getElementById('formTitle');
+    const formBody = document.getElementById('formBody');
+    const formCancelBtn = document.getElementById('formCancelBtn');
+    const formConfirmBtn = document.getElementById('formConfirmBtn');
 
-    let currentUrl = 'https://cn.bing.com/';
+    const MAX_FOLDER_ITEMS = 10;
+    const CONFIG_KEY = 'xc-browser-config';
+
+    const browserBridge = window.skyBrowser || null;
+    const useNativeGuest = !!(browserBridge && browserBridge.isElectron && typeof browserBridge.navigate === 'function');
+
+    let currentUrl = '';
+    let shortcuts = [];
+    let whitelist = [];
+
+    function makeId() {
+      return 'sc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function normalizeSite(entry) {
+      try {
+        let text = String(entry || '').trim().toLowerCase();
+        if (!text) return '';
+        if (!/^[a-z][a-z0-9+.-]*:\/\//.test(text)) text = 'http://' + text;
+        return new URL(text).hostname.replace(/^\.+/, '');
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function isWhitelistedUrl(url) {
+      const host = normalizeSite(url);
+      if (!host) return false;
+      return whitelist.some(function (entry) {
+        const rule = normalizeSite(entry);
+        if (!rule) return false;
+        return host === rule || host.endsWith('.' + rule);
+      });
+    }
+
+    function normalizeUrl(input) {
+      let url = String(input || '').trim();
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      return url;
+    }
 
     function isUrl(input) {
-      const trimmed = input.trim();
+      const trimmed = String(input || '').trim();
       return /^https?:\/\//i.test(trimmed) ||
              /^www\./i.test(trimmed) ||
              /^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/.test(trimmed);
     }
 
     function buildSearchUrl(keyword) {
-      return 'https://cn.bing.com/search?q=' + encodeURIComponent(keyword.trim());
+      return 'https://cn.bing.com/search?q=' + encodeURIComponent(String(keyword).trim());
     }
 
-    function normalizeUrl(input) {
-      let url = input.trim();
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      return url;
+    function openInExternalBrowser(url) {
+      if (!url) return;
+      if (browserBridge && typeof browserBridge.openExternal === 'function') {
+        browserBridge.openExternal(url);
+        return;
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function setCurrentUrl(url) {
+      currentUrl = url || '';
+      urlInput.value = currentUrl;
+    }
+
+    let overlayCount = 0;
+
+    function beginOverlay() {
+      overlayCount += 1;
+      document.body.classList.add('has-overlay');
+      syncBounds();
+    }
+
+    function endOverlay() {
+      overlayCount = Math.max(0, overlayCount - 1);
+      if (!overlayCount) document.body.classList.remove('has-overlay');
+      syncBounds();
+    }
+
+    function nativeBounds() {
+      if (document.body.classList.contains('has-overlay')) return null;
+      if (startPage.style.display !== 'none' || errorPage.classList.contains('show')) return null;
+      const rect = browserArea.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      let x = rect.left;
+      let y = rect.top;
+      const frame = window.frameElement;
+      if (frame) {
+        const frameRect = frame.getBoundingClientRect();
+        x += frameRect.left + frame.clientLeft;
+        y += frameRect.top + frame.clientTop;
+        const page = frame.ownerDocument.documentElement;
+        if (page) {
+          x += Math.round(page.scrollLeft || 0);
+          y += Math.round(page.scrollTop || 0);
+        }
+      }
+      return { x: Math.round(x), y: Math.round(y), width: Math.round(rect.width), height: Math.round(rect.height) };
+    }
+
+    function syncBounds() {
+      if (!useNativeGuest) return;
+      browserBridge.setBounds(nativeBounds());
+    }
+
+    if (useNativeGuest) {
+      browserBridge.onState(function (state) {
+        if (!state) return;
+        if (state.type === 'navigate') {
+          errorPage.classList.remove('show');
+          startPage.style.display = 'none';
+          setCurrentUrl(state.url);
+          syncBounds();
+        } else if (state.type === 'error') {
+          showError(state.message || '加载失败', state.url || currentUrl);
+        }
+      });
+      window.addEventListener('resize', syncBounds);
+      window.addEventListener('pagehide', function () {
+        browserBridge.setBounds(null);
+      });
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(syncBounds).observe(browserArea);
+      }
+    }
+
+    function hideFrame() {
+      webFrame.classList.remove('show');
+    }
+
+    function showError(message, url) {
+      errorDesc.textContent = url ? message + ' · ' + url : message;
+      hideFrame();
+      errorPage.classList.add('show');
+      syncBounds();
     }
 
     function showStartPage() {
-      currentUrl = '';
-      urlInput.value = '';
+      setCurrentUrl('');
       startPage.style.display = 'flex';
-      webFrame.classList.remove('show');
+      errorPage.classList.remove('show');
+      hideFrame();
       webFrame.src = '';
-      bottomUrl.textContent = '';
+      syncBounds();
     }
 
     function tryLoad(url) {
-      currentUrl = url;
-      urlInput.value = url;
+      errorPage.classList.remove('show');
       startPage.style.display = 'none';
+      setCurrentUrl(url);
+      if (useNativeGuest) {
+        hideFrame();
+        browserBridge.navigate(url);
+        syncBounds();
+        return;
+      }
       webFrame.classList.add('show');
       webFrame.src = url;
-      bottomUrl.textContent = url;
     }
 
     function go() {
@@ -319,15 +870,35 @@
     goBtn.onclick = go;
     urlInput.onkeydown = (e) => { if (e.key === 'Enter') go(); };
 
-    backBtn.onclick = () => { try { webFrame.contentWindow.history.back(); } catch (e) {} };
-    forwardBtn.onclick = () => { try { webFrame.contentWindow.history.forward(); } catch (e) {} };
-    refreshBtn.onclick = () => { if (currentUrl) tryLoad(currentUrl); };
+    backBtn.onclick = () => {
+      if (useNativeGuest) {
+        browserBridge.back();
+        return;
+      }
+      try { webFrame.contentWindow.history.back(); } catch (e) {}
+    };
+
+    forwardBtn.onclick = () => {
+      if (useNativeGuest) {
+        browserBridge.forward();
+        return;
+      }
+      try { webFrame.contentWindow.history.forward(); } catch (e) {}
+    };
+
+    refreshBtn.onclick = () => {
+      if (!currentUrl) return;
+      errorPage.classList.remove('show');
+      if (useNativeGuest) {
+        browserBridge.reload();
+      } else {
+        tryLoad(currentUrl);
+      }
+    };
 
     homeBtn.onclick = showStartPage;
-
-    openExternalBtn.onclick = () => {
-      if (currentUrl) window.open(currentUrl, '_blank');
-    };
+    openExternalBtn.onclick = () => openInExternalBrowser(currentUrl || urlInput.value);
+    errorRetryBtn.onclick = () => { if (currentUrl) tryLoad(currentUrl); };
 
     document.querySelectorAll('.start-link').forEach(link => {
       link.onclick = () => {
@@ -335,6 +906,449 @@
         go();
       };
     });
+
+    /* ---------- 配置存取 ---------- */
+
+    function normalizeShortcuts(list) {
+      if (!Array.isArray(list)) return [];
+      const next = [];
+      list.forEach(function (raw) {
+        if (!raw || typeof raw !== 'object') return;
+        if (raw.type === 'folder') {
+          const children = normalizeShortcuts(raw.children).filter(function (item) {
+            return item.type === 'link';
+          }).slice(0, MAX_FOLDER_ITEMS);
+          next.push({
+            id: raw.id || makeId(),
+            type: 'folder',
+            title: typeof raw.title === 'string' ? raw.title : '文件夹',
+            children: children
+          });
+          return;
+        }
+        if (!raw.url) return;
+        next.push({
+          id: raw.id || makeId(),
+          type: 'link',
+          title: typeof raw.title === 'string' && raw.title ? raw.title : normalizeSite(raw.url) || raw.url,
+          url: String(raw.url)
+        });
+      });
+      return next;
+    }
+
+    async function loadConfig() {
+      let cfg = null;
+      if (browserBridge && typeof browserBridge.getConfig === 'function') {
+        try { cfg = await browserBridge.getConfig(); } catch (err) {}
+      } else {
+        try { cfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null'); } catch (err) {}
+      }
+      whitelist = (cfg && Array.isArray(cfg.whitelist)) ? cfg.whitelist.filter(function (item) {
+        return typeof item === 'string' && item.trim();
+      }) : [];
+      shortcuts = normalizeShortcuts(cfg && cfg.shortcuts);
+      renderWhitelist();
+      renderShortcuts();
+    }
+
+    function saveConfig() {
+      const cfg = { whitelist: whitelist, shortcuts: shortcuts };
+      if (browserBridge && typeof browserBridge.saveConfig === 'function') {
+        browserBridge.saveConfig(cfg).catch(function () {});
+        return;
+      }
+      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); } catch (err) {}
+    }
+
+    /* ---------- 下拉菜单 ---------- */
+
+    function hideDropdown() {
+      if (!dropdownMenu.classList.contains('show')) return;
+      dropdownMenu.classList.remove('show');
+      dropdownMenu.innerHTML = '';
+      endOverlay();
+    }
+
+    function showDropdown(anchor, entries) {
+      hideDropdown();
+      dropdownMenu.innerHTML = '';
+      entries.forEach(function (entry) {
+        if (entry.separator) {
+          const sep = document.createElement('div');
+          sep.className = 'menu-sep';
+          dropdownMenu.appendChild(sep);
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.className = 'menu-item' + (entry.danger ? ' danger' : '');
+        btn.textContent = entry.label;
+        btn.disabled = !!entry.disabled;
+        if (entry.action) {
+          btn.onclick = function (event) {
+            event.stopPropagation();
+            hideDropdown();
+            entry.action();
+          };
+        }
+        dropdownMenu.appendChild(btn);
+      });
+      dropdownMenu.classList.add('show');
+      beginOverlay();
+      const rect = anchor.getBoundingClientRect();
+      const menuRect = dropdownMenu.getBoundingClientRect();
+      let left = rect.left;
+      let top = rect.bottom + 6;
+      if (left + menuRect.width > window.innerWidth - 8) left = window.innerWidth - menuRect.width - 8;
+      if (top + menuRect.height > window.innerHeight - 8) top = Math.max(8, rect.top - menuRect.height - 6);
+      dropdownMenu.style.left = Math.max(8, Math.round(left)) + 'px';
+      dropdownMenu.style.top = Math.max(8, Math.round(top)) + 'px';
+    }
+
+    document.addEventListener('click', function (event) {
+      if (dropdownMenu.classList.contains('show') && !dropdownMenu.contains(event.target)) hideDropdown();
+    }, true);
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      hideDropdown();
+      closeFormModal();
+      closeSettings();
+    });
+
+    /* ---------- 快捷链接 ---------- */
+
+    function openShortcut(url) {
+      if (!url) return;
+      const normalized = normalizeUrl(url);
+      if (isWhitelistedUrl(normalized)) openInExternalBrowser(normalized);
+      else tryLoad(normalized);
+    }
+
+    function createShortcutChip(item, parentFolderId) {
+      const chip = document.createElement('div');
+      chip.className = 'shortcut-chip' + (item.type === 'folder' ? ' is-folder' : '');
+      const label = document.createElement('span');
+      label.className = 'shortcut-label';
+      label.textContent = item.title || item.url || '未命名';
+      chip.appendChild(label);
+      if (item.type === 'folder') {
+        const arrow = document.createElement('span');
+        arrow.className = 'shortcut-arrow';
+        arrow.textContent = '▾';
+        chip.appendChild(arrow);
+      }
+      chip.onclick = function (event) {
+        event.stopPropagation();
+        hideDropdown();
+        if (item.type === 'folder') showFolderMenu(chip, item);
+        else openShortcut(item.url);
+      };
+      chip.oncontextmenu = function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        showChipMenu(chip, item, parentFolderId);
+      };
+      return chip;
+    }
+
+    function showChipMenu(anchor, item, parentFolderId) {
+      const entries = [];
+      entries.push({
+        label: '打开',
+        action: function () {
+          if (item.type === 'folder') showFolderMenu(anchor, item);
+          else openShortcut(item.url);
+        }
+      });
+      entries.push({ label: '重命名', action: function () { renameShortcut(item); } });
+      entries.push({
+        label: '删除',
+        danger: true,
+        action: function () { removeShortcut(item.id, parentFolderId); }
+      });
+      showDropdown(anchor, entries);
+    }
+
+    function showFolderMenu(anchor, folder) {
+      const children = folder.children || [];
+      const entries = [];
+      children.forEach(function (child) {
+        entries.push({
+          label: child.title || child.url,
+          action: function () { openShortcut(child.url); }
+        });
+      });
+      if (!children.length) entries.push({ label: '（空文件夹）', disabled: true });
+      entries.push({ separator: true });
+      if (children.length < MAX_FOLDER_ITEMS) {
+        entries.push({ label: '＋ 添加网站', action: function () { openShortcutForm(folder.id); } });
+      } else {
+        entries.push({ label: '已达 10 个网站上限', disabled: true });
+      }
+      entries.push({ label: '重命名', action: function () { renameShortcut(folder); } });
+      entries.push({ label: '删除', danger: true, action: function () { removeShortcut(folder.id, null); } });
+      showDropdown(anchor, entries);
+    }
+
+    function showOverflowMenu() {
+      const entries = [];
+      shortcuts.forEach(function (item) {
+        if (item.type === 'folder') {
+          entries.push({ label: '📁 ' + (item.title || '文件夹'), disabled: true });
+          const children = item.children || [];
+          if (children.length) {
+            children.forEach(function (child) {
+              entries.push({ label: '　' + (child.title || child.url), action: function () { openShortcut(child.url); } });
+            });
+          }
+        } else {
+          entries.push({ label: item.title || item.url, action: function () { openShortcut(item.url); } });
+        }
+      });
+      entries.push({ separator: true });
+      entries.push({ label: '＋ 添加网页', action: function () { openShortcutForm(null); } });
+      entries.push({ label: '📁 新建文件夹', action: function () { createFolder(); } });
+      showDropdown(bookmarkMoreBtn, entries);
+    }
+
+    function showAddMenu() {
+      showDropdown(bookmarkAddBtn, [
+        { label: '＋ 添加网页', action: function () { openShortcutForm(null); } },
+        { label: '📁 新建文件夹', action: function () { createFolder(); } }
+      ]);
+    }
+
+    function createFolder() {
+      openFormModal({
+        title: '新建文件夹',
+        fields: [{ key: 'title', label: '文件夹名称', placeholder: '例如：常用', value: '' }],
+        onConfirm: function (values) {
+          const title = (values.title || '').trim() || '新建文件夹';
+          shortcuts.push({ id: makeId(), type: 'folder', title: title, children: [] });
+          saveConfig();
+          renderShortcuts();
+        }
+      });
+    }
+
+    function openShortcutForm(folderId) {
+      openFormModal({
+        title: folderId ? '添加网站到文件夹' : '添加网页',
+        fields: [
+          { key: 'url', label: '网址', placeholder: '例如：https://www.bilibili.com', value: '' },
+          { key: 'title', label: '显示名称（可留空，之后也能改）', placeholder: '例如：哔哩哔哩', value: '' }
+        ],
+        onConfirm: function (values) {
+          const rawUrl = (values.url || '').trim();
+          if (!rawUrl) return;
+          const url = normalizeUrl(rawUrl);
+          const title = (values.title || '').trim() || normalizeSite(url) || url;
+          const item = { id: makeId(), type: 'link', title: title, url: url };
+          if (folderId) {
+            const folder = shortcuts.find(function (entry) { return entry.id === folderId; });
+            if (!folder || folder.type !== 'folder') return;
+            folder.children = folder.children || [];
+            if (folder.children.length >= MAX_FOLDER_ITEMS) return;
+            folder.children.push(item);
+          } else {
+            shortcuts.push(item);
+          }
+          saveConfig();
+          renderShortcuts();
+        }
+      });
+    }
+
+    function renameShortcut(item) {
+      openFormModal({
+        title: '重命名',
+        fields: [{ key: 'title', label: '名称', placeholder: item.title || '', value: item.title || '' }],
+        onConfirm: function (values) {
+          const title = (values.title || '').trim();
+          if (!title) return;
+          item.title = title;
+          saveConfig();
+          renderShortcuts();
+        }
+      });
+    }
+
+    function removeShortcut(id, parentFolderId) {
+      if (parentFolderId) {
+        const folder = shortcuts.find(function (entry) { return entry.id === parentFolderId; });
+        if (!folder || !Array.isArray(folder.children)) return;
+        folder.children = folder.children.filter(function (child) { return child.id !== id; });
+      } else {
+        shortcuts = shortcuts.filter(function (entry) { return entry.id !== id; });
+      }
+      saveConfig();
+      renderShortcuts();
+    }
+
+    function updateOverflow() {
+      if (!shortcuts.length) {
+        bookmarkMoreBtn.hidden = true;
+        return;
+      }
+      bookmarkMoreBtn.hidden = bookmarkList.scrollWidth <= bookmarkList.clientWidth + 1;
+    }
+
+    function renderShortcuts() {
+      bookmarkList.innerHTML = '';
+      if (!shortcuts.length) {
+        bookmarkAddBtn.hidden = true;
+        bookmarkMoreBtn.hidden = true;
+        const btn = document.createElement('button');
+        btn.className = 'shortcut-empty';
+        btn.textContent = '添加网页到此处';
+        btn.onclick = function (event) {
+          event.stopPropagation();
+          openShortcutForm(null);
+        };
+        bookmarkList.appendChild(btn);
+        return;
+      }
+      bookmarkAddBtn.hidden = false;
+      shortcuts.forEach(function (item) {
+        bookmarkList.appendChild(createShortcutChip(item, null));
+      });
+      updateOverflow();
+      requestAnimationFrame(updateOverflow);
+    }
+
+    bookmarkAddBtn.onclick = function (event) {
+      event.stopPropagation();
+      showAddMenu();
+    };
+    bookmarkMoreBtn.onclick = function (event) {
+      event.stopPropagation();
+      showOverflowMenu();
+    };
+    window.addEventListener('resize', updateOverflow);
+
+    /* ---------- 表单弹窗 ---------- */
+
+    let formSubmit = null;
+
+    function openFormModal(options) {
+      formTitle.textContent = options.title || '';
+      formBody.innerHTML = '';
+      const inputs = {};
+      (options.fields || []).forEach(function (field) {
+        const label = document.createElement('div');
+        label.className = 'field-label';
+        label.textContent = field.label || '';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = field.placeholder || '';
+        input.value = field.value || '';
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') confirmForm();
+        });
+        formBody.appendChild(label);
+        formBody.appendChild(input);
+        inputs[field.key] = input;
+      });
+      formSubmit = function () {
+        const values = {};
+        Object.keys(inputs).forEach(function (key) { values[key] = inputs[key].value; });
+        closeFormModal();
+        if (typeof options.onConfirm === 'function') options.onConfirm(values);
+      };
+      formModal.classList.add('show');
+      beginOverlay();
+      const first = formBody.querySelector('input');
+      if (first) {
+        first.focus();
+        first.select();
+      }
+    }
+
+    function closeFormModal() {
+      if (!formModal.classList.contains('show')) return;
+      formModal.classList.remove('show');
+      formBody.innerHTML = '';
+      formSubmit = null;
+      endOverlay();
+    }
+
+    function confirmForm() {
+      if (typeof formSubmit === 'function') formSubmit();
+    }
+
+    formConfirmBtn.onclick = confirmForm;
+    formCancelBtn.onclick = closeFormModal;
+    formModal.addEventListener('click', function (event) {
+      if (event.target === formModal) closeFormModal();
+    });
+
+    /* ---------- 设置 / 白名单 ---------- */
+
+    function renderWhitelist() {
+      whitelistList.innerHTML = '';
+      if (!whitelist.length) {
+        const tip = document.createElement('div');
+        tip.className = 'empty-tip';
+        tip.textContent = '还没有白名单站点。';
+        whitelistList.appendChild(tip);
+        return;
+      }
+      whitelist.forEach(function (site, index) {
+        const row = document.createElement('div');
+        row.className = 'whitelist-item';
+        const text = document.createElement('span');
+        text.textContent = site;
+        const remove = document.createElement('button');
+        remove.textContent = '✕';
+        remove.title = '移除';
+        remove.onclick = function () {
+          whitelist.splice(index, 1);
+          saveConfig();
+          renderWhitelist();
+        };
+        row.appendChild(text);
+        row.appendChild(remove);
+        whitelistList.appendChild(row);
+      });
+    }
+
+    function addWhitelistSite() {
+      const host = normalizeSite(whitelistInput.value);
+      if (!host) return;
+      if (!whitelist.some(function (item) { return normalizeSite(item) === host; })) {
+        whitelist.push(host);
+        saveConfig();
+      }
+      whitelistInput.value = '';
+      renderWhitelist();
+    }
+
+    whitelistAddBtn.onclick = addWhitelistSite;
+    whitelistInput.onkeydown = function (event) {
+      if (event.key === 'Enter') addWhitelistSite();
+    };
+
+    function openSettings() {
+      renderWhitelist();
+      settingsModal.classList.add('show');
+      beginOverlay();
+      whitelistInput.focus();
+    }
+
+    function closeSettings() {
+      if (!settingsModal.classList.contains('show')) return;
+      settingsModal.classList.remove('show');
+      endOverlay();
+    }
+
+    settingsBtn.onclick = openSettings;
+    settingsCloseBtn.onclick = closeSettings;
+    settingsModal.addEventListener('click', function (event) {
+      if (event.target === settingsModal) closeSettings();
+    });
+
+    loadConfig();
   </script>
 
 </body>
